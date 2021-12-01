@@ -11,9 +11,9 @@ This page details the location and nature of any alternative implementations we 
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 
 ## Household Sweep
-**Location:** `pyEpiabm/pyEpiabm/household_sweep.py`, the `sweeper()` function for household infections.
+**Location:** `pyEpiabm/pyEpiabm/household_sweep.py`, the `sweeper()` function for household infections.  
 **Ferguson:** Implement a household sweep as the first part of the loop considering infection events. Allows for various interventions such as vaccinations or lockdowns to be implemented. These appear in adjustments to the susceptibility and infectiousness parameters given to individual households.   
 **Alternative:** We mostly follow Ferguson here, though loop through the population on each section of the sweep to increase reader clarity.
-**Motivation:** Small increases to readability. We also create functions to calculate household susceptibility and infectiousness both follow the Ferguson model, and allow for user input. 
-**Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.
+**Motivation:** Small increases to readability. We also create functions to calculate household susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
+**Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.

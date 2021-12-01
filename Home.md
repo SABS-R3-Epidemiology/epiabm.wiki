@@ -1,7 +1,7 @@
 # Epiabm Home
 
 ## Introduction
-This Wiki hosts more extensive documentation for our model than can be contained in the README. It is distinct from our online documentation, which hosts complete code documentation for both the [python](https://epiabm.readthedocs.io/en/latest/index.html) and C++ backends.
+This Wiki hosts more extensive documentation for our model than can be contained in the README. It is distinct from our online documentation, which hosts complete API code documentation for both the [python](https://epiabm.readthedocs.io/en/latest/index.html) and C++ backends.
 
 In particular, this wiki will outline the structure of the model and explain its mathematical formulation, in [[Overview of the Ferguson Model]]. We have tried to replicate the Ferguson's [CovidSim](https://github.com/mrc-ide/covid-sim) as far as possible, but there have been places were this has not been possible or desirable - these are detailed in [[Differences to Ferguson Model]].
 

@@ -12,6 +12,9 @@ Once an individual becomes exposed, their progression through the various stages
 
 ![SEIR model conceptualisation](https://github.com/SABS-R3-Epidemiology/epiabm/blob/main/images/covidsim_schema.png)
 
+## Infection Sweep Function
+Spatially determined infections are decided 
+
 ## Within Host Progression
 
 At the end of each timestep, any newly exposed person has their infection status updated to mildly infected and their next infection status decided randomly by a function. This function also decides randomly a time when this person will progress to their next infection status. At the end of each time step, this function sweeps through the entire population to see if a person needs to have their infection status updated and a next infection status/ time to status update calculated. This is how the disease progresses within hosts in the model.

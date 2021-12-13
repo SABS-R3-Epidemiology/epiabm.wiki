@@ -7,6 +7,9 @@ In particular, this wiki will outline the structure of the model and explain its
 
 Furthermore, there are sections where we have added a simpler/more user-friendly implementation in comparison to the [Ferguson Model](https://www.imperial.ac.uk/media/imperial-college/medicine/sph/ide/gida-fellowships/Imperial-College-COVID19-NPI-modelling-16-03-2020.pdf) - these are listed in [[Comparison to Ferguson Model]].
 
+## Model Development
+This model has been built from scratch, and so we have implemented different aspects of the Ferguson model over time. Part of the motivation for this was to allow comparison between different models, and determine the impact of individual aspects of the code. To aid this, we have recorded significant milestones within the project, corresponding to usable sub-models within the development of the full model. These are recorded in the [[Model Milestones]] page.
+
 
 ## Git Wiki Usage
 For users, you may clone the wiki to your computer as below:  

@@ -42,3 +42,6 @@ After all the spatial infection sweeps have run, and infectees queued in each ce
 At the end of each time-step, any newly exposed person has their infection status updated to mildly infected and their next infection status decided randomly by a function. This function also decides randomly a time when this person will progress to their next infection status. At the end of each time step, this function sweeps through the entire population to see if a person needs to have their infection status updated and a next infection status/ time to status update calculated. This is how the disease progresses within hosts in the model.
 
 ### Susceptible to Immune
+Used to transfer a specific person straight from susceptible to immune, so it can start a simulation with a partially immune population. The 'DoImmune' function in CovidSim takes the index of the person as a single parameter and transfers this person to recovered status (before updating the status of the cells).
+
+### Susceptible to Exposed

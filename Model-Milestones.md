@@ -11,9 +11,9 @@ We record the exact commit code associated with each milestone, so that each (us
 This model contains:
 * Basic population classes (population/cell/microcell/person/household)
 * Population factory - a class to initialise a population based on user input/parameters
-* Sweep mechanisms to configure the spatial structure within the population
-* Basic sweep mechanisms for transmission (household/host progression)
-* Basic sweep mechanism to update the people in each place
+* Initialisation mechanisms to configure the population at the beginning of the simulation
+* Basic sweep mechanisms for transmission (infection events/within host progression)
+* Update mechanisms to update people and places throughout the simulation
 * Simulator class - to run the various sweeps at each time step and control progression of the simulation
 * Data collector - to manage and output data from the simulation
 

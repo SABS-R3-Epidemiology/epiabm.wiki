@@ -12,6 +12,13 @@ Once an individual becomes exposed, their progression through the various stages
 
 ![SEIR model conceptualisation](https://github.com/SABS-R3-Epidemiology/epiabm/blob/main/images/covidsim_schema.png)
 
+## Update Sweep Function
+
+On each time step the simulation will update people and places within the model. This allows time dependent effects such as lock-downs of vaccination drives to be implemented.
+
+### Update Places
+Unlike households, places have a variable population as they represent locations where people from different households but the same microcell interact. Therefore on each time-step the people in a place change. The susceptibility and infectiousness of the place can also be updated, for example if a more stringent cleaning regime is implemented.
+
 ## Infection Sweep Function
 
 A key part of the model is implementing spatially determined infections. These are decided by computing a Force of Infection parameter dependent on the two individuals involved in an infection event, and the location in which the infection takes place. The sweep function is divided in sub-classes for each location type. For each pair of infective and susceptible individuals, a _Force of Infection_ value is calculated, and compared to a random seed in (0, 1). If the random number is less than the _FOI_ an infection event takes place, and the infectee is queued.

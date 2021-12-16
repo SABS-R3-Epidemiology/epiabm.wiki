@@ -49,3 +49,7 @@ Changes a person from susceptible to latently infected (add what it actually mea
 - The function first checks that the person of interest (with the chosen index) is susceptible.
 - Then, it assigns the infectious status of the person to be latent.
 - It sets the infection time for this person at the current time step (calculated using number of time steps per day and the current time (in days).
+- It calculates the radius squared of the targeted person's household (x and y coordinates) with the location of initial infection (a given parameter).
+- It uses the function `ToInfected` that takes as parameters the thread of the run, the targeted person's index, and the radius squared. The function changes the threaded state variables to reflect the new infection status of the targeted person (_?_) (this part is very hard to read). 
+- It updates the maximum radius squared from the seeding infection, if the new radius squared is bigger (_keep track of the distance the infection has travelled?_).
+- 

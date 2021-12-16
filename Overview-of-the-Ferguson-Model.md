@@ -44,12 +44,13 @@ At the end of each time-step, any newly exposed person has their infection statu
 ### Susceptible to Immune
 Transfers a specific person straight from susceptible to immune, used to start a simulation with a partially immune population. The `DoImmune` function in CovidSim takes the index of the person as a single parameter and transfers this person to recovered status (before updating the status of the cells). This should be done at the very beginning of the simulation run.
 
+
 ### Susceptible to Exposed
 Changes a person from susceptible to latently infected (add what it actually means). The `DoInfect` function in CovidSim takes in the index of the person (`ai`) whom the status needs to change, the time (in days) and the thread for the simulation run. 
 - The function first checks that the person of interest (with the chosen index) is susceptible.
 - Then, it assigns the infectious status of the person to be latent.
 - It sets the infection time for this person at the current time step (calculated using number of time steps per day and the current time (in days).
 - It calculates the radius squared of the targeted person's household (x and y coordinates) with the location of initial infection (a given parameter).
-- It uses the function `ToInfected` that takes as parameters the thread of the run, the targeted person's index, and the radius squared. The function changes the threaded state variables to reflect the new infection status of the targeted person (_?_) (this part is very hard to read). 
-- It updates the maximum radius squared from the seeding infection, if the new radius squared is bigger (_keep track of the distance the infection has travelled?_).
-- 
+- It uses the function `ToInfected` that takes as parameters the thread of the run, the targeted person's index, and the radius squared. The function changes the threaded state variables to reflect the new infection status of the targeted person. It increases by one the number of cumulative infection, the number of cumulative infection by type of infection, and the number of cumulative infection by age (of the new infected). It also adds the radius squared to the sum of radius squares.
+- It updates the maximum radius squared from the seeding infection, if the new radius squared is bigger than the updated sum of radius squares.
+- Using the function `Susceptible to Latent`, it changes the number of susceptible people (decreases by one) and of latently infected people (increased by one), decreases by one the pointer to latent in the targeted cell, and checks that the number of susceptible people is non-negative. 

@@ -14,7 +14,7 @@ Once an individual becomes exposed, their progression through the various stages
 
 ## Update Sweep Function
 
-On each time step the simulation will update people and places within the model. This allows time dependent effects such as lock-downs of vaccination drives to be implemented.
+On each time step the simulation will update people and places within the model. This allows time dependent effects such as lock-downs of vaccination drives to be implemented, and for general movement of people around microcells and places.
 
 ### Update Places
 Unlike households, places have a variable population as they represent locations where people from different households but the same microcell interact. Therefore on each time-step the people in a place change. The susceptibility and infectiousness of the place can also be updated, for example if a more stringent cleaning regime is implemented.
@@ -25,10 +25,19 @@ A key part of the model is implementing spatially determined infections. These a
 
 #### Household infections
 
-Households comprise of disjoint lists of people which is assumed constant throughout the simulation. The household is given a baseline susceptibility and infectiveness to account for variability in factors such as the size of common living areas. These parameters may also be updated for example, if lockdowns mean people spend a greater amount of time at home. 
+Households comprise of disjoint lists of people which is assumed constant throughout the simulation. The household is given a baseline susceptibility and infectiveness to account for variability in factors such as the size of common living areas. These parameters may also be updated, for example if lock-downs mean people spend a greater amount of time at home. 
 The household sweep function considers infection events between individuals in the same household.
+
+### Place infections
+
+Places comprise of lists of people (not necessarily disjoint) from the same microcell. This list is updated at each time step to model people moving to different places each day. Places are given a place_type (hotel, restaurant, park), each with its own baseline (but configurable) susceptibility and infectiveness.
+The place infection sweep runs similarly to household sweep: at each time-step infection events between people present in the place are considered.
+
+## Queue Sweep
+
+After all the spatial infection sweeps have run, and infectees queued in each cell, the queue sweep function is run. This runs through all queued people in each cell, updates their status to Exposed and determines their next infection status. 
 
 ## Within Host Progression
 
-At the end of each timestep, any newly exposed person has their infection status updated to mildly infected and their next infection status decided randomly by a function. This function also decides randomly a time when this person will progress to their next infection status. At the end of each time step, this function sweeps through the entire population to see if a person needs to have their infection status updated and a next infection status/ time to status update calculated. This is how the disease progresses within hosts in the model.
+At the end of each time-step, any newly exposed person has their infection status updated to mildly infected and their next infection status decided randomly by a function. This function also decides randomly a time when this person will progress to their next infection status. At the end of each time step, this function sweeps through the entire population to see if a person needs to have their infection status updated and a next infection status/ time to status update calculated. This is how the disease progresses within hosts in the model.
 

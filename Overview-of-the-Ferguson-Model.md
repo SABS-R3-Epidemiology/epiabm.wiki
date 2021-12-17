@@ -55,7 +55,10 @@ Changes a person from susceptible to latently infected (add what it actually mea
 - If the new radius squared is bigger than the maximum radius squares recorded previously, it updates the maximum radius squared (this variable records the maximum radius squared starting from the initial infection point in space).
 - Using the function `SusceptibletoLatent`, it changes the number of susceptible people (decreases by one) and of latently infected people (increased by one), decreases by one the pointer to latent in the targeted cell, and checks that the number of susceptible people is non-negative. 
 - It updates the position of the person's index, it moves it from the susceptible region to the front of the latent queue.
-- If `DoLatent` is true (i.e. if the latent status is enabled in the simulation, with parameter `DoLatent`), it assigns a latent time to the targeted person. This is done following: 
-* * using an intern random function (**see `ranf_mt` in Rand.cpp and try to find out what it looks like**). 
+- If `DoLatent` is true (i.e. if the latent status is enabled in the simulation, with parameter `DoLatent`), it assigns a latent time to the targeted person, done following the method here.
+* * First, $q$ is defined as the quantile of inverse CDF (cumulative distribution function) to choose latent period, and is set using an intern random function (**see `ranf_mt` in Rand.cpp and try to find out what it looks like**). 
+* * $i$ is defined as the floor function of $q$ times the constant `CDF_RES` (`CDF_RES` = 0 in the program).
+* * The latent time is defined as
+
 - Else, the latent time is the current time step so the person will immediately move to the next infection status. (We suppose therefore that the latent time is the time at which the person stops being latent and transfers to the next infection status). 
 - It records data relating to the person who infected the targeted person with index `ai` (the infector): it adds to cumulative **TG (meaning to be determined)** the time difference between the time of infection of the person `ai` and the time of infection of the infector, it adds to cumulative **SI (meaning to be determined)** the time difference between the latent time of the person `ai` and the latent time of the infector, and it increases by one the number of **TG**. 

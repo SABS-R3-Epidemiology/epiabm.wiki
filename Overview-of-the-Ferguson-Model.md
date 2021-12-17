@@ -59,8 +59,10 @@ Changes a person from susceptible to latently infected (add what it actually mea
 * * First, _q_ is defined as the quantile of inverse CDF (cumulative distribution function) to choose latent period, and is set using an intern random function (**see `ranf_mt` in Rand.cpp and try to find out what it looks like**). 
 * * _i_ is defined as the floor function of _q_ times the constant `CDF_RES` (`CDF_RES` = 0 in the program).
 * * Then _i_ is substracted from _q_ to obtain the new value of _q_.
-* * LatentPeriod (in days) is an input parameter equal to the mean of the inverse cumulative distribution function.
-* * The latent time is defined as the floor function of (0.5 + (time - LatentPeriod * log
+* * _t_ is the time (in days) in the simulation.
+* * _LatentPeriod_ (in days) is an input parameter equal to the mean of the inverse cumulative distribution function.
+* * _latent_icdf_ is the inverse cumulative distribution functions (i.e. quantiles) of delay distributions / sojourn times from the latent infected status.
+* * The latent time is defined as the floor function of (0.5 + (_t_ - _LatentPeriod_ * log(_q_ * _latent_icdf_
 
 - Else, the latent time is the current time step so the person will immediately move to the next infection status. (We suppose therefore that the latent time is the time at which the person stops being latent and transfers to the next infection status). 
 - It records data relating to the person who infected the targeted person with index `ai` (the infector): it adds to cumulative **TG (meaning to be determined)** the time difference between the time of infection of the person `ai` and the time of infection of the infector, it adds to cumulative **SI (meaning to be determined)** the time difference between the latent time of the person `ai` and the latent time of the infector, and it increases by one the number of **TG**. 

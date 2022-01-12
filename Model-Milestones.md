@@ -6,7 +6,7 @@ We record the exact commit code associated with each milestone, so that each (us
 
 ## pyEpiabm
 
-### Initial Model _([commit_code])_
+### Initial Model _([b7ef50e](https://github.com/SABS-R3-Epidemiology/epiabm/commit/b7ef50eea386337955b6316db051bf4ec6db8026))_
 
 This model contains:
 * Basic population classes (population/cell/microcell/person/household)

@@ -46,7 +46,7 @@ Transfers a specific person straight from susceptible to immune, used to start a
 
 
 ### Susceptible to Exposed
-Changes a person from susceptible to latently infected (add what it actually means). The `DoInfect` function in CovidSim takes in the index of the person (`ai`) whom the status needs to change, the time (in days) and the thread for the simulation run. Here, it should be noted that `ts`is the time step and WHAT IS `tn` ???
+Changes a person from susceptible to latently infected (add what it actually means). The `DoInfect` function in CovidSim takes in the index of the person (`ai`) whom the status needs to change, the time (in days) and the thread for the simulation run. Here, it should be noted that `ts`is the time step and `tn` is the thread.
 - The function first checks that the person of interest (with the chosen index) is susceptible.
 - Then, it assigns the infectious status of the person to be latent.
 - It sets the infection time for this person at the current time step (calculated using number of time steps per day and the current time (in days).

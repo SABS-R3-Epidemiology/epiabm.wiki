@@ -57,7 +57,7 @@ Changes a person from susceptible to latently infected (add what it actually mea
 - It updates the position of the person's index, it moves it from the susceptible region to the front of the latent queue.
 - If `DoLatent` is true (i.e. if the latent status is enabled in the simulation, with parameter `DoLatent`), it assigns a latent time to the targeted person, done following the method here.
 * * First, _q_ is defined as the quantile of inverse CDF (cumulative distribution function) to choose latent period, and is set using an intern random function (**see `ranf_mt` in Rand.cpp and try to find out what it looks like**). 
-* * _i_ is defined as the floor function of _q_ times the constant `CDF_RES` (`CDF_RES` = 0 in the program).
+* * _i_ is defined as the floor function of _q_ times the constant `CDF_RES` (`CDF_RES` = 20 in the program).
 * * Then _i_ is substracted from _q_ to obtain the new value of _q_.
 * * _t_ is the time (in days) in the simulation.
 * * _LatentPeriod_ (in days) is an input parameter equal to the mean of the inverse cumulative distribution function.

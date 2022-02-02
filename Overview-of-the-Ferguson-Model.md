@@ -79,3 +79,11 @@ For the each quantile between 0 and CDF_RES (included), it assigns the cdf_value
 It gets the double vector of the wanted ICDF (latent, infection, ...). If it cannot find it in the params file, it assigns it inverseCdf = set_neg_log(start_value). For latent_icdf, the start_value = 1e10. 
 
 Then, it assigns inverseCdf = assign_exponent().
+
+
+## Random function
+In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Eficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 
+
+Xcg1 is a 32-bit integer pointer. In the fist thread, the initial s1 is set as the integer stored in memory that is pointed to by Xcg1. In the subsequent threads, s1 is initialised by the adjacent 32-bit integers in memory. The same method is used to initialise s2, using another 32-bit integer pointer Xcg2. It is important to note that s1 and s2 must be integers greater or equal to 1 and not exceeding 21474835621.
+
+Then, the algorithm is applied and the values of s1 and s2 are updated.

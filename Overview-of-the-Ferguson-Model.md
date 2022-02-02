@@ -65,3 +65,9 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 - If the option to output a bitmap is activated, the necessary info is updated (see program for more info).
 - If the option to record infection events is activated, the information of the infection event (the time of simulation, the person infected, the run number and the thread) is recorded using the method `RecordEvent` **(add description of method below)**.
 - If the time is greater than 0 (checks that we are not at initial time) and if the option `DoOneGen` is activated, it successively calls the methods `DoIncub`, `DoCase`, and `DoRecover` **(add description of methods below)**.
+
+
+## Inverse cumulative distribution functions (ICDF)
+Inverse cumulative distribution functions (ICDF) of delay distributions or sojourn times from each infected state. 
+
+### Latent ICDF

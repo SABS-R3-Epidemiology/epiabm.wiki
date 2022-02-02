@@ -37,4 +37,4 @@ This page details the location and nature of any alternative implementations we 
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py`
 
-We implemented the algorithm in Ferguson's model `ranf_mt`, but adapted it so it is used on only 1 thread (as there will be no multi-threading in the python version).
+We implemented the algorithm in Ferguson's model `ranf_mt`, but adapted it so it is used on only 1 thread (as there will be no multi-threading in the python version). Instead of initialising s1 and s2 using a 32-bit integer pointer and using the thread number, we set s1 and s2 to initial "random" integers, s1 = and s2 = . The remaining of the algorithm is exactly the same. 

@@ -11,7 +11,11 @@ This page details the location and nature of any changes we have made to the Fer
 
 ## Pseudorandom Number Generator
 **Location:** `py/Epiabm/pyEpiabm/utility/random_methods.py`
+
 **Change:** We use `numpy.random.random()` to generate pseudorandom numbers instead of using the implemented `covid_sim_rand()`, the equivalent of what is used in Ferguson's model. 
+
 **Motivation:** It is simpler and clearer.
+
 **Behaviour:** This should not change the behaviour of the model. 
+
 **Validation:** Validation will be done to compare the distribution of the `covid_sim_rand()` to the uniform distribution, to confirm it has the same behaviour than the `numpy.random.random()`.

@@ -76,5 +76,11 @@ Inverse cumulative distribution functions (ICDF) of delay distributions or sojou
 It assigns cdf_values_[CDF_RES] to a start value. Then, for i between 0 and CDF_RES (excluding CDF_RES), it assigns 
 cdf_values[i] = -log((1-i)/CDF_RES).
 
+
+### Assign_exponent:
+For the each quantile between 0 and CDF_RES (included), it assigns the cdf_values[quantile]=exp(-cdf_values[quantile]).
+
 ### Get_inverse_cdf:
 It gets the double vector of the wanted ICDF (latent, infection, ...). If it cannot find it in the params file, it assigns it inverseCdf = set_neg_log(start_value). For latent_icdf, the start_value = 1e10. 
+
+Then, it assigns inverseCdf = assign_exponent().

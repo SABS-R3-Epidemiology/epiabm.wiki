@@ -32,3 +32,8 @@ This page details the location and nature of any alternative implementations we 
 **Motivation:** Small increases to readability. We also create functions to calculate household susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
+
+
+## Pseudorandom Number Generator
+**Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py`
+We implemented the algorithm in Ferguson's model `ranf_mt`, but adapted it so it is used on only 1 thread (as there will be no multi-threading in the python version).

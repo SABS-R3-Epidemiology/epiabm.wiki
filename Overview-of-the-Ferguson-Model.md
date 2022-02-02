@@ -67,7 +67,11 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 - If the time is greater than 0 (checks that we are not at initial time) and if the option `DoOneGen` is activated, it successively calls the methods `DoIncub`, `DoCase`, and `DoRecover` **(add description of methods below)**.
 
 
-## Inverse cumulative distribution functions (ICDF)
-Inverse cumulative distribution functions (ICDF) of delay distributions or sojourn times from each infected state. 
 
-### Latent ICDF
+
+## Inverse cumulative distribution functions (ICDF)
+Inverse cumulative distribution functions (ICDF) of delay distributions or sojourn times from each infected state. Note that CDF_RES = 20. 
+
+Set_neg_log:
+It assigns cdf_values_[CDF_RES] to a start value. Then, for i between 0 and CDF_RES (excluding CDF_RES), it assigns 
+cdf_values[i] = -log((1-i)/CDF_RES).

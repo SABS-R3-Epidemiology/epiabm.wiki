@@ -64,22 +64,6 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 - If the time is greater than 0 (checks that we are not at initial time) and if the option `DoOneGen` is activated, it successively calls the methods `DoIncub`, `DoCase`, and `DoRecover` **(add description of methods below)**.
 
 
-## Inverse cumulative distribution functions (ICDF)
-Inverse cumulative distribution functions (ICDF) of delay distributions or sojourn times from each infected state. Note that CDF_RES = 20. 
-
-### Set_neg_log:
-Method in `InverseCdf.cpp`. It assigns cdf_values_[CDF_RES] to a start value. Then, for i between 0 and CDF_RES (excluding CDF_RES), it assigns cdf_values[i] = -log((1-i)/CDF_RES).
-
-
-### Assign_exponent:
-Method in `InverseCdf.cpp`. For the each quantile between 0 and CDF_RES (included), it assigns the cdf_values[quantile]=exp(-cdf_values[quantile]).
-
-### Get_inverse_cdf:
-Method in `ReadParams.cpp`. It gets the double vector of the wanted ICDF (latent, infection, ...). If it cannot find it in the params file, it assigns it inverseCdf = set_neg_log(start_value). For latent_icdf, the start_value = 1e10. 
-
-Then, it assigns inverseCdf = assign_exponent().
-
-
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 
 

@@ -72,6 +72,9 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 ## Inverse cumulative distribution functions (ICDF)
 Inverse cumulative distribution functions (ICDF) of delay distributions or sojourn times from each infected state. Note that CDF_RES = 20. 
 
-Set_neg_log:
+### Set_neg_log:
 It assigns cdf_values_[CDF_RES] to a start value. Then, for i between 0 and CDF_RES (excluding CDF_RES), it assigns 
 cdf_values[i] = -log((1-i)/CDF_RES).
+
+### Get_inverse_cdf:
+It gets the double vector of the wanted ICDF (latent, infection, ...). If it cannot find it in the params file, it assigns it inverseCdf = set_neg_log(start_value). For latent_icdf, the start_value = 1e10. 

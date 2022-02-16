@@ -82,7 +82,11 @@ Once the _InfectioussSD_ parameter is assigned, we update the infectiousness of 
 - `gen_gamma_mt()` is their implementation of sampling from a gamma distribution, using Marsaglia-Tsang method but for multi-threading. 
 - _Note: if we want to implement this using numpy.random.gamma(shape,scale), then shape=alpha and scale=1/beta, although not very important in the case of gamma(1,1) distribution._
 
-Next, they define the probability of the person to be symptomatic (_ProbSymptomatic_), using the person's age groupe (_age_) and possible features such as proportion of symptomatic cases prevented by treatment, or proportion of symptomatic cases prevented by vaccination. In the absence of these features, _ProbSymptomatic_ = _ProportionSymptom[age]_, where _ProportionSymptom_ is the an array containing the proportion symptomatic by age group, and is set to 0.66 for each age group in the parameters input file (see [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), for parameter [Proportion symptomatic by age group]). Therefore, _ProbSymptomatic_ = 0.66 in the model. 
+Next, they define the probability of the person to be symptomatic (_ProbSymptomatic_), using the person's age groupe (_age_) and possible features such as proportion of symptomatic cases prevented by treatment, or proportion of symptomatic cases prevented by vaccination. In the absence of these features, _ProbSymptomatic_ = _ProportionSymptom[age]_, where _ProportionSymptom_ is the array containing the proportion symptomatic by age group, and is set to 0.66 for each age group in the parameters input file (see [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), for parameter [Proportion symptomatic by age group]). Therefore, _ProbSymptomatic_ = 0.66 in the model. 
+
+They use this probability to define if the person will be symptomatic or asymptomatic. Using their implementation of random number generator, they generate a random number (between 0 and 1) and, if this number is smaller to _ProbSymptomatic_, they set the infection status of the person to `InfectiousAlmostSymptomatic`, and they update the _infectiousness_ = 
+
+
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

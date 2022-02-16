@@ -55,8 +55,8 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 * * _i_ = floor function of _q_
 * * _q_ is redefined as _q_ = _q_ - _i_
 * * _t_ is the time (in days) in the simulation.
-* * _LatentPeriod_ (in days) is an input parameter equal to the mean of the inverse cumulative distribution function, set at 4.59 in the Ferguson's model.
-* * _latent_icdf(i)_ is the _i_ i i.e. quantile of delay distributions from the latent infected status (inverse cumulative distribution functions), where _i_ is defined above, and the _latent_icdf_ is an array defined in Ferguson's model as [0	0.098616903	0.171170649	0.239705594	0.307516598	0.376194441	0.446827262	0.520343677	0.597665592	0.679808341	0.767974922	0.863671993	0.968878064	1.086313899	1.219915022	1.37573215	1.563841395	1.803041398	2.135346254	2.694118208	3.964172493]
+* * _LatentPeriod_ (in days) is an input parameter equal to the mean of the inverse cumulative distribution function, set at 4.59 in the Ferguson's model (see [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt)).
+* * _latent_icdf(i)_ is the _i_ i i.e. quantile of delay distributions from the latent infected status (inverse cumulative distribution functions), where _i_ is defined above, and the _latent_icdf_ is an array defined in Ferguson's model as [0	0.098616903	0.171170649	0.239705594	0.307516598	0.376194441	0.446827262	0.520343677	0.597665592	0.679808341	0.767974922	0.863671993	0.968878064	1.086313899	1.219915022	1.37573215	1.563841395	1.803041398	2.135346254	2.694118208	3.964172493] (see [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt)).
 * * The latent time is defined as the floor function of 
 (0.5 + (_t_ - _LatentPeriod_ * log(_q_ * _latent_icdf(i+1)_ + (1 - _q_) * _latent_icdf(i)_)) * _TimeStepsPerDay_)
 - Else, the latent time is the current time step so the person will immediately move to the next infection status. (We suppose therefore that the latent time is the time at which the person stops being latent and transfers to the next infection status). 

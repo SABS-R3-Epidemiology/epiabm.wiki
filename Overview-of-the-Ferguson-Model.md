@@ -72,12 +72,12 @@ First of all, the method assigns the person to an age group:
 - It gets the person's age (`Hosts[ai].age`), and assign to the parameter _age_ = floor(`Hosts[ai].age` / `AGE_GROUP_WIDTH`), where `AGE_GROUP_WIDTH = 5` in the covid-sim model. 
 - It verifies that the age group is within bound of the set number of age groups. In the model, `NUM_AGE_GROUPS = 17`, so they work with 17 different age groups (or 16?) (of each 5 years of width). If _age_ >= `NUM_AGE_GROUPS`, then they reassign _age_ = `NUM_AGE_GROUPS` - 1. 
 
-Then, it sets the initial person's infectiousness, with the option of using the person's associated age group. If age is considered in the model, then `AgeInfectiousness` should be an array that can be accessible in the input parameter file to feed this parameter definition (parameter named "Age-dependent infectiousness", not currently found in the input parameter file in the covid-sim repository). If the age functionality is turned off, then `AgeInfectioussness` = 1, and the initial infectiousness of the person a is set to `infectiousness = 1`. 
+Then, it sets the initial person's infectiousness, with the option of using the person's associated age group. If age is considered in the model, then `AgeInfectiousness` should be an array that can be accessible in the input parameter file to feed this parameter definition (parameter named "Age-dependent infectiousness", not currently found in the input parameter file in the covid-sim repository). If the age functionality is turned off, then `AgeInfectioussness` = 1, and the initial infectiousness of the person a is set to _infectiousness_ = 1. 
 
-Prior to this part, the parameter `InfectioussSD` is extracted from the input parameter file (parameter named "SD of individual variation in infectiousness"), and is set to 0 if it is not found, or if the parameter _k_ = "k of individual variation in infectiousness" is found in the input parameter file, then `InfectioussSD` = 1/sqrt(k). In our case, _k_ = 1 in the parameter file of covid-sim (and the parameter "SD of individual variation in infectiousness" is absent from the file), therefore `InfectioussSD` = 1. 
+Prior to this part, the parameter _InfectioussSD_ is extracted from the input parameter file (parameter named "SD of individual variation in infectiousness"), and is set to 0 if it is not found, or if the parameter _k_ = "k of individual variation in infectiousness" is found in the input parameter file, then _InfectioussSD_ = 1/sqrt(_k_). In our case, _k_ = 1 in the parameter file of covid-sim (and the parameter "SD of individual variation in infectiousness" is absent from the file), therefore _InfectioussSD_ = 1. 
 
-Once the `InfectioussSD` parameter is assigned, we update the infectiousness of the person a if `InfectioussSD` > 0, where `infectiousness` = `infectiousness` * `gen_gamma_mt`(_beta_, _alpha_, _tn_), where
-- _beta_ = _alpha_ = 1 / (`InfectiousnessSD`^2)
+Once the _InfectioussSD_ parameter is assigned, we update the infectiousness of the person a if _InfectioussSD_ > 0, with _infectiousness_ = _infectiousness_ * `gen_gamma_mt`(_beta_, _alpha_, _tn_), where
+- _beta_ = _alpha_ = 1 / (_InfectiousnessSD_^2)
 - _tn_ is the thread number
 - `gen_gamma_mt()` is their implementation of sampling from a gamma distribution, using Marsaglia-Tsang method but for multi-threading. 
 

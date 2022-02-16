@@ -72,8 +72,6 @@ Xcg1 is a 32-bit integer pointer. In the fist thread, the initial s1 is set as t
 Then, the algorithm is applied and the values of s1 and s2 are updated. The subsequent use of the function `ranf_mt` will then use these new s1 and s2 values as initial value for the algorithm.
 
 # Distance metrics
-Covidsim contains distance metrics: Euclidean, Periodic-boundaries
-    and UTM. UTM takes inputs in with latitude and longitude
-    so considers large enough area where the curvature of Earth becomes relevant. For each metric there is an explicit
-    calculation of distance, and separately to calculate
-    the between grid points.
+Covidsim contains three distance metrics: Euclidean, Periodic-boundaries and UTM. UTM takes inputs in with latitude and longitude so considers large areas where the curvature of Earth becomes relevant. 
+
+For each metric there is a (helper) function for explicit calculation of distance, and a separate function to calculate distance the between grid points.

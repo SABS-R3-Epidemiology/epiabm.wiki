@@ -74,7 +74,7 @@ First of all, the method assigns the person to an age group:
 
 Then, it sets the initial person's infectiousness, with the option of using the person's associated age group. If age is considered in the model, then `AgeInfectiousness` should be an array that can be accessible in the input parameter file to feed this parameter definition (parameter named "Age-dependent infectiousness", not currently found in the input parameter file in the covid-sim repository). If the age functionality is turned off, then `AgeInfectioussness` = 1, and the initial infectiousness of the person a is set to `infectiousness = 1`. 
 
-
+Prior to this part, the parameter `InfectioussSD` is extracted from the input parameter file (parameter named "SD of individual variation in infectiousness"), and is set to 0 if it is not found, or if the parameter _k_ = "k of individual variation in infectiousness" is found in the input parameter file, then `InfectioussSD` = 1/sqrt(k). In our case, _k_ = 1 in the parameter file of covid-sim (and the parameter "SD of individual variation in infectiousness" is absent from the file), therefore `InfectioussSD` = 1. 
 
 
 ## Random function

@@ -23,6 +23,8 @@ This page details the location and nature of any alternative implementations we 
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 
+
+
 ## Spatial Infection Sweeps
 
 ### Household Sweep

@@ -70,7 +70,7 @@ In `Update.cpp`, description of the function `DoIncub`. The input parameters for
 
 First of all, the method assigns the person to an age group:
 - It gets the person's age (`Hosts[ai].age`), and assign to the parameter _age_ = floor(`Hosts[ai].age` / `AGE_GROUP_WIDTH`), where `AGE_GROUP_WIDTH = 5` in the covid-sim model. 
-- It verifies that the age group is within bound of the set number of age groups. In the model, `NUM_AGE_GROUPS = 17`, so they work with 17 different age groups (or 16?) (of each 5 years of width). If _age_ >= `NUM_AGE_GROUPS`, then they reassign _age_ = `NUM_AGE_GROUPS` - 1. 
+- It verifies that the age group is within bound of the set number of age groups. In the model, `NUM_AGE_GROUPS = 17`, so they work with 17 different age groups (of each 5 years of width). If _age_ >= `NUM_AGE_GROUPS`, then they reassign _age_ = `NUM_AGE_GROUPS` - 1. 
 
 Then, it sets the initial person's infectiousness, with the option of using the person's associated age group. If age is considered in the model, then `AgeInfectiousness` should be an array that can be accessible in the input parameter file to feed this parameter definition (parameter named "Age-dependent infectiousness", not currently found in the input parameter file in the covid-sim repository). If the age functionality is turned off, then `AgeInfectioussness` = 1, and the initial infectiousness of the person a is set to _infectiousness_ = 1. 
 
@@ -80,7 +80,9 @@ Once the _InfectioussSD_ parameter is assigned, we update the infectiousness of 
 - _beta_ = _alpha_ = 1 / (_InfectiousnessSD_**2)
 - _tn_ is the thread number
 - `gen_gamma_mt()` is their implementation of sampling from a gamma distribution, using Marsaglia-Tsang method but for multi-threading. 
-_Note: if we want to implement this using numpy.random.gamma(shape,scale), then shape=alpha and scale=1/beta, although not very important in the case of gamma(1,1) distribution_
+- _Note: if we want to implement this using numpy.random.gamma(shape,scale), then shape=alpha and scale=1/beta, although not very important in the case of gamma(1,1) distribution._
+
+Next, they define the probability of the person to be symptomatic (_ProbSymptomatic_), using the person's age groupe (_age_) and possible features such as proportion of symptomatic cases prevented by treatment, or proportion of symptomatic cases prevented by vaccination. In the absence of these features, _ProbSymptomatic_ = _ProportionSymptom[age]_, where _ProportionSymptom_ is the an array containing the proportion symptomatic by age group, and is set to 0.66 for each age group in the parameters input file (see [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), for parameter [Proportion symptomatic by age group]). Therefore, _ProbSymptomatic_ = 0.66 in the model. 
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

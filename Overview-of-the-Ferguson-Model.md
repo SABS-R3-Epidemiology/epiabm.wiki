@@ -70,3 +70,10 @@ In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`
 Xcg1 is a 32-bit integer pointer. In the fist thread, the initial s1 is set as the integer stored in memory that is pointed to by Xcg1. In the subsequent threads, s1 is initialised by the adjacent 32-bit integers in memory. The same method is used to initialise s2, using another 32-bit integer pointer Xcg2. It is important to note that s1 and s2 must be integers greater or equal to 1, and not exceeding 21474835621. Moreover, each thread will have different initial values for s1 and s2. 
 
 Then, the algorithm is applied and the values of s1 and s2 are updated. The subsequent use of the function `ranf_mt` will then use these new s1 and s2 values as initial value for the algorithm.
+
+# Distance metrics
+Covidsim contains distance metrics: Euclidean, Periodic-boundaries
+    and UTM. UTM takes inputs in with latitude and longitude
+    so considers large enough area where the curvature of Earth becomes relevant. For each metric there is an explicit
+    calculation of distance, and separately to calculate
+    the between grid points.

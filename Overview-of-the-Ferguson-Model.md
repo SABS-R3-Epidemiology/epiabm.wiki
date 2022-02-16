@@ -72,6 +72,10 @@ First of all, the method assigns the person to an age group:
 - It gets the person's age (`Hosts[ai].age`), and assign to the parameter _age_ = floor(`Hosts[ai].age` / `AGE_GROUP_WIDTH`), where `AGE_GROUP_WIDTH = 5` in the covid-sim model. 
 - It verifies that the age group is within bound of the set number of age groups. In the model, `NUM_AGE_GROUPS = 17`, so they work with 17 different age groups (or 16?) (of each 5 years of width). If _age_ >= `NUM_AGE_GROUPS`, then they reassign _age_ = `NUM_AGE_GROUPS` - 1. 
 
+Then, it sets the initial person's infectiousness, with the option of using the person's associated age group. If age is considered in the model, then `AgeInfectiousness` should be an array that can be accessible in the input parameter file to feed this parameter definition (parameter named "Age-dependent infectiousness", not currently found in the input parameter file in the covid-sim repository). If the age functionality is turned off, then `AgeInfectioussness` = 1, and the initial infectiousness of the person a is set to `infectiousness = 1`. 
+
+
+
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

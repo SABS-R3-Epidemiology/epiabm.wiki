@@ -76,6 +76,11 @@ Then, it sets the initial person's infectiousness, with the option of using the 
 
 Prior to this part, the parameter `InfectioussSD` is extracted from the input parameter file (parameter named "SD of individual variation in infectiousness"), and is set to 0 if it is not found, or if the parameter _k_ = "k of individual variation in infectiousness" is found in the input parameter file, then `InfectioussSD` = 1/sqrt(k). In our case, _k_ = 1 in the parameter file of covid-sim (and the parameter "SD of individual variation in infectiousness" is absent from the file), therefore `InfectioussSD` = 1. 
 
+Once the `InfectioussSD` parameter is assigned, we update the infectiousness of the person a if `InfectioussSD` > 0, where `infectiousness` = `infectiousness` * `gen_gamma_mt(_beta_, _alpha_, _tn_)`, where
+- _beta_ = _alpha_ = 1 / (`InfectiousnessSD`^2)
+- _tn_ is the thread number
+- `gen_gamma_mt()` is their 
+
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

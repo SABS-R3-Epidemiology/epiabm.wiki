@@ -63,11 +63,14 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 - Some more recording: It records data relating to the person who infected the targeted person with index `ai` (the infector): it adds to cumulative **TG (meaning to be determined)** the time difference between the time of infection of the person `ai` and the time of infection of the infector, it adds to cumulative **SI (meaning to be determined)** the time difference between the latent time of the person `ai` and the latent time of the infector, and it increases by one the number of **TG**. If `DoAdUnits` is true (activated), it increases by one the cumulative infections per admin units in the appropriate admin unit. Moreover, if the option to output the infection per age per admin unit is activated (`OutputAdUnitAge` is true), the prevalence of infection and the cumulative infection by age and admin unit are updated (each increased by one) for the appropriate age and admin unit (those of the targeted person `ai`). If the option to output a bitmap is activated, the necessary info is updated. If the option to record infection events is activated, the information of the infection event (the time of simulation, the person infected, the run number and the thread) is recorded using the method `RecordEvent` **(add description of method below)**.
 - If the time is greater than 0 (checks that we are not at initial time) and if the option `DoOneGen` is activated, it successively calls the methods `DoIncub`, `DoCase`, and `DoRecover` **(add description of methods below)**.
 
+
+
 ### Incubation Period
 In `Update.cpp`, description of the function `DoIncub`. The input parameters for the method are the person index (`ai`), the time step (`ts`) and the thread number (`tn`). 
-- First of all, the method assigns the person to an age group. 
-* * It gets the person's age (`Hosts[ai].age`), and assign to the parameter _age_ = floor(`Hosts[ai].age` / `AGE_GROUP_WIDTH`), where `AGE_GROUP_WIDTH = 5` in the covid-sim model. 
-* * It verifies that the age group is within bound of the set number of age groups. In the model, `NUM_AGE_GROUPS = 17`, so they work with 17 different age groups (or 16?) (of each 5 years of width). If _age_ >= `NUM_AGE_GROUPS`, then they reassign _age_ = `NUM_AGE_GROUPS` - 1. 
+
+First of all, the method assigns the person to an age group:
+- It gets the person's age (`Hosts[ai].age`), and assign to the parameter _age_ = floor(`Hosts[ai].age` / `AGE_GROUP_WIDTH`), where `AGE_GROUP_WIDTH = 5` in the covid-sim model. 
+- It verifies that the age group is within bound of the set number of age groups. In the model, `NUM_AGE_GROUPS = 17`, so they work with 17 different age groups (or 16?) (of each 5 years of width). If _age_ >= `NUM_AGE_GROUPS`, then they reassign _age_ = `NUM_AGE_GROUPS` - 1. 
 
 
 ## Random function

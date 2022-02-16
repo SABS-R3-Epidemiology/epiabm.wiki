@@ -84,7 +84,12 @@ Once the _InfectioussSD_ parameter is assigned, we update the infectiousness of 
 
 Next, they define the probability of the person to be symptomatic (_ProbSymptomatic_), using the person's age groupe (_age_) and possible features such as proportion of symptomatic cases prevented by treatment, or proportion of symptomatic cases prevented by vaccination. In the absence of these features, _ProbSymptomatic_ = _ProportionSymptom[age]_, where _ProportionSymptom_ is the array containing the proportion symptomatic by age group, and is set to 0.66 for each age group in the parameters input file (see [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), for parameter [Proportion symptomatic by age group]). Therefore, _ProbSymptomatic_ = 0.66 in the model. 
 
-They use this probability to define if the person will be symptomatic or asymptomatic. Using their implementation of random number generator, they generate a random number (between 0 and 1) and, if this number is smaller to _ProbSymptomatic_, they set the infection status of the person to `InfectiousAlmostSymptomatic`. They also update the _infectiousness_ = _infectiousness_ * _SymptInfectiousness_ * (-1), where _SymptInfectiousness_ = 1.5 in the input parameter file (see parameter [Symptomatic infectiousness relative to asymptomatic] in [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), because `P->SymptInfectiousness = Params::get_double(params, pre_params, "Symptomatic infectiousness relative to asymptomatic", 1.0, P);`).
+They use this probability to define if the person will be symptomatic or asymptomatic:
+- Using their implementation of random number generator, they generate a random number (between 0 and 1).
+- If this number is smaller to _ProbSymptomatic_, they set the infection status of the person to `InfectiousAlmostSymptomatic`. 
+- They also update the _infectiousness_ = _infectiousness_ * _SymptInfectiousness_ * (-1)
+- where _SymptInfectiousness_ = 1.5 in the input parameter file (see parameter [Symptomatic infectiousness relative to asymptomatic] in [here](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), because `P->SymptInfectiousness = Params::get_double(params, pre_params, "Symptomatic infectiousness relative to asymptomatic", 1.0, P);`).
+
 
 
 

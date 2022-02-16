@@ -51,12 +51,12 @@ Changes a person from susceptible to latently infected (exposed). The `DoInfect`
 - Some recording: It sets the infection time for this person at the current time step (calculated using number of time steps per day and the current time (in days). It calculates the radius squared of the targeted person's household (x and y coordinates) with the location of initial infection (a given parameter). It uses the function `ToInfected` to increase by one each of the following: the number of cumulative infection, the number of cumulative infection by type of infection, and the number of cumulative infection by age (of the person `ai` index). It also adds the newly calculated radius squared (see previous bullet point) to the sum of radius squares. If the new radius squared is bigger than the maximum radius squares recorded previously, it updates the maximum radius squared (this variable records the maximum radius squared starting from the initial infection point in space). Using the function `SusceptibletoLatent`, it changes the number of susceptible people (decreases by one) and of latently infected people (increased by one), decreases by one the pointer to latent in the targeted cell, and checks that the number of susceptible people is non-negative. 
 - It updates the position of the person's index, it moves it from the susceptible region to the front of the latent queue.
 - If `DoLatent` is true (i.e. if the latent status is enabled in the simulation, with parameter `DoLatent`), it assigns a latent time to the targeted person, done following the method here:
-* * First, _q_ is defined as the quantile of inverse CDF (cumulative distribution function) to choose latent period, and is set using an intern random function (**see `ranf_mt` in Rand.cpp and try to find out what it looks like**). 
-* * _i_ is defined as the floor function of _q_ times the constant `CDF_RES` (`CDF_RES` = 20 in the program).
-* * Then _i_ is substracted from _q_ to obtain the new value of _q_.
+* * _q_ = random_number * CDF, where random_number is between 0 and 1 and CDF = 20
+* * _i_ = floor function of _q_
+* * _q_ is redefined as _q_ = _q_ - _i_
 * * _t_ is the time (in days) in the simulation.
-* * _LatentPeriod_ (in days) is an input parameter equal to the mean of the inverse cumulative distribution function.
-* * _latent_icdf(i)_ is the _i_ i i.e. quantile of delay distributions from the latent infected status (inverse cumulative distribution functions), where _i_ is defined above.
+* * _LatentPeriod_ (in days) is an input parameter equal to the mean of the inverse cumulative distribution function, set at 4.59 in the Ferguson's model.
+* * _latent_icdf(i)_ is the _i_ i i.e. quantile of delay distributions from the latent infected status (inverse cumulative distribution functions), where _i_ is defined above, and the _latent_icdf_ is an array defined in Ferguson's model as [0	0.098616903	0.171170649	0.239705594	0.307516598	0.376194441	0.446827262	0.520343677	0.597665592	0.679808341	0.767974922	0.863671993	0.968878064	1.086313899	1.219915022	1.37573215	1.563841395	1.803041398	2.135346254	2.694118208	3.964172493]
 * * The latent time is defined as the floor function of 
 (0.5 + (_t_ - _LatentPeriod_ * log(_q_ * _latent_icdf(i+1)_ + (1 - _q_) * _latent_icdf(i)_)) * _TimeStepsPerDay_)
 - Else, the latent time is the current time step so the person will immediately move to the next infection status. (We suppose therefore that the latent time is the time at which the person stops being latent and transfers to the next infection status). 

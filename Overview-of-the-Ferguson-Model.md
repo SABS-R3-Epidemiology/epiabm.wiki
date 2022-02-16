@@ -95,7 +95,7 @@ They use this probability to define if the person will be symptomatic or asympto
 
 They have an option where severity is not taken into account in the infection states. We skip the case where the severity is ignored, and skip to the part where they consider severity in the model.
 
-In this subsection, the first thing they do is define the _CaseTime_, using the latent_time 
+In this subsection, the first thing they do is define the _CaseTime_, using the _latent_time_, the _ModelTimeStep_, and the _LatentToSymptDelay_ parameters. This last one, defined as the "Delay from end of latent period to start of symptoms", is taken from the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt) and is set to 0.5 (they assume average time to symptom onset is a day). They define _CaseTime_ = _latent_time_ + floor(_LatentToSymptDelay_ / _ModelTimeStep_).
 
 
 ## Random function

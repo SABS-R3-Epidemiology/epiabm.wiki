@@ -108,6 +108,9 @@ Then, they define the final disease severity of the person, a function of the pe
 * * _Prop_Critical_ByAge_ = [7.49444E-05 6.38641E-05 0.000117937 0.000241149 0.000538417 0.00103625 0.001634918 0.002491477 0.003467496 0.005775292 0.011995047 0.021699771 0.045590266 0.072008084 0.022603126 0.008167778 0.002560606]
 * * _Prop_Mild_ByAge_ = [0.666244874 0.666307235 0.666002907 0.665309462 0.663636419 0.660834577 0.657465236 0.65343285 0.650261465 0.64478501 0.633943755 0.625619329 0.609080537 0.600364976 0.5838608 0.566553872 0.564646465]
 
+Immediately after they decide the final disease severity, they decide the outcome (death or recovery) for the person, with their method `DecideIfPersonDies`(_ai_, _age, _tn_), for the person identified by the index _ai_, of age group _age_, and at thread number _tn_. The function is defined as follows, where they get the person's _Severity_Final_.
+
+
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 
 

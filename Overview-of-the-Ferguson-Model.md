@@ -93,6 +93,9 @@ They use this probability to define if the person will be symptomatic or asympto
 - and the infectiousness is updated to _infectiousness_ = _infectiousness_ * _AsymptInfectiousness_,
 - where _AsymptInfectiousness_ is potentially defined from a param file `P->AsymptInfectiousness = Params::get_double(params, pre_params, "Asymptomatic infectiousness relative to symptomatic", 1.0, P);`, and has a default value of 1. It seems no value is provided from the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), and therefore _AsymptInfectiousness_ = 1, and _infectiousness_ is unchanged. 
 
+They have an option where severity is not taken into account in the infection states. We skip the case where the severity is ignored, and skip to the part where they consider severity in the model.
+
+In this subsection, the first thing they do is define the _CaseTime_, using the latent_time 
 
 
 ## Random function

@@ -119,6 +119,7 @@ Immediately after they decide the final disease severity, they decide the outcom
 * * _CFR_Critical_ByAge_ = [0.5234896 0.5234896 0.5234896 0.5234896	0.5234896 0.5234896 0.5234896 0.5234896	0.5234896 0.5234896 0.5234896	0.5234896 0.5234896 0.5234896 0.5234896	0.5234896 0.5234896]
 * * _CFR_SARI_ByAge_ = [0.125893251	0.12261338 0.135672867 0.152667869 0.174303077 0.194187895 0.209361731 0.224432564 0.237013516 0.257828065 0.290874602 0.320763971	0.362563751 0.390965457	0.421151485 0.447545892	0.482]
 * * _CFR_ILI_ByAge_ = 0 for each group age. Therefore, with this set of parameters, a person with _ILI_ as final severity of infection will not die. 
+
 Then, there are additional features if the person is a care home resident (additional mortality).
 
 

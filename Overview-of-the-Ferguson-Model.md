@@ -122,6 +122,14 @@ Immediately after they decide the final disease severity, they decide the outcom
 
 Then, there are additional features if the person is a care home resident (additional mortality).
 
+Once the final severity state and the outcome (death or recovery) are defined, they go through each of the possible final severity state to define the transition times and the final recovery or death time. They implemented the option that someone who is recovering from Critical (Stepdown state) can die, but for simplicity we ignore this feature (so someone in the Stepdown class will recover).
+
+For each of the transition time calculation, they use a method from InverseCdf to sample from the input icdf. This method, called choose, takes in the mean of the icdf, the threadnumber `tn` and the `timesteps_per_day`, and returns the _Value_ as defined here:
+- with the generated random number _x_, they define _q_=_x_*CDF_RES
+- they define _i_ = floor(_q_)
+- they redefine _q_ = _q_ - _i_
+- they define _ti_ = _q_ * `icdf_values`[_i_+1] + (1 - _q_) * `icdf_values`[_i_]
+- finally, _Value_ = floor(0.5 + (_ti_ * `timesteps_per_day`)
 
 
 

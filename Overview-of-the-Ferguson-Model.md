@@ -108,7 +108,15 @@ Then, they define the final disease severity of the person, a function of the pe
 * * _Prop_Critical_ByAge_ = [7.49444E-05 6.38641E-05 0.000117937 0.000241149 0.000538417 0.00103625 0.001634918 0.002491477 0.003467496 0.005775292 0.011995047 0.021699771 0.045590266 0.072008084 0.022603126 0.008167778 0.002560606]
 * * _Prop_Mild_ByAge_ = [0.666244874 0.666307235 0.666002907 0.665309462 0.663636419 0.660834577 0.657465236 0.65343285 0.650261465 0.64478501 0.633943755 0.625619329 0.609080537 0.600364976 0.5838608 0.566553872 0.564646465]
 
-Immediately after they decide the final disease severity, they decide the outcome (death or recovery) for the person, with their method `DecideIfPersonDies`(_ai_, _age, _tn_), for the person identified by the index _ai_, of age group _age_, and at thread number _tn_. The function is defined as follows, where they get the person's _Severity_Final_.
+Immediately after they decide the final disease severity, they decide the outcome (death or recovery) for the person, with their method `DecideIfPersonDies`(_ai_, _age, _tn_), for the person identified by the index _ai_, of age group _age_, and at thread number _tn_. The function is defined as follows, where they get the person's _Severity_Final_, and the output is stored for each person in their attribute _to_die_ (set to 1 if the person will die). 
+- If the person's _Severity_Final_ is _Critical_: the person is set to die if a generated random number is less than _CFR_Critical_ByAge_(age)*_CFR_Critical_Scale_Current_
+
+Where 
+* * _CFR_Critical_ByAge_ = [0.5234896 0.5234896 0.5234896 0.5234896	0.5234896 0.5234896 0.5234896 0.5234896	0.5234896 0.5234896 0.5234896	0.5234896 0.5234896 0.5234896 0.5234896	0.5234896 0.5234896]
+* * _CFR_SARI_ByAge_ = [0.125893251	0.12261338 0.135672867 0.152667869 0.174303077 0.194187895 0.209361731 0.224432564 0.237013516 0.257828065 0.290874602 0.320763971	0.362563751 0.390965457	0.421151485 0.447545892	0.482]
+* * _CFR_ILI_ByAge_ = 0 for each group age.
+
+
 
 
 ## Random function

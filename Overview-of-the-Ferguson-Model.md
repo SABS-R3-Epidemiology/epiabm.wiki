@@ -93,6 +93,12 @@ They use this probability to define if the person will be symptomatic or asympto
 - and the infectiousness is updated to _infectiousness_ = _infectiousness_ * _AsymptInfectiousness_,
 - where _AsymptInfectiousness_ is potentially defined from a param file `P->AsymptInfectiousness = Params::get_double(params, pre_params, "Asymptomatic infectiousness relative to symptomatic", 1.0, P);`, and has a default value of 1. It seems no value is provided from the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), and therefore _AsymptInfectiousness_ = 1, and _infectiousness_ is unchanged. 
 
+If the person is asymptomatic, the time until recovery is calculated as follow:
+- _recovery_or_death_time_ = _latent_time_ + _infectious_icdf_.choose(_InfectionPeriod_, `tn`, _TimeStepsPerDay_)
+where the choose function associated with an inverse cdf is defined a bit further, with intakes _InfectionPeriod_ which is the mean of the icdf, the threadnumber and the number of time steps per day. It is applied to the _infectious_icdf_ defined in the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt), with reference (Cauchemez), as
+- _infectious_icdf_ =  [0	0.171566836	0.424943468	0.464725594	0.50866631	0.55773764	0.613298069	0.67732916	0.752886568	0.843151261	0.895791527	0.955973422	1.026225109	1.110607115	1.216272375	1.336349102	1.487791911	1.701882384	1.865779085	2.126940581	2.524164972]
+- with _InfectionPeriod_ = 14.
+
 They have an option where severity is not taken into account in the infection states. We skip the case where the severity is ignored, and skip to the part where they consider severity in the model.
 
 In this subsection, the first thing they do is define the _CaseTime_, using the _latent_time_, the _ModelTimeStep_, and the _LatentToSymptDelay_ parameters. This last one, defined as the "Delay from end of latent period to start of symptoms", is taken from the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt) and is set to 0.5 (they assume average time to symptom onset is a day). They define _CaseTime_ = _latent_time_ + floor(_LatentToSymptDelay_ / _ModelTimeStep_).

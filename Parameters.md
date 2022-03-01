@@ -17,8 +17,14 @@ We used these to obtain the average proportion for each final severity infection
 We used the Bayesian theorem to obtain the probability of a person to go to the next infection status knowing their current infection status, but not their final infection status. For example, people with final severity infection status of GP, Hosp or ICU all go through the GP status, and thus the probability of someone going to the GP infection status once they are symptomatic is 0.378695381426471. From the GP infection status, the proportion of people transferring to the hospital are everyone except those whose final severity status is mild or GP, among the people who are already in the GP infection status, ie (1 - (0.621304618573529 + 0.317010287294118))/0.378695381426471 = 0.162888424728069. Similarly, the other probabilities are obtained and we have
 
 - **prob_gp** = 0.378695381426471
-- **prob_gp_to_hosp** = 0.1628884247
+- **prob_gp_to_hosp** = 0.162888424728069
 - **prob_hosp_to_icu** = 0.3969284544
+
+To have these probabilities from the exposed infection status (instead of the symptomatic infection status), we retrieved from CovidSim the probability of an exposed person to become symptomatic **prob_symptomatic** = 0.66. Then, knowing an exposed individual either becomes asymptomatic (inverse of symptomatic), mild case (a subcase of being symptomatic) or GP case (the other subcase of being symptomatic), we calculated
+- **prob_exposed_to_asympt** = 0.33
+- **prob_exposed_to_mild** = 0.410061048258529
+- **prob_exposed_to_gp** = 0.249938951741471
+
 
 We also retrieved the mortality risks from CovidSim, that vary depending on the person's group age, and that are applied in CovidSim only once the final severity infection status is determined. For example, for someone whose final infection status is hospitalised, which means they will not transfer to the ICU, they would apply the mortality risk then to decide if the person will die or recover. Their mortality risks are
 - _CFR_ILI_ByAge_ = [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
@@ -30,7 +36,22 @@ We used these to obtain the average mortality risk for each of these final sever
 - **mortality_prob_hosp** = 0.267637610176471
 - **mortality_prob_icu** = 0.5234896
 
-Finally, we calculated the direct probability to move to each next infection status and stocked them in a matrix. 
+Finally, we calculated the remaining direct probabilities to move to each next infection status (or recovery or death status). The complete list of probabilities are below, which will be stocked in a matrix. 
+- **prob_exposed_to_asympt** = 0.33
+- **prob_exposed_to_mild** = 0.410061048258529
+- **prob_exposed_to_gp** = 0.249938951741471
+- **prob_asympt_to_recov** = 1
+- **prob_mild_to_recov** = 1
+- **prob_gp_to_recov** = 0.837111575271931
+- **prob_gp_to_hosp** = 0.162888424728069
+- **prob_gp_to_death** = 0
+- **prob_hosp_to_recov** = 
+- **prob_hosp_to_icu** = 0.3969284544
+- **prob_hosp_to_death** = 0.161404627229571
+- **prob_hosp_to_recover** = 0.44166691836952
+- **prob_icu_to_icurecov** = 0.4765104
+- **prob_icu_to_death** = 0.5234896
+- **prob_icurecov_to_recov** = 1
 
 ## Transition Times
 Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    

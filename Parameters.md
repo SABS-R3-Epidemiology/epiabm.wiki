@@ -20,6 +20,18 @@ We used the Bayesian theorem to obtain the probability of a person to go to the 
 - **prob_gp_to_hosp** = 0.1628884247
 - **prob_hosp_to_icu** = 0.3969284544
 
+We also retrieved the mortality risks from CovidSim, that vary depending on the person's group age, and that are applied in CovidSim only once the final severity infection status is determined. For example, for someone whose final infection status is hospitalised, which means they will not transfer to the ICU, they would apply the mortality risk then to decide if the person will die or recover. Their mortality risks are
+- _CFR_ILI_ByAge_ = [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+- _CFR_SARI_ByAge_ = [0.125893251 0.12261338 0.135672867 0.152667869 0.174303077 0.194187895 0.209361731 0.224432564 0.237013516 0.257828065 0.290874602 0.320763971 0.362563751 0.390965457 0.421151485 0.447545892 0.482]
+- _CFR_Critical_ByAge_ = [0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896]
+
+We used these to obtain the average mortality risk for each of these final severity infection states:
+- **mortality_prob_gp** = 0
+- **mortality_prob_hosp** = 0.267637610176471
+- **mortality_prob_icu** = 0.5234896
+
+Finally, we calculated the direct probability to move to each next infection status and stocked them in a matrix. This table is the equivalent of the transmission status matrix. 
+
 
 ## Transition Times
 Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    
@@ -48,5 +60,3 @@ icu_to_icurecov_icdf = [0, 1.308310071, 1.87022015, 2.338694632, 2.76749788, 3.1
 icu_to_death_icdf = [0, 1.60649128, 2.291051747, 2.860938008, 3.382077741, 3.880425012, 4.37026577, 4.861330415, 5.361460943, 5.877935626, 6.4183471, 6.991401405, 7.607881726, 8.282065409, 9.034104744, 9.894486491, 10.91341144, 12.18372915, 13.9113346, 16.74394356, 22.96541429]
 - **icurecov_to_recov_icdf** : _ICDF of the transition from the ICU recovery infection status to recovery._    
 icurecov_to_recov_icdf = [0, 0.133993315, 0.265922775, 0.402188416, 0.544657341, 0.694774487, 0.853984373, 1.023901078, 1.206436504, 1.403942719, 1.619402771, 1.856711876, 2.121118605, 2.419957988, 2.763950408, 3.169692564, 3.664959893, 4.301777536, 5.196849239, 6.7222126, 10.24997697]
-
-## Mortality Risks

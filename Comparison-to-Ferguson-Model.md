@@ -36,6 +36,12 @@ This page details the location and nature of any alternative implementations we 
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 
+### Set Infectiousness in Host Progression Sweep
+**Location:** `pyEpiabm/pyEpiabm/sweep/host_progression_sweep.py`, the `_set_infectiousness` method.
+**Ferguson:** Defines the infectiousness of a symptomatic infected person as negative.
+**Alternative:** We differ and conserve the infectiousness as a positive number. The difference between the infectiousness of an asymptomatic or symptomatic infected person will be asserted in a different way.
+**Motivation:** It seems more natural and clearer approach, thus a better implementation.
+**Behaviour:** It should not affect the behaviour of the rest of the model, as the difference between the infectiousness of an asymptomatic vs symptomatic infected person will be measured using the infection status attribute of the person. 
 
 
 ## Spatial Infection Sweeps

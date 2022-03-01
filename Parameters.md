@@ -45,10 +45,9 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 - **prob_gp_to_recov** = 0.837111575271931
 - **prob_gp_to_hosp** = 0.162888424728069
 - **prob_gp_to_death** = 0
-- **prob_hosp_to_recov** = 
+- **prob_hosp_to_recov** = 0.44166691836952
 - **prob_hosp_to_icu** = 0.3969284544
 - **prob_hosp_to_death** = 0.161404627229571
-- **prob_hosp_to_recover** = 0.44166691836952
 - **prob_icu_to_icurecov** = 0.4765104
 - **prob_icu_to_death** = 0.5234896
 - **prob_icurecov_to_recov** = 1

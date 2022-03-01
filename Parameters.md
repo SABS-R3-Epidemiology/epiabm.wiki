@@ -31,7 +31,11 @@ We used these to obtain the average mortality risk for each of these final sever
 - **mortality_prob_icu** = 0.5234896
 
 Finally, we calculated the direct probability to move to each next infection status and stocked them in a matrix. This table is the equivalent of the transmission status matrix. 
-
+| |Susceptible | Exposed | InfectAsympt |
+---------------------------------------
+|Susceptible| | | |
+|Exposed | | | |
+|InfectAsympt | | | |
 
 ## Transition Times
 Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    

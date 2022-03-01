@@ -5,7 +5,8 @@ Here is a description of the parameters used in the Epiabm model. Most are taken
 ## Infection Status Probabilities
 
 ## Transition Times
-Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). 
+Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    
+
 - **latent_period_icdf** : _ICDF of the transition from latent (exposed) to infectious (either asymptomatic, mild or of severity to consult a GP). Notes from Ferguson: Using State E (Latent infection) from KW._   
 latent_period_icdf = [0, 0.098616903, 0.171170649, 0.239705594, 0.307516598, 0.376194441, 0.446827262, 0.520343677, 0.597665592, 0.679808341, 0.767974922, 0.863671993, 0.968878064, 1.086313899, 1.219915022, 1.37573215, 1.563841395, 1.803041398, 2.135346254, 2.694118208, 3.964172493]
 - **asympt_infect_icdf** : _ICDF of the transition from the asymptomatic infection status to recovered. Notes from Ferguson: Using State I_A^i (Asymptomatic infection) from KW. In CovidSim, asymptomatics (or everyone if not doing severity) just use ICDF for Infectious Period, so this is Infectious Period ICDF._   

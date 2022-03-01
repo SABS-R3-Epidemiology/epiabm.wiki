@@ -2,17 +2,20 @@ Here is a description of the parameters used in the Epiabm model. Most are taken
 
 # Parameters in Host Progression
 
-## Infection Status Probabilities
+## Infection Status Matrix Probabilities
 First, we retrieved the parameters that were used in CovidSim, the proportion of people for each of the final severity infection status, depending on their age group (the missing infection status is mild, which is the remaining of the proportions), once they are set to be symptomatic infectious:
 - _Prop_ILI_ByAge_ = [0.333122437 0.333153617 0.333001453 0.332654731 0.33181821 0.330417289 0.328732618 0.326716425 0.325130732 0.322392505 0.316971878 0.312809664 0.304540269 0.300182488 0.2919304 0.283276936 0.282323232]
 - _Prop_SARI_ByAge_ = [0.000557744 0.000475283 0.000877703 0.001794658 0.004006955 0.007711884 0.012167229 0.017359248 0.021140307 0.027047193 0.03708932 0.039871236 0.040788928 0.027444452 0.101605674 0.142001415 0.150469697]
 - _Prop_Critical_ByAge_ = [7.49444E-05 6.38641E-05 0.000117937 0.000241149 0.000538417 0.00103625 0.001634918 0.002491477 0.003467496 0.005775292 0.011995047 0.021699771 0.045590266 0.072008084 0.022603126 0.008167778 0.002560606]    
+
 We used these to obtain the average proportion for each final severity infection status, and we obtained (using now our notation for the infection status) :
 - _prop_final_gp_ = 0.317010287294118
 - _prop_final_hosp_ = 0.0372005250588235
 - _prop_final_icu_ = 0.0244845690735294
 - _prop_final_mild_ = 0.621304618573529    
+
 We used the Bayesian theorem to obtain the probability of a person to go to the next infection status knowing their current infection status, but not their final infection status. For example, people with final severity infection status of GP, Hosp or ICU all go through the GP status, and thus the probability of someone going to the GP infection status once they are symptomatic is 0.378695381426471. From the GP infection status, the proportion of people transferring to the hospital are everyone except those whose final severity status is mild or GP, among the people who are already in the GP infection status, ie (1 - (0.621304618573529 + 0.317010287294118))/0.378695381426471 = 0.162888424728069. Similarly, the other probabilities are obtained and we have
+
 - **prob_gp** = 0.378695381426471
 - **prob_gp_to_hosp** = 0.1628884247
 - **prob_hosp_to_icu** = 0.3969284544

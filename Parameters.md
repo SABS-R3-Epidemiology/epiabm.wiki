@@ -2,7 +2,7 @@ Here is a description of the parameters used in the Epiabm model. Most are taken
 
 # Parameters in Host Progression
 
-## Infection Status Matrix Probabilities
+## Infection Status Matrix
 First, we retrieved the parameters that were used in CovidSim, the proportion of people for each of the final severity infection status, depending on their age group (the missing infection status is mild, which is the remaining of the proportions), once they are set to be symptomatic infectious:
 - _Prop_ILI_ByAge_ = [0.333122437 0.333153617 0.333001453 0.332654731 0.33181821 0.330417289 0.328732618 0.326716425 0.325130732 0.322392505 0.316971878 0.312809664 0.304540269 0.300182488 0.2919304 0.283276936 0.282323232]
 - _Prop_SARI_ByAge_ = [0.000557744 0.000475283 0.000877703 0.001794658 0.004006955 0.007711884 0.012167229 0.017359248 0.021140307 0.027047193 0.03708932 0.039871236 0.040788928 0.027444452 0.101605674 0.142001415 0.150469697]

@@ -178,6 +178,8 @@ In the above lines, the parameters are taken from the [parameters file](https://
 * * _Mean_CriticalToDeath_ = 1
 * * _Mean_CritRecovToRecov_ = 1
 
+Once the transition times are defined, still in the `DoIncub` method, they add some optional features concerning detection of new cases and digital contact tracing. Finally, pointers are updated with `LatentToInfectious` (one fewer person latently infected, ie exposed, and one more infectious person), and they update the cell. 
+
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 
 

@@ -87,7 +87,8 @@ Next, they define the probability of the person to be symptomatic (_ProbSymptoma
 They use this probability to define if the person will be symptomatic or asymptomatic:
 - Using their implementation of random number generator, they generate a random number (between 0 and 1).
 - If this number is smaller to _ProbSymptomatic_, they set the infection status of the person to `InfectiousAlmostSymptomatic`, 
-- they also update the _infectiousness_ = _infectiousness_ * _SymptInfectiousness_ * (-1) **(confirm about negative sign, doesn't make sense right now)**,
+- they also update the _infectiousness_ = _infectiousness_ * _SymptInfectiousness_ * (-1),
+* * **Note: they set the infectiousness of a symptomatic infected person negative for further fonctionality, and then use the absolute value to measure the true infectiousness.**
 - where _SymptInfectiousness_ is defined from the param files as `P->SymptInfectiousness = Params::get_double(params, pre_params, "Symptomatic infectiousness relative to asymptomatic", 1.0, P);`. Looking at the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt) (see parameter [Symptomatic infectiousness relative to asymptomatic]), _SymptInfectiousness_ = 1.5 in the input parameter file.
 - Otherwise (if the random number is equal or greater to _ProbSymptomatic_), the infection status is set to `InfectiousAsymptomaticNotCase`,
 - and the infectiousness is updated to _infectiousness_ = _infectiousness_ * _AsymptInfectiousness_,

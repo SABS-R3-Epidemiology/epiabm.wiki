@@ -128,18 +128,33 @@ Immediately after they decide the final disease severity, they decide the outcom
 
 Then, there are additional features if the person is a care home resident (additional mortality).
 
-Once the final severity state and the outcome (death or recovery) are defined, they go through each of the possible final severity state to define the transition times and the final recovery or death time. They implemented the option that someone who is recovering from Critical (Stepdown state) can die, but for simplicity we ignore this feature (so someone in the Stepdown class will recover).
+Once the final severity state and the outcome (death or recovery) are defined, they go through each of the possible final severity state to define the transition times and the final recovery or death time. They implemented the option that someone who is recovering from Critical (Stepdown state) can die.
 
-For each of the transition time calculation, they use a method from InverseCdf to sample from the input icdf. This method, called choose, takes in the mean of the icdf, the threadnumber `tn` and the `timesteps_per_day`, and returns the _Value_ as defined here:
+For each of the transition time calculation, they use a method from InverseCdf to sample from the input icdf. This method, named `choose`, takes in the mean of the icdf, the threadnumber `tn` and the `timesteps_per_day`, and returns the _Value_ as defined here:
 - with the generated random number _x_, they define _q_=_x_*CDF_RES
 - they define _i_ = floor(_q_)
 - they redefine _q_ = _q_ - _i_
 - they define _ti_ = _q_ * `icdf_values`[_i_+1] + (1 - _q_) * `icdf_values`[_i_]
 - finally, _Value_ = floor(0.5 + (_ti_ * `timesteps_per_day`)
 
+If the final severity state is mild, 
+- _recovery_or_death_time_ = _CaseTime_ + _MildToRecovery_icdf_.`choose` with _Mean_MildToRecovery_
 
+If the final severity state is ILI,
+- If set to die, _recovery_or_death_time_ = _CaseTime_ + _ILIToDeath_icdf_.`choose` with _Mean_MildToRecovery_ with _Mean_ILIToDeath_
+- Else, if set to recover, _recovery_or_death_time_ = _CaseTime_ + _ILIToRecovery_icdf_.`choose` with _Mean_ILIToRecovery_
 
+If the final severity state is SARI,
+- _SARITime_ = _CaseTime_ + _ILIToSARI_icdf_.`choose` with _Mean_ILIToSARI_
+- Then, if set to die, _recovery_or_death_time_ = _SARITime_ + _SARIToDeath_icdf_.`choose` with _Mean_SARIToDeath_
+- or, if set to recover, _recovery_or_death_time_ = _SARITime_ + _SARIToRecovery_icdf_.`choose` with _Mean_SARIToRecovery_
 
+Finally, if the final severity state is critical,
+- _SARITime_ = _CaseTime_ + _ILIToSARI_icdf_.`choose` with _Mean_ILIToSARI_
+- _CriticalTime_ = _SARITime_ + _SARIToCritical_icdf_.`choose` with _Mean_SARIToCritical_
+- If set to die, _recovery_or_death_time_ = _CriticalTime_ + _CriticalToDeath_icdf_.`choose` with _Mean_CriticalToDeath_
+- or, if set to recover, _Stepdown_time_ = _CriticalTime_ + _CriticalToCritRecover_icdf_.`choose` with _Mean_CriticalToCriticalRecovery_
+and _recovery_or_death_time_ = _Stepdown_time_ + _CritRecovToRecov_icdf_`choose` with _Mean_CritRecovToRecovery_
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

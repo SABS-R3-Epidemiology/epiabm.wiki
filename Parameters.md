@@ -1,0 +1,1 @@
+Here is a description of the parameters used in the Epiabm model. Most are taken from CovidSim parameter file `preUK_R0=2.0.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files). When possible, original references for the parameters are given. 

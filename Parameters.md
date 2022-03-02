@@ -62,6 +62,8 @@ These values correspond (_almost_) to the ones used in CovidSim. In [Report 9](h
 _We assume that symptomatic individuals are 50% more infectious than asymptomatic individuals. Individual infectiousness is assumed to be variable, described by a gamma distribution with mean 1 and shape parameter alpha = 0.25._     
 This is not what is found in the most recent source code of CovidSim (2022), where they sample from a gamma distribution of beta and alpha parameter = `1 / (P.InfectiousnessSD * P.InfectiousnessSD)`, where we have found that `P.InfectiousnessSD` = 1. The distribution of gamma(0.25, 1) is illustrated below as well.
 
+![Distribution gamma(1,1)](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_dist_gamma11.png)
+![Distribution gamma(0.25,1)](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_dist_gamma251.png)
 
 
 ## Transition Times

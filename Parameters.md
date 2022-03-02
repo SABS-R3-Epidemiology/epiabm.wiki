@@ -31,7 +31,7 @@ We also retrieved the mortality risks from CovidSim, that vary depending on the 
 - _CFR_SARI_ByAge_ = [0.125893251 0.12261338 0.135672867 0.152667869 0.174303077 0.194187895 0.209361731 0.224432564 0.237013516 0.257828065 0.290874602 0.320763971 0.362563751 0.390965457 0.421151485 0.447545892 0.482]
 - _CFR_Critical_ByAge_ = [0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896 0.5234896]
 
-These case fatality ratios (CFR) seem to be taken from [Verity et al. (preprint 2020)](https://www.medrxiv.org/content/10.1101/2020.03.09.20033357v1), according to Ferguson et al. in [Report 9](https://www.imperial.ac.uk/media/imperial-college/medicine/mrc-gida/2020-03-16-COVID19-Report-9.pdf).
+These case fatality ratios (CFR) seem to be taken from [Verity et al. (2020)](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(20)30243-7/fulltext), according to Ferguson et al. in [Report 9](https://www.imperial.ac.uk/media/imperial-college/medicine/mrc-gida/2020-03-16-COVID19-Report-9.pdf).
 
 We used these to obtain the average mortality risk for each of these final severity infection states:
 - **mortality_prob_gp** = 0

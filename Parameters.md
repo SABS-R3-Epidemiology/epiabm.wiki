@@ -54,9 +54,12 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 
 
 ## Infectiousness
-An infected person has an associated infectiousness, given once they leave the exposed infection status. The initial infectiousness is sampled from a gamma(1,1) distribution (see figure below to see distribution). Then, a scaling is applied based on the infection status of the person. If the person is asymptomatic, the infectiousness is multiplied by **asympt_infectiousness**. If the person is symptomatic, ie if the person is in the mild infection status or the GP infection status, the infectiousness is multiplied by **sympt_infectiousness**. These values are taken from CovidSim (_further references needed_) and are
+An infected person has an associated infectiousness, given once they leave the exposed infection status. The initial infectiousness is sampled from a gamma(1,1) distribution (see figure below to see distribution). Then, a scaling is applied based on the infection status of the person. If the person is asymptomatic, the infectiousness is multiplied by **asympt_infectiousness**. If the person is symptomatic, ie if the person is in the mild infection status or the GP infection status, the infectiousness is multiplied by **sympt_infectiousness**. In our model, these are
 - **asympt_infectiousness** = 1
 - **sympt_infectiousness** = 1.5
+
+These values correspond (_almost_) to the ones used in CovidSim. In Report 9, Ferguson et al. report "We assume that symptomatic individuals are 50% more infectious than asymptomatic individuals. Individual infectiousness is assumed to be variable, described by a gamma distribution with mean 1 and shape parameter alpha =0.25." This is not what is found in the source code of CovidSim, where they sample from a gamma distribution of mean and shape parameter = `1 / (P.InfectiousnessSD * P.InfectiousnessSD)`, where we have found that `P.InfectiousnessSD` = 1.
+
 
 ## Transition Times
 Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    

@@ -52,6 +52,12 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 - **prob_icu_to_death** = 0.5234896
 - **prob_icurecov_to_recov** = 1
 
+
+## Infectiousness
+An infected person has an associated infectiousness, given once they leave the exposed infection status. The initial infectiousness is sampled from a gamma(1,1) distribution (see figure below to see distribution). Then, a scaling is applied based on the infection status of the person. If the person is asymptomatic, the infectiousness is multiplied by **asympt_infectiousness**. If the person is symptomatic, ie if the person is in the mild infection status or the GP infection status, the infectiousness is multiplied by **sympt_infectiousness**. These values are taken from CovidSim (_further references needed_) and are
+- **asympt_infectiousness** = 1
+- **sympt_infectiousness** = 1.5
+
 ## Transition Times
 Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    
 

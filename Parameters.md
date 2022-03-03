@@ -21,7 +21,7 @@ We used the Bayesian theorem to obtain the probability of a person to go to the 
 - **prob_hosp_to_icu** = 0.3969284544
 
 To have these probabilities from the exposed infection status (instead of the symptomatic infection status), we retrieved from CovidSim the probability of an exposed person to become symptomatic **prob_symptomatic** = 0.66. Then, knowing an exposed individual either becomes asymptomatic (inverse of symptomatic), mild case (a subcase of being symptomatic) or GP case (the other subcase of being symptomatic), we calculated
-- **prob_exposed_to_asympt** = 0.33
+- **prob_exposed_to_asympt** = 0.34
 - **prob_exposed_to_mild** = 0.410061048258529
 - **prob_exposed_to_gp** = 0.249938951741471
 
@@ -39,7 +39,7 @@ We used these to obtain the average mortality risk for each of these final sever
 - **mortality_prob_icu** = 0.5234896
 
 Finally, we calculated the remaining direct probabilities to move to each next infection status (or recovery or death status). The complete list of probabilities are below, which will be stocked in a matrix. 
-- **prob_exposed_to_asympt** = 0.33
+- **prob_exposed_to_asympt** = 0.34
 - **prob_exposed_to_mild** = 0.410061048258529
 - **prob_exposed_to_gp** = 0.249938951741471
 - **prob_asympt_to_recov** = 1

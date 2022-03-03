@@ -142,7 +142,7 @@ If the final severity state is mild,
 - _recovery_or_death_time_ = _CaseTime_ + _MildToRecovery_icdf_.`choose` with _Mean_MildToRecovery_
 
 If the final severity state is ILI,
-- If set to die, _recovery_or_death_time_ = _CaseTime_ + _ILIToDeath_icdf_.`choose` with _Mean_MildToRecovery_ with _Mean_ILIToDeath_
+- If set to die, _recovery_or_death_time_ = _CaseTime_ + _ILIToDeath_icdf_.`choose` with _Mean_ILIToDeath_
 - Else, if set to recover, _recovery_or_death_time_ = _CaseTime_ + _ILIToRecovery_icdf_.`choose` with _Mean_ILIToRecovery_
 
 If the final severity state is SARI,

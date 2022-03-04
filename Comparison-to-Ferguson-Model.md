@@ -26,8 +26,8 @@ This page details the location and nature of any alternative implementations we 
 
 ### Update Place Sweep
 **Location:** `pyEpiabm/pyEpiabm/update_place_sweep.py`, the `sweeper()` function for household infections.  
-**Ferguson:** Considers whether people in a microcell will be present in any place using a calculation involving on Euclidean distance to the place. Runs for every time-step in the model and for every person in the microcell.   
-**Alternative:** We differ from Ferguson here, as the population of the place is reconfigured at each time step to produce a list of people from the microcell who are present in each place at each time-point.   
+**Ferguson:** Considers whether people in a cell will be present in any place using a calculation involving on Euclidean distance to the place. Runs for every time-step in the model and for every person in the microcell.   
+**Alternative:** We differ from Ferguson here, as the population of the place is reconfigured at each time step to produce a list of people from the cell who are present in each place at each time-point.   
 **Motivation:** This increases readability. We also create functions to calculate place susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
@@ -50,6 +50,13 @@ This page details the location and nature of any alternative implementations we 
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 
+### Place Sweep
+**Location:** `pyEpiabm/pyEpiabm/place_sweep.py`, the `sweeper()` function for place infections.  
+**Ferguson:** Implement a place sweep as the first part of the loop considering infection events. Allows for various interventions such as movement restrictions to be implemented. Ferguson differentiates between Hotel-type places which travelling hosts are associated with, and non-Hotel-type places.   
+**Alternative:** We mostly follow Ferguson here, though loop through the population on each section of the sweep to increase reader clarity.  
+**Motivation:** Small increases to readability. We also create functions to calculate household susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
+**Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
+**Validation:** This has not been explicitly validated against the Ferguson implementation.
 
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py`

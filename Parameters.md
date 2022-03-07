@@ -54,7 +54,7 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 - **prob_icu_to_death** = 0.5234896
 - **prob_icurecov_to_recov** = 1
 
-
+The completed state transition matrix is then used to stochastically change the infection state of a single person vector. This is done by treating the state transition matrix as a stochastic matrix for a Markov process. The calculation is completed by multiplying the single person vector by the state transition matrix from the left.
 ## Infectiousness
 An infected person has an associated infectiousness, given once they leave the exposed infection status. The initial infectiousness is sampled from a gamma(1,1) distribution (see figure below to see distribution). Then, a scaling is applied based on the infection status of the person. If the person is asymptomatic, the infectiousness is multiplied by **asympt_infectiousness**. If the person is symptomatic, ie if the person is in the mild infection status or the GP infection status, the infectiousness is multiplied by **sympt_infectiousness**. In our model, these are
 - **asympt_infectiousness** = 1

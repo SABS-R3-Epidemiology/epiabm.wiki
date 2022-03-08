@@ -35,6 +35,6 @@ This page details the location and nature of any changes we have made to the Fer
 **Motivation:** It is simpler and should not change the result.    
 **Behaviour:** It does not change the resulting sampling.    
 **Validation:** We compared below the distribution of sampling for latent time for the two methods. The results are very similar and do not seem to be significantly different. 
-![Distribution of random.random() function](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/latent_time_noexp.png)
+![Distribution of random.random() function](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/latent_time_noexp.png | width=100)
 ![Distribution of random.random() function](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/latent_time_exp.png)
 

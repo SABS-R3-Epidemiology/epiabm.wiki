@@ -76,6 +76,8 @@ Then, it sets the initial person's infectiousness, with the option of using the 
 
 Prior to this part, the parameter _InfectioussSD_ is extracted from the input parameter file (parameter named "SD of individual variation in infectiousness"), and is set to 0 if it is not found, or if the parameter _k_ = "k of individual variation in infectiousness" is found in the input parameter file, then _InfectioussSD_ = 1/sqrt(_k_). In our case, _k_ = 1 in the parameter file of covid-sim (and the parameter "SD of individual variation in infectiousness" is absent from the file), therefore _InfectioussSD_ = 1. 
 
+**Might need to adjust regarding Infectiousness Profile**
+
 Once the _InfectioussSD_ parameter is assigned, we update the infectiousness of the person a if _InfectioussSD_ > 0, with _infectiousness_ = _infectiousness_ * `gen_gamma_mt`(_beta_, _alpha_, _tn_), where
 - _beta_ = _alpha_ = 1 / (_InfectiousnessSD_**2)
 - _tn_ is the thread number
@@ -180,6 +182,9 @@ In the above lines, the parameters are taken from the [parameters file](https://
 * * _Mean_CritRecovToRecov_ = 1
 
 Once the transition times are defined, still in the `DoIncub` method, they add some optional features concerning detection of new cases and digital contact tracing. Finally, pointers are updated with `LatentToInfectious` (one fewer person latently infected, ie exposed, and one more infectious person), and they update the cell. 
+
+## Infectiousness Profile
+
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

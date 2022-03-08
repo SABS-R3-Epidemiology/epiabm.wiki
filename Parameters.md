@@ -96,7 +96,9 @@ icu_to_icurecov_icdf = [0, 1.308310071, 1.87022015, 2.338694632, 2.76749788, 3.1
 - **icu_to_death_icdf** : _ICDF of the transition from the ICU infection status to death. Notes from Ferguson: Using State ICU_D^i._   
 icu_to_death_icdf = [0, 1.60649128, 2.291051747, 2.860938008, 3.382077741, 3.880425012, 4.37026577, 4.861330415, 5.361460943, 5.877935626, 6.4183471, 6.991401405, 7.607881726, 8.282065409, 9.034104744, 9.894486491, 10.91341144, 12.18372915, 13.9113346, 16.74394356, 22.96541429]
 - **icurecov_to_recov_icdf** : _ICDF of the transition from the ICU recovery infection status to recovery._    
-icurecov_to_recov_icdf = [0, 0.133993315, 0.265922775, 0.402188416, 0.544657341, 0.694774487, 0.853984373, 1.023901078, 1.206436504, 1.403942719, 1.619402771, 1.856711876, 2.121118605, 2.419957988, 2.763950408, 3.169692564, 3.664959893, 4.301777536, 5.196849239, 6.7222126, 10.24997697]
+icurecov_to_recov_icdf = [0, 0.133993315, 0.265922775, 0.402188416, 0.544657341, 0.694774487, 0.853984373, 1.023901078, 1.206436504, 1.403942719, 1.619402771, 1.856711876, 2.121118605, 2.419957988, 2.763950408, 3.169692564, 3.664959893, 4.301777536, 5.196849239, 6.7222126, 10.24997697]     
 
 To obtain the transition time between two specific statuses, the ICDF and the mean transition times are used. The mean transition times are taken from the CovidSim parameter file `preUK_R0=2.0.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files). _(Find and add original references)_    
-- **latent_period** = 4.59 : Mean transition time from the exposed infection status to the next infected infection status. 
+- **latent_period** = 4.59, mean transition time from the exposed infection status to the next infected infection status. 
+- **asympt_infect_period** = 14, mean transition time from the asymptomatic infected status to recovered.
+- **mean_mild_to_recov** = 7

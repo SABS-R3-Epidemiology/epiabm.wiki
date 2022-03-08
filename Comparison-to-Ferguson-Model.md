@@ -62,3 +62,14 @@ This page details the location and nature of any alternative implementations we 
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py`
 
 We implemented the algorithm in Ferguson's model `ranf_mt`, but adapted it so it is used on only 1 thread (as there will be no multi-threading in the python version). Instead of initialising s1 and s2 using a 32-bit integer pointer and using the thread number, we set s1 and s2 to initial "random" integers, s1 = 163858 and s2 = 6573920043. The remaining of the algorithm is exactly the same. 
+
+
+
+## InverseCdf Method Choose
+**Location:** `pyEpiabm/pyEpiabm/utility/inverse_cdf`    
+**Change:** We implemented two similar `choose` method that can be found in CovidSim, one without exponentialisation and one with negative exponentialisation on which is applied the natural logarithm and then multiplied by one. For simplicity, in the program we use the method without exponentialisation.    
+**Motivation:** It is simpler and should not change the result.    
+**Behaviour:** It does not change the resulting sampling.    
+**Validation:** We compared below the distribution of sampling for latent time for the two methods. The results are very similar and do not seem to be significantly different.    
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/latent_time_noexp.png" width="400">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/latent_time_exp.png" width="400">

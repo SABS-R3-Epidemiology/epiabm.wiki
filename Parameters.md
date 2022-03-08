@@ -114,7 +114,7 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 
 The distribution of the sampled transition times are illustrated below for each transition.    
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/latent_time.png" width="300">
-<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/asympt_to_recov_time.png" width="400">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/asympt_to_recov_time.png" width="600">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/mild_to_recov_time.png" width="300">
 
 # Parameters in Infection Sweeps

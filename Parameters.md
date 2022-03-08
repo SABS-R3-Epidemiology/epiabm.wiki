@@ -116,3 +116,4 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 ## Household Infections
 
 - **household_transmission** = 0.1 - (Household Attack Rate adjusted to be the same as Cauchemez 2004 for R<sub>0</sub> = 1.3)
+- **false_positive_rate** = 0 - (Assume to be zero initially)

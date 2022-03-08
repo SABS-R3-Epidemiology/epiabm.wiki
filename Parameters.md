@@ -111,3 +111,8 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 - **mean_icu_to_icurecov** = 1
 - **mean_icu_to_death** = 1
 - **mean_icurecov_to_recov** = 1
+
+# Parameters in Infection Sweeps
+## Household Infections
+
+- **household_transmission** = 0.1 - (Household Attack Rate adjusted to be the same as Cauchemez 2004 for $R_{0} = 1.3.)

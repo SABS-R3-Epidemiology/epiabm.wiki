@@ -55,6 +55,8 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 - **prob_icurecov_to_recov** = 1
 
 The completed state transition matrix is then used to stochastically change the infection state of a single person vector. This is done by treating the state transition matrix as a stochastic matrix for a Markov process. The calculation is completed by multiplying the single person vector by the state transition matrix from the left.
+
+
 ## Infectiousness
 An infected person has an associated infectiousness, given once they leave the exposed infection status. The initial infectiousness is sampled from a gamma(1,1) distribution (see figure below to see distribution). Then, a scaling is applied based on the infection status of the person. If the person is asymptomatic, the infectiousness is multiplied by **asympt_infectiousness**. If the person is symptomatic, ie if the person is in the mild infection status or the GP infection status, the infectiousness is multiplied by **sympt_infectiousness**. In our model, these are
 - **asympt_infectiousness** = 1
@@ -69,9 +71,9 @@ This is not what is found in the most recent source code of CovidSim (2022), whe
 
 
 ## Transition Times
-Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array.    
+Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array. These ICDFs are taken from the CovidSim parameter file `preUK_R0=2.0.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files). _(Find and add original references)_
 
-- **latent_period_icdf** : _ICDF of the transition from latent (exposed) to infectious (either asymptomatic, mild or of severity to consult a GP). Notes from Ferguson: Using State E (Latent infection) from KW._   
+- **latent_period_icdf** : _ICDF of the transition from latent (exposed) to infectious (either asymptomatic, mild or of severity to consult a GP). Notes from Ferguson: Using State E (Latent infection) from KW._      
 latent_period_icdf = [0, 0.098616903, 0.171170649, 0.239705594, 0.307516598, 0.376194441, 0.446827262, 0.520343677, 0.597665592, 0.679808341, 0.767974922, 0.863671993, 0.968878064, 1.086313899, 1.219915022, 1.37573215, 1.563841395, 1.803041398, 2.135346254, 2.694118208, 3.964172493]
 - **asympt_infect_icdf** : _ICDF of the transition from the asymptomatic infection status to recovered. Notes from Ferguson: Using State I_A^i (Asymptomatic infection) from KW. In CovidSim, asymptomatics (or everyone if not doing severity) just use ICDF for Infectious Period, so this is Infectious Period ICDF._   
 asympt_infect_icdf = [0, 0.171566836, 0.424943468, 0.464725594, 0.50866631, 0.55773764, 0.613298069, 0.67732916, 0.752886568, 0.843151261, 0.895791527, 0.955973422, 1.026225109, 1.110607115, 1.216272375, 1.336349102, 1.487791911, 1.701882384, 1.865779085, 2.126940581, 2.524164972]
@@ -95,3 +97,6 @@ icu_to_icurecov_icdf = [0, 1.308310071, 1.87022015, 2.338694632, 2.76749788, 3.1
 icu_to_death_icdf = [0, 1.60649128, 2.291051747, 2.860938008, 3.382077741, 3.880425012, 4.37026577, 4.861330415, 5.361460943, 5.877935626, 6.4183471, 6.991401405, 7.607881726, 8.282065409, 9.034104744, 9.894486491, 10.91341144, 12.18372915, 13.9113346, 16.74394356, 22.96541429]
 - **icurecov_to_recov_icdf** : _ICDF of the transition from the ICU recovery infection status to recovery._    
 icurecov_to_recov_icdf = [0, 0.133993315, 0.265922775, 0.402188416, 0.544657341, 0.694774487, 0.853984373, 1.023901078, 1.206436504, 1.403942719, 1.619402771, 1.856711876, 2.121118605, 2.419957988, 2.763950408, 3.169692564, 3.664959893, 4.301777536, 5.196849239, 6.7222126, 10.24997697]
+
+To obtain the transition time between two specific statuses, the ICDF and the mean transition times are used. The mean transition times are taken from the CovidSim parameter file `preUK_R0=2.0.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files). _(Find and add original references)_    
+- **latent_period** = 4.59 : Mean transition time from the exposed infection status to the next infected infection status. 

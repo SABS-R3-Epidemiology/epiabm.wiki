@@ -20,7 +20,7 @@ We used the Bayesian theorem to obtain the probability of a person to go to the 
 - _prob_gp_to_hosp_ = 0.162888424728069
 - _prob_hosp_to_icu_ = 0.3969284544
 
-To have these probabilities from the exposed infection status (instead of the symptomatic infection status), we retrieved from CovidSim the probability of an exposed person to become symptomatic __prob_symptomatic__ = 0.66. Then, knowing an exposed individual either becomes asymptomatic (inverse of symptomatic), mild case (a subcase of being symptomatic) or GP case (the other subcase of being symptomatic), we calculated
+To have these probabilities from the exposed infection status (instead of the symptomatic infection status), we retrieved from CovidSim the probability of an exposed person to become symptomatic _prob_symptomatic_ = 0.66. Then, knowing an exposed individual either becomes asymptomatic (inverse of symptomatic), mild case (a subcase of being symptomatic) or GP case (the other subcase of being symptomatic), we calculated
 - _prob_exposed_to_asympt_ = 0.34
 - _prob_exposed_to_mild_ = 0.410061048258529
 - _prob_exposed_to_gp_ = 0.249938951741471

@@ -29,3 +29,10 @@ This page details the location and nature of any changes we have made to the Fer
 ![Distribution of random.random() function](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/distribution_random_number.png)
 
 
+## InverseCdf Method Choose
+**Location:** `pyEpiabm/pyEpiabm/utility/inverse_cdf`    
+**Change:** We implemented two similar `choose` method that can be found in CovidSim, one without exponentialisation and one with negative exponentialisation on which is applied the natural logarithm and then multiplied by one. For simplicity, in the program we use the method without exponentialisation. 
+**Motivation:** It is simpler and should not change the result.
+**Behaviour:** It does not change the resulting sampling. 
+**Validation:** 
+

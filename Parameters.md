@@ -115,4 +115,4 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 # Parameters in Infection Sweeps
 ## Household Infections
 
-- **household_transmission** = 0.1 - (Household Attack Rate adjusted to be the same as Cauchemez 2004 for $R_{0} = 1.3.)
+- **household_transmission** = 0.1 - (Household Attack Rate adjusted to be the same as Cauchemez 2004 for $R_{0} = 1.3$)

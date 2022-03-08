@@ -102,3 +102,12 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 - **latent_period** = 4.59, mean transition time from the exposed infection status to the next infected infection status. 
 - **asympt_infect_period** = 14, mean transition time from the asymptomatic infected status to recovered.
 - **mean_mild_to_recov** = 7
+- **mean_gp_to_recov** = 7
+- **mean_gp_to_hosp** = 5
+- **mean_gp_to_death** = 7
+- **mean_hosp_to_recov** = 1
+- **mean_hosp_to_icu** = 1
+- **mean_hosp_to_death** = 1
+- **mean_icu_to_icurecov** = 1
+- **mean_icu_to_death** = 1
+- **mean_icurecov_to_recov** = 1

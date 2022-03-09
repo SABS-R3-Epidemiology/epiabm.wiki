@@ -205,7 +205,7 @@ First, they extract the _Infectiousness profile_, an array defined in the [param
 - - - _infectiousness_[_i_]  = _Infectious profile_[_INFPROF_RES_] (ie =0)
 - - - _s_ = _s_ + _infectiousness_[_i_]
 - After the loop, they set _s_ = _s_ / _k_ (not an integer division, they trigger float division with (double))
-- Then, for _i_ between 0 and _k_ (including _k_): they set _infectiousness_[_i_] = floor(_infectiousness_[_i_] / _s_) (integer division)
+- Then, for _i_ between 0 and _k_ (including _k_): they set _infectiousness_[_i_] = _infectiousness_[_i_] / _s_
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

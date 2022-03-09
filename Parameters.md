@@ -125,6 +125,9 @@ The distribution of the sampled transition times are illustrated below for each 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/hosp_to_dead_time.png" width="425">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/hosp_to_recov_tume.png" width="700">
 
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/icu_to_dead_time.png" width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/icu_to_icurecov_time.png" width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/icurecov_to_recov_time.png" width="275">
 
 
 

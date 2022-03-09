@@ -114,8 +114,13 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 
 The distribution of the sampled transition times are illustrated below for each transition.    
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/latent_time.png" width=325>
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/mild_to_recov_time.png" width=325>
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/asympt_to_recov_time.png" width="550">
-<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/mild_to_recov_time.png" width="300">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/gp_to_recov_time.png" width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/gp_to_hosp_time.png" width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/gp_to_dead_time.png" width="275">
+
+
 
 # Parameters in Infection Sweeps
 ## Household Infections

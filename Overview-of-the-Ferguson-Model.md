@@ -189,14 +189,23 @@ If `DoInfectiousnessProfile` is true, there is one difference in the host progre
 
 First, they extract the _Infectiousness profile_, an array defined in the [parameters file](https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt) as     
 - _Infectiousness profile_ =  [0.487464241	1	1.229764827	1.312453175	1.307955665	1.251658756	1.166040358	1.065716869	0.960199498	0.855580145	0.755628835	0.662534099	0.577412896	0.500665739	0.432225141	0.371729322	0.318643018	0.272340645	0.232162632	0.19745264	0.167581252	0.141960133	0.120049578	0.101361532	0.085459603	0.071957123	0.060514046	0.050833195	0.04265624	0.035759641	0.029950735	0.025064045	0.02095788	0.017511251	0.014621091	0.012199802	0.010173075	0.008477992	0.007061366	0.005878301	0.00489096	0.004067488	0.003381102	0.00280931	0.002333237	0.001937064	0.001607543	0.001333589	0.001105933	0.00091683	0.000759816	0.000629496	0.000521372	0.000431695	0.000357344	0.000295719	0.000244659]
-- Then, they define _k_ as the ceiling (therefore integer) of _InfectiousPeriod_/_ModelTimeSteps_, where _InfectiousPeriod_ = 14.    
+- Then, they define _k_ as the ceiling (therefore integer) of _InfectiousPeriod_ / _ModelTimeSteps_, where _InfectiousPeriod_ = 14.    
 - With _MAX_INFECTIOUS_STEPS_ = 2550, they make sure that _k_ < _MAX_INFECTIOUS_STEPS_, or otherwise they return an error.
 - With _INFPROF_RES_ = 56, they set _Infectiousness profile_[_INFPROF_RES_] = 0.
 - They initialise the array _infectiousness_ (of the size _MAX_INFECTIOUS_STEPS_) by setting every value to 0.
+- They initialise _s_ = 0
 - Then, for _i_ between 0 and _k_ (excluding _k_)
 - - _t_ = (_i_ * _ModelTimeStep_ / _InfectiousPeriod_) * _INFPROF_RES_
 - - _j_ = _t_ (an integer)
 - - _t_ = _t_ - _j_
+- - If _j_ < _INFPROF_RES_ :+
+- - - _infectiousness_[_i_]  = _Infectious profile_[_j_] * (1 - _t_) + _Infectious profile_[_j_ + 1]* _t_
+- - - _s_ = _s_ + _infectiousness_[_i_]
+- - else:
+- - - _infectiousness_[_i_]  = _Infectious profile_[_INFPROF_RES_] (ie =0)
+- - - _s_ = _s_ + _infectiousness_[_i_]
+- After the loop, they set _s_ = _s_ / _k_ (integer division, so they take the floor value)
+- Then, for _i_ between 0 and _k_ (including _k_): they set _infectiousness_[_i_] = _infectiousness_[_i_] / _s_ 
 
 ## Random function
 In `Random.cpp`, they define a pseudorandom number generator function: `ranf_mt`. It follows the algorithm described in the article from L'Ecuyer 1988 ([Efficient and Portable Combined Random Number Generators](https://dl.acm.org/doi/abs/10.1145/62959.62969)). 

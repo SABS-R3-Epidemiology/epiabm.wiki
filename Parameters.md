@@ -121,7 +121,7 @@ The distribution of the sampled transition times are illustrated below for each 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/gp_to_hosp_time.png" width="275">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/gp_to_dead_time.png" width="275">
 
-<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/hosp_to_icu_time.png" width="300">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/hosp_to_icu_time.png" width="400">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/hosp_to_dead_time.png" width="400">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/hosp_to_recov_tume.png" width="700">
 

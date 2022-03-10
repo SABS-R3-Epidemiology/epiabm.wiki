@@ -37,3 +37,10 @@ This page details the location and nature of any changes we have made to the Fer
 **Validation:** We compared below the distribution of sampling for latent time for the two methods. The results are very similar and do not seem to be significantly different.    
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/latent_time_noexp.png" width="400">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/latent_time_exp.png" width="400">
+
+## Age Distribution
+**Location:** `pyEpiabm/pyEpiabm/core/person.py`  
+**Implementation:** We sample person age from overall population distribution, and don't assign sensible ages to individuals in households (for example CovidSim is much more likely to have two 'parents' and two 'children' in one household, whereas we will have four people of random ages).
+**Motivation:** This is much simpler, and requires fewer parameters
+**Behaviour:** This will change transmission and interactions between age groups
+**Validation:** This has not been explicitly validated against the Ferguson implementation, but we hope differences will not be significant.

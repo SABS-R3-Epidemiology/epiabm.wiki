@@ -1,5 +1,10 @@
 Here is a description of the parameters used in the Epiabm model. Most are taken from CovidSim parameter file `preUK_R0=2.0.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files). When possible, original references for the parameters are given. 
 
+# Population Data
+Population is defined by 17 categories (5 year steps and 80+). Individuals are not currently given an actual age, but rather an index of this list to show which category they lie within.
+- **age_proportions** = [6.2, 5.6, 5.8, 6.3, 6.8, 6.8, 6.5, 6.6, 7.3,
+                         7.3, 6.5, 5.7, 6.0, 4.8, 3.9, 3.2, 4.7]
+
 # Parameters in Host Progression
 
 ## Infection Status Matrix

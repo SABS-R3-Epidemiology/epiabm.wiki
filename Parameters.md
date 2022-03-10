@@ -2,11 +2,8 @@ Here is a description of the parameters used in the Epiabm model. Most are taken
 
 # Population Data
 Population is defined by 17 categories (5 year steps and 80+). Individuals are not currently given an actual age, but rather an index of this list to show which category they lie within.
-- **max_age** = 100 - (Arbitrary limit so actual ages can be assigned to all individuals*)
 - **age_proportions** = [6.2, 5.6, 5.8, 6.3, 6.8, 6.8, 6.5, 6.6, 7.3,
                          7.3, 6.5, 5.7, 6.0, 4.8, 3.9, 3.2, 4.7]
-
-*These are only used for younger ages, to determine school/working ages, so any error in the distribution of elderly people will not affect the results.
 
 # Parameters in Host Progression
 

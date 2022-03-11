@@ -17,7 +17,7 @@ Covidsim allows different methods of allocating place numbers depending on the p
 
 This has a very different distribution to the Poisson used for schools, as shown in a comparison here.
 
-<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/workplace_dist.svg" width="500">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/workplace_dist.svg" width="1000">
 
 The relevant parameters are
 - **mean_size** = [230, 1010, 3300, 14.28]

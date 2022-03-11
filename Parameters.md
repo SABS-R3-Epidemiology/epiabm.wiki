@@ -116,6 +116,9 @@ This is not what is found in the most recent source code of CovidSim (2022), whe
 Some parameters are needed to update the infectiousness. The infectiousness profile is set for CovidSim in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files).
 - **infectiousness_profile** = [0.487464241, 1, 1.229764827, 1.312453175, 1.307955665, 1.251658756, 1.166040358, 1.065716869, 0.960199498, 0.855580145, 0.755628835, 0.662534099, 0.577412896, 0.500665739, 0.432225141, 0.371729322, 0.318643018, 0.272340645, 0.232162632, 0.19745264, 0.167581252, 0.141960133, 0.120049578, 0.101361532, 0.085459603, 0.071957123, 0.060514046, 0.050833195, 0.04265624, 0.035759641, 0.029950735, 0.025064045, 0.02095788, 0.017511251, 0.014621091, 0.012199802, 0.010173075, 0.008477992, 0.007061366, 0.005878301, 0.00489096, 0.004067488, 0.003381102, 0.00280931, 0.002333237, 0.001937064, 0.001607543, 0.001333589, 0.001105933, 0.00091683, 0.000759816, 0.000629496, 0.000521372, 0.000431695, 0.000357344, 0.000295719, 0.000244659]
 
+In pyEpiabm, the method `infectiousness_progression` in `host_progression_sweep` uses the infectiousness profile to generate the infectiousness progression of the disease since the start of the infection. It gives back an array of values on the curve, depending on the length of the infectious period and on the length of the time steps in the model. Conceptually, it is equivalent of extracting values corresponding to certain times from a function of infectiousness progression (but here, no such continuous function is defined). 
+
+
 ## Transition Times
 Severity progression ICDFs/quantiles (ICDF is Inverse Cumulative Distribution Function). In the Python model, these are stored in a numpy array. These ICDFs are taken from the CovidSim parameter file `preUK_R0=2.0.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/param_files). _(Find and add original references)_
 

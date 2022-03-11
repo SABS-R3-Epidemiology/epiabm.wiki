@@ -127,7 +127,7 @@ These points are illustrated in green in the third graph below.
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep1.png" width="275">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep2.png" width="275">
 
-We see that, after reaching the last time step in the infectious period, the infectiousness is 0 for the ulterior time steps.
+We see that, after reaching the last time step in the infectious period, the infectiousness is 0 for the ulterior time steps. This implies that, if a person can be in an infected status for more than 14 days, the infectiousness of the person becomes 0 after 14 days, aka the person is only infectious for maximum 14 days (or less if they recover or die before).
 
 
 ## Transition Times

@@ -21,13 +21,20 @@ This page details the location and nature of any alternative implementations we 
 
 ## Initialisation Sweeps
 
+### Initialise Place Sweep
+**Location:** `pyEpiabm/pyEpiabm/initial_place_sweep.py`, the `sweeper()` function for place initialisation.     
+**Ferguson:** Considers whether people in a cell will be present in any place using a calculation involving on Euclidean distance to the place. Runs for every time-step in the model and for every person in the microcell.   
+**Alternative:** We follow Ferguson here, using identical distributions and parameters to calculated the capacity and group structure within a place. Each person is checked to make sure they are in an appropriate age category and are weighted by how likely they are to be in any place.   
+**Motivation:** This increases readability. We also create functions to calculate place susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
+**Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model. It also reduces the run time of the simulation by decreasing the number of people that have to be reassigned to places at each timestep.    
+**Validation:** This has not been explicitly validated against the Ferguson implementation.
 
 ## Update Sweeps
 
 ### Update Place Sweep
-**Location:** `pyEpiabm/pyEpiabm/update_place_sweep.py`, the `sweeper()` function for household infections.  
+**Location:** `pyEpiabm/pyEpiabm/update_place_sweep.py`, the `sweeper()` function for place updates.    
 **Ferguson:** Considers whether people in a cell will be present in any place using a calculation involving on Euclidean distance to the place. Runs for every time-step in the model and for every person in the microcell.   
-**Alternative:** We differ from Ferguson here, as the population of the place is reconfigured at each time step to produce a list of people from the cell who are present in each place at each time-point.   
+**Alternative:** We differ from Ferguson here, as the population of the place may be reconfigured at each time step to produce a list of people which comprise the "variable population" of the place at each time-point. This models the movement of people to different places such as restaurants in their cell. The size and substructure of the variable population is recalculated at each timestep which again models the variability of real-life.   
 **Motivation:** This increases readability. We also create functions to calculate place susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.

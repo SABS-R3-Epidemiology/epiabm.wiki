@@ -118,9 +118,9 @@ Some parameters are needed to update the infectiousness. The infectiousness prof
 
 In pyEpiabm, the method `infectiousness_progression` in `host_progression_sweep` uses the infectiousness profile to generate the infectiousness progression of the disease since the start of the infection. It gives back an array of values on the curve, depending on the length of the infectious period and on the length of the time steps in the model. Conceptually, it is equivalent of extracting values corresponding to certain times from a function of infectiousness progression (but here, no such continuous function is defined). An approximation of what would such a continuous function look like for the infectiousness progression is illustrated below, created with time steps of length 0.1 day (aka having 10 time steps per day). 
 
-![Infectiousness progression](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog.png)
-![Infectiousness progression](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep1.png)
-![Infectiousness progression](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep2.png)
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog.png"  width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep1.png" width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep2.png" width="275">
 
 
 ## Transition Times

@@ -142,3 +142,7 @@ The distribution of the sampled transition times are illustrated below for each 
 - **household_transmission** = 0.1 - (Household Attack Rate adjusted to be the same as Cauchemez 2004 for R<sub>0</sub> = 1.3)
 - **false_positive_rate** = 0 - (Assume to be zero initially)
 - **place_transmission** = 0.1 (Longini AJE 1988 infection attack rates for R<sub>0</sub> = 1.3., comparable with 1957 pandemic attack rates from Chin.)
+
+# Parameters for Places
+## Age Group Stratification
+

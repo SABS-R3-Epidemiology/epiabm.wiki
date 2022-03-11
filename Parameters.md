@@ -13,7 +13,7 @@ From the supplementary material we deduce that Covidsim considers four place typ
 ### Place Size
 Covidsim allows different methods of allocating place numbers depending on the place type. All three school types are assigned by a Poisson distribution with the parameter given by the mean place size. Workplaces use a more complicated power law which takes as parameters a maximum size, a minimum size (the UK data uses the default as one), an offset and a power. This function is described below.
 
-<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/power_law_eqn.svg" width="275">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/power_law_eqn.svg" width="1000">
 
 The relevant parameters are
 - **mean_size** = [230, 1010, 3300, 14.28]

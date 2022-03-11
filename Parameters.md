@@ -5,6 +5,42 @@ Population is defined by 17 categories (5 year steps and 80+). Individuals are n
 - **age_proportions** = [6.2, 5.6, 5.8, 6.3, 6.8, 6.8, 6.5, 6.6, 7.3,
                          7.3, 6.5, 5.7, 6.0, 4.8, 3.9, 3.2, 4.7]
 
+
+## Parameters to Configure Places
+Parameter to configure the different places were taken from the UK data given in CovidSim, in file `United_Kingdom_admin.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/admin_units).
+From the supplementary material we deduce that Covidsim considers four place types in the UK, respectively Primary and Secondary schools, Sixth Form centres, and Workplaces. Much of the data is therefore presented in lists of length four where the entries correspond to each place type. As these centres all have relatively fixed populations, people are assigned to the places at the beginning of the simulation.
+
+### Place Size
+Covidsim allows different methods of allocating place numbers depending on the place type. All three school types are assigned by a Poisson distribution with the parameter given by the mean place size. Workplaces use a more complicated power law which takes as parameters a maximum size, a minimum size (the UK data uses the default as one), an offset and a power. This function is described below.
+
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/power_law_eqn.svg" width="275">
+
+The relevant parameters are
+- **mean_size** = [230, 1010, 3300, 14.28]
+- **max_size** = [0, 0, 0, 5927]
+- **size_power** = [0, 0, 0, 1.34]
+- **size_offset** = [0, 0, 0, 5.35]
+where most of the zeros are placeholders for unused variables.
+
+
+### Age dependancy
+CovidSim allows up to three age groups in each place, and gives the age range, and relative proportions for each place type.
+- **age_group1_min_age** = [5, 11, 18, 16]   
+- **age_group1_max_age** = [11, 16, 65, 18]   
+-**age_group1_prop** = [0.976396125, .98390173, 0, .37097869299999997]   
+- **age_group2_min_age** = [3, 16, 18, 18]   
+- **age_group2_max_age** = [5, 18, 21, 21]   
+- **age_group2_prop** = [1,	0.959727307, .629021307, 040272693000000026]   
+- **age_group3_min_age** = [21, 21, 21, 21]   
+- **age_group3_max_age** = [65, 65, 65, 65]   
+- **age_group3_prop** = [0.005292966, .006331515, .064144615, 0.742058813]
+This data was used to create list of potential attendees for each place, and a corresponding weights list giving the likelihood that each person would be added to a specific place.
+
+### Place Group Stratification
+Separate to the different age groups in each place, CovidSim stratifies the population of each place into arbitrary groups, where grouped people interact and may infect each other, but not people in other groups. The data includes parameters for the average size of each group, and the actual number of groups in each place is taken from a Poisson distribution with argument (number of people in place/ average group size). People are then assigned randomly into each group.
+
+- **mean_group_size** = [25, 25, 100, 10]
+
 # Parameters in Host Progression
 
 ## Infection Status Matrix

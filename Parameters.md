@@ -118,12 +118,16 @@ Some parameters are needed to update the infectiousness. The infectiousness prof
 
 In pyEpiabm, the method `infectiousness_progression` in `host_progression_sweep` uses the infectiousness profile to generate the infectiousness progression of the disease since the start of the infection. It gives back an array of infectiousness values, depending on the length of the infectious period and on the length of the time steps in the model, of length 2550 (fixed maximum length of the array). Conceptually, it is equivalent of extracting values corresponding to certain times from a function of infectiousness progression (but here, no such continuous function is defined). An approximation of what would such a continuous function look like for the infectiousness progression is illustrated below, created with time steps of length 0.1 day (aka having 10 time steps per day). Two examples of infectiousness progression obtained by the method are given below, when varying the time step length.
 
-- For time steps length of 1 day, **infectiousness_progression** = [1.71153549, 4.59236258, 3.37135605, 2.02735418, 1.11878737, 0.588394463, 0.300057176, 0.149770306, 0.0735852036, 0.0357186793, 0.0171726476, 0.00819222745, 0.00388304089, 0.00183058901, 0, 0, 0,..., 0]
-- For time steps length of 0.5 day, **infectiousness_progression** = [1.69732437, 4.28197524, 4.55423154, 4.06009005, 3.34336320, 2.63105912, 2.01052077, 1.50498478, 1.10949792, 0.808377845, 0.583508940, 0.418006198, 0.297565759, 0.210706666, 0.148526742, 0.104286854, 0.0729742152, 0.0509098555, 0.0354221021, 0.0245872981, 0.0170300607, 0.0117728160, 0.00812420622, 0.00559737859, 0.00385079945, 0.00264563860, 0.00181538937, 0.00124425266, 0, 0, 0,..., 0]
+- For time steps length of 1 day, **infectiousness_progression** = [1.71153549, 4.59236258, 3.37135605, 2.02735418, 1.11878737, 0.588394463, 0.300057176, 0.149770306, 0.0735852036, 0.0357186793, 0.0171726476, 0.00819222745, 0.00388304089, 0.00183058901, 0, 0, 0,..., 0]     
+These points are illustrated in red in the second graph below.
+- For time steps length of 0.5 day, **infectiousness_progression** = [1.69732437, 4.28197524, 4.55423154, 4.06009005, 3.34336320, 2.63105912, 2.01052077, 1.50498478, 1.10949792, 0.808377845, 0.583508940, 0.418006198, 0.297565759, 0.210706666, 0.148526742, 0.104286854, 0.0729742152, 0.0509098555, 0.0354221021, 0.0245872981, 0.0170300607, 0.0117728160, 0.00812420622, 0.00559737859, 0.00385079945, 0.00264563860, 0.00181538937, 0.00124425266, 0, 0, 0,..., 0]     
+These points are illustrated in green in the third graph below.
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog.png"  width="275">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep1.png" width="275">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_timestep2.png" width="275">
+
+We see that, after reaching the last time step in the infectious period, the infectiousness is 0 for the ulterior time steps.
 
 
 ## Transition Times

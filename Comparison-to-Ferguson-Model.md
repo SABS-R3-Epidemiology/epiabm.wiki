@@ -59,9 +59,17 @@ This page details the location and nature of any alternative implementations we 
 
 ### Place Sweep
 **Location:** `pyEpiabm/pyEpiabm/place_sweep.py`, the `sweeper()` function for place infections.  
-**Ferguson:** Implement a place sweep as the first part of the loop considering infection events. Allows for various interventions such as movement restrictions to be implemented. Ferguson differentiates between Hotel-type places which travelling hosts are associated with, and non-Hotel-type places.   
+**Ferguson:** Implement a place sweep as the second part of the loop considering infection events. Allows for various interventions such as movement restrictions to be implemented. Ferguson differentiates between Hotel-type places which travelling hosts are associated with, and non-Hotel-type places.   
 **Alternative:** We mostly follow Ferguson here, though loop through the population on each section of the sweep to increase reader clarity.  
 **Motivation:** Small increases to readability. We also create functions to calculate household susceptibility and infectiousness both follow the Ferguson model, and allow for user input.   
+**Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
+**Validation:** This has not been explicitly validated against the Ferguson implementation.
+
+### Spatial Sweep
+**Location:** `pyEpiabm/pyEpiabm/spatial_sweep.py`, the `sweeper()` function for spatial infections.  
+**Ferguson:** Implement a spatial sweep as the third part of the loop considering infection events. This allow people in different cells to infect one another.   
+**Alternative:** We mostly follow Ferguson here, though loop through the population on each section of the sweep to increase reader clarity. We do propose a second method which chosen the infectee cell based on a purely distance based meaure, with a cutoff distance beyond which infection events cannot occur.  
+**Motivation:** Small increases to readability. We allow for the user to follow the Covidsim weighting choice, or use a inverse distance based measure.   
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 

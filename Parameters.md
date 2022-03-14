@@ -33,7 +33,7 @@ where most of the zeros are placeholders for unused variables.
 CovidSim allows up to three age groups in each place, and gives the age range, and relative proportions for each place type.
 - **age_group1_min_age** = [5, 11, 18, 16]   
 - **age_group1_max_age** = [11, 16, 65, 18]   
--**age_group1_prop** = [0.976396125, .98390173, 0, .37097869299999997]   
+- **age_group1_prop** = [0.976396125, .98390173, 0, .37097869299999997]   
 - **age_group2_min_age** = [3, 16, 18, 18]   
 - **age_group2_max_age** = [5, 18, 21, 21]   
 - **age_group2_prop** = [1,	0.959727307, .629021307, 040272693000000026]   
@@ -102,6 +102,79 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 - **prob_icurecov_to_recov** = 1
 
 The completed state transition matrix is then used to stochastically change the infection state of a single person vector. This is done by treating the state transition matrix as a stochastic matrix for a Markov process. The calculation is completed by multiplying the single person vector by the state transition matrix from the left.
+
+## Age-dependence
+All of these parameters above have an associated list of age-dependent values, calculated in the same way as the weighted means above (and from the same sources). They are listed below:
+
+- **prob_gp_to_hosp** = [0.001896, 0.001616, 0.002981, 0.006083,
+                        0.013513, 0.025793, 0.040294, 0.057278,
+                        0.070361, 0.092402, 0.13409, 0.164461,
+                        0.220964, 0.248858, 0.298479, 0.346454,
+                        0.351508]
+- **prob_gp_to_recov** = [0.998104, 0.998384, 0.997019, 0.993917,
+                            0.986487, 0.974207, 0.959706, 0.942722,
+                            0.929639, 0.907598, 0.86591, 0.835539,
+                            0.779036, 0.751142, 0.701521, 0.653546,
+                            0.648492]
+
+- **prob_exposed_to_asympt** = [0.34, 0.34, 0.34, 0.34, 0.34, 0.34,
+                                0.34, 0.34, 0.34, 0.34, 0.34, 0.34,
+                                0.34, 0.34, 0.34, 0.34, 0.34]
+- **prob_exposed_to_gp** = [0.220278, 0.220237, 0.220438, 0.220896,
+                            0.222, 0.223849, 0.226073, 0.228734,
+                            0.230827, 0.234442, 0.241597, 0.247091,
+                            0.258007, 0.263759, 0.274652, 0.286074,
+                            0.287333]
+- **prob_exposed_to_mild** = [0.439722, 0.439763, 0.439562, 0.43910,
+                                0.438, 0.436151, 0.433927, 0.431266,
+                                0.429173, 0.425558, 0.418403, 0.41291,
+                                0.401993, 0.396241, 0.385348,
+                                0.373926, 0.372667]
+
+- **prob_hosp_to_death** = [0.110981, 0.108089, 0.119602, 0.134584,
+                            0.153656, 0.171186, 0.184562, 0.196264,
+                            0.203616, 0.212462, 0.219792, 0.207716,
+                            0.171205, 0.107889, 0.344512, 0.423204,
+                            0.473935]
+- **prob_hosp_to_recov** = [0.770565, 0.773457, 0.761945, 0.746962,
+                            0.72789, 0.710361, 0.696984, 0.678225,
+                            0.655474, 0.611583, 0.535832, 0.43985,
+                            0.301002, 0.168066, 0.473511, 0.522406,
+                            0.509332]
+- **prob_hosp_to_icu** = [0.118454, 0.118454, 0.118453, 0.118454,
+                            0.118454, 0.118454, 0.118454, 0.125511,
+                            0.14091, 0.175955, 0.244376, 0.352435,
+                            0.527792, 0.724045, 0.181977, 0.054391,
+                            0.016733]
+
+- **prob_icu_to_death** = [0.52349, 0.52349, 0.52349, 0.52349,
+                            0.52349, 0.52349, 0.52349, 0.52349,
+                            0.52349, 0.52349, 0.52349, 0.52349,
+                            0.52349, 0.52349, 0.52349, 0.52349,
+                            0.52349]
+- **prob_icu_to_icurecov** = [0.47651, 0.47651, 0.47651, 0.47651,
+                                0.47651, 0.47651, 0.47651, 0.47651,
+                                0.47651, 0.47651, 0.47651, 0.47651,
+                                0.47651, 0.47651, 0.47651, 0.47651,
+                                0.47651]
+
+These can be generated from the CovidSim variables (stored as `numpy` arrays) using the script:
+```python
+prob_gp = Prop_ILI_ByAge + Prop_SARI_ByAge + Prop_Critical_ByAge
+prob_gp_to_hosp = (Prop_SARI_ByAge + Prop_Critical_ByAge) / prob_gp
+prob_gp_to_recov = 1 - prob_gp_to_hosp
+
+prop_exposed_to_asympt = [(1 - x) for x in Prop_Symptomatic_ByAge]
+prop_exposed_to_mild = Prop_Symptomatic_ByAge * Prop_Mild_ByAge
+prop_exposed_to_gp = Prop_Symptomatic_ByAge * prob_gp
+
+prob_hosp_to_icu = Prop_Critical_ByAge / (prob_gp * prob_gp_to_hosp)
+prob_hosp_to_death = (1 - prob_hosp_to_icu) * CFR_SARI_ByAge
+prob_hosp_to_recov = (1 - prob_hosp_to_icu) * (1 - CFR_SARI_ByAge)
+
+prob_icu_to_death = CFR_Critical_ByAge
+prob_icu_to_icurecov = 1 - CFR_Critical_ByAge
+```
 
 
 ## Infectiousness

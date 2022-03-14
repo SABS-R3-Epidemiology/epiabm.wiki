@@ -55,22 +55,22 @@ First, we retrieved the parameters that were used in CovidSim, the proportion of
 - _Prop_SARI_ByAge_ = [0.000557744 0.000475283 0.000877703 0.001794658 0.004006955 0.007711884 0.012167229 0.017359248 0.021140307 0.027047193 0.03708932 0.039871236 0.040788928 0.027444452 0.101605674 0.142001415 0.150469697]
 - _Prop_Critical_ByAge_ = [7.49444E-05 6.38641E-05 0.000117937 0.000241149 0.000538417 0.00103625 0.001634918 0.002491477 0.003467496 0.005775292 0.011995047 0.021699771 0.045590266 0.072008084 0.022603126 0.008167778 0.002560606]    
 
-We used these to obtain the average proportion for each final severity infection status, and we obtained (using now our notation for the infection status) :
-- _prop_final_gp_ = 0.317010287294118
-- _prop_final_hosp_ = 0.0372005250588235
-- _prop_final_icu_ = 0.0244845690735294
-- _prop_final_mild_ = 0.621304618573529    
+We used these to obtain the average proportion for each final severity infection status, weighted by the proportion of the population in each infection status, and we obtained (using now our notation for the infection status) :
+- _prop_final_gp_ = 0.31964747836399987   
+- _prop_final_hosp_ = 0.030503192961999995
+- _prop_final_icu_ = 0.0105543719934
+- _prop_final_mild_ = 0.6392949567579999
 
-We used the Bayesian theorem to obtain the probability of a person to go to the next infection status knowing their current infection status, but not their final infection status. For example, people with final severity infection status of GP, Hosp or ICU all go through the GP status, and thus the probability of someone going to the GP infection status once they are symptomatic is 0.378695381426471. From the GP infection status, the proportion of people transferring to the hospital are everyone except those whose final severity status is mild or GP, among the people who are already in the GP infection status, ie (1 - (0.621304618573529 + 0.317010287294118))/0.378695381426471 = 0.162888424728069. Similarly, the other probabilities are obtained and we have
+We used the Bayesian theorem to obtain the probability of a person to go to the next infection status knowing their current infection status, but not their final infection status. For example, people with final severity infection status of GP, Hosp or ICU all go through the GP status, and thus the probability of someone going to the GP infection status once they are symptomatic is 0.378695381426471. From the GP infection status, the proportion of people transferring to the hospital are everyone except those whose final severity status is mild or GP, among the people who are already in the GP infection status. Similarly, the other probabilities are obtained and we have
 
-- _prob_gp_ = 0.378695381426471
-- _prob_gp_to_hosp_ = 0.162888424728069
-- _prob_hosp_to_icu_ = 0.3969284544
+- _prob_gp_ = 0.36070504331939995
+- _prob_gp_to_hosp_ = 0.10425932734446226
+- _prob_hosp_to_icu_ = 0.19555352565087258
 
 To have these probabilities from the exposed infection status (instead of the symptomatic infection status), we retrieved from CovidSim the probability of an exposed person to become symptomatic _prob_symptomatic_ = 0.66. Then, knowing an exposed individual either becomes asymptomatic (inverse of symptomatic), mild case (a subcase of being symptomatic) or GP case (the other subcase of being symptomatic), we calculated
 - _prob_exposed_to_asympt_ = 0.34
-- _prob_exposed_to_mild_ = 0.410061048258529
-- _prob_exposed_to_gp_ = 0.249938951741471
+- _prob_exposed_to_mild_ = 0.42193467146028 
+- _prob_exposed_to_gp_ = 0.23806532859080398
 
 
 We also retrieved the mortality risks from CovidSim, that vary depending on the person's group age, and that are applied in CovidSim only once the final severity infection status is determined. For example, for someone whose final infection status is hospitalised, which means they will not transfer to the ICU, they would apply the mortality risk then to decide if the person will die or recover. Their mortality risks are
@@ -82,21 +82,21 @@ These case fatality ratios (CFR) seem to be taken from [Verity et al. (2020)](ht
 
 We used these to obtain the average mortality risk for each of these final severity infection states:
 - _mortality_prob_gp_ = 0
-- _mortality_prob_hosp_ = 0.267637610176471
+- _mortality_prob_hosp_ = 0.252871655055
 - _mortality_prob_icu_ = 0.5234896
 
 Finally, we calculated the remaining direct probabilities to move to each next infection status (or recovery or death status). The complete list of probabilities are below, which will be stocked in a matrix. 
 - **prob_exposed_to_asympt** = 0.34
-- **prob_exposed_to_mild** = 0.410061048258529
-- **prob_exposed_to_gp** = 0.249938951741471
+- **prob_exposed_to_mild** = 0.42193467146028
+- **prob_exposed_to_gp** = 0.23806532859080398
 - **prob_asympt_to_recov** = 1
 - **prob_mild_to_recov** = 1
-- **prob_gp_to_recov** = 0.837111575271931
-- **prob_gp_to_hosp** = 0.162888424728069
+- **prob_gp_to_recov** = 0.8957406726555377
+- **prob_gp_to_hosp** = 0.10425932734446226 
 - **prob_gp_to_death** = 0
-- **prob_hosp_to_recov** = 0.44166691836952
-- **prob_hosp_to_icu** = 0.3969284544
-- **prob_hosp_to_death** = 0.161404627229571
+- **prob_hosp_to_recov** = 0.6078534557805789
+- **prob_hosp_to_icu** = 0.19555352565087258  
+- **prob_hosp_to_death** = 0.1965930185685483
 - **prob_icu_to_icurecov** = 0.4765104
 - **prob_icu_to_death** = 0.5234896
 - **prob_icurecov_to_recov** = 1

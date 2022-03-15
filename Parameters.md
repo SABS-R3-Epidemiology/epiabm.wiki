@@ -7,6 +7,7 @@ Population is defined by 17 categories (5 year steps and 80+). Individuals are n
 - **age_contact** = [0.6, 0.7, 0.75, 1, 1, 1, 1, 1,
                      1, 1, 1, 1, 1, 1, 1, 0.75, 0.5]  - (Relative spatial contact rates by age - POLYMOD, averaging 20-70)
 
+Whether to use this age distribution can be toggled with the `use_ages` flag in the parameters file, however note that the `age_proportions` list is required even when this is not set. This is because the data source for infection probabilities gives age stratified data, so this list is used to generate a weighted average of this data across all age groups.
 
 ## Parameters to Configure Places
 Parameter to configure the different places were taken from the UK data given in CovidSim, in file `United_Kingdom_admin.txt` that can be found in [their repository](https://github.com/mrc-ide/covid-sim/tree/master/data/admin_units).

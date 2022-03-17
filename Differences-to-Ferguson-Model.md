@@ -23,7 +23,7 @@ This page details the location and nature of any changes we have made to the Fer
 **Alternative:** We use the average of the input infectiousness profile to scale the infectiousness progression for each time step length.   
 **Motivation:** It reduces the variation in the infectiousness values for different time step lengths.   
 **Behaviour:** It has a minimal impact on most of the infectiousness values in the progression, except for the values in the peak of infectiousness where the new method overestimates a bit the infectiousness (a difference of 0.06 on the peak value when the length of the time steps is 1 day, where the CovidSim method estimates the infectiousness at 4.592 whereas our method estimates the infectiousness at 4.655). The absolute difference between infectiousness for a simulation of a time step length of 1 is illustrated below.       
-
+![Difference between two scaling methods in infectiousness progression](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_diff.png)
 
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py` and `pyEpiabm/pyEpiabm/sweep/host_progression.py`   

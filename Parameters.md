@@ -280,3 +280,32 @@ The distribution of the sampled transition times are illustrated below for each 
 - **household_transmission** = 0.1 - (Household Attack Rate adjusted to be the same as Cauchemez 2004 for R<sub>0</sub> = 1.3)
 - **false_positive_rate** = 0 - (Assume to be zero initially)
 - **place_transmission** = 0.1 (Longini AJE 1988 infection attack rates for R<sub>0</sub> = 1.3., comparable with 1957 pandemic attack rates from Chin.)
+
+# Parameters in Assign Household Ages Sweep
+
+- **mean_child_age_gap** = 2
+- **min_adult_age** = 19
+- **max_MF_partner_age_gap** = 5, the largest number of years older than a female partner that a male partner can be.
+- **min_parent_age_gap** = 19, the minimum number of years older than a child that a parent must be.
+- **max_FM_partner_age_gap** = 5, the largest number of years older than a male partner that a female partner can be.
+- **max_parent_age_gap** = 44, the maximum number of years older than a child that a parent must be.
+- **max_child_age** = 20
+- **one_child_two_pers_prob** = 0.08, probability that in a two person household one of the people is a child.
+- **two_child_three_pers_prob** = 0.11, probability that in a three person household two of the people are children.
+- **one_pers_house_prob_old** = 0.5, probability that the person in a one person household is considered old.
+- **two_pers_house_prob_old** = 0.5, probability that in a two person household both people are considered old.
+- **one_pers_house_prob_young** = 0.23, probability that the person in a one person household is a young adult.
+- **two_pers_house_prob_young** = 0.23, probability that in a two person household both people are young adults.
+- **one_child_prob_youngest_child_under_five** = 0.5, probability that in a household with one child that child is under the age of 5.
+- **two_children_prob_youngest_under_five** = 0.0, probability that in a household with two children the youngest child is under the age of 5.
+- **prob_youngest_child_under_five** = 0.0,
+- **zero_child_three_pers_prob** = 0.25, probability that in a three person household there are no children.
+- **one_child_four_pers_prob** = 0.2, probability that in a four person household one of the people is a child.
+- **young_and_single_slope** = 0.7
+- **young_and_single** = 36, maximum age someone is considered young and single.
+- **no_child_pers_age** = 44, age that people won't have children after.
+- **old_pers_age** = 60
+- **three_child_five_pers_prob** = 0.5, probability that in a five person household three of the people are children.
+- **older_gen_gap** = 19, age difference between parents and grandparents.
+- **prop_other_parent_away** = 0.0
+    

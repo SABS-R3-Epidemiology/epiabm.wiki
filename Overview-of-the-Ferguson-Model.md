@@ -10,7 +10,7 @@ For each time-step the code loops through the population and records interaction
  
 Once an individual becomes exposed, their progression through the various stages of infection is determined by generating a series of random time-steps to mark their movements between infection categories. The possible paths an individual can take are indicated on the schema below.
 
-![SEIR model conceptualisation](https://github.com/SABS-R3-Epidemiology/epiabm/blob/main/images/covidsim_schema.png)
+![SEIR model conceptualisation](https://github.com/SABS-R3-Epidemiology/epiabm/blob/main/images/diagram_covid_transition.jpg)
 
 ## Update Sweep Function
 

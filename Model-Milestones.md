@@ -17,11 +17,11 @@ This model contains:
 * Simulator class - to run the various sweeps at each time step and control progression of the simulation
 * Data collector - to manage and output data from the simulation
 
-We may also be able to give a basic version of the simulation results here. In future milestones, we may want to include a comparison to the previous milestone here, to identify the changes in output behaviour caused from the most recent features added.
+This allows for basic SEIR output curves, with comparable characteristics to simpler ODE-based models.
 
 ### Spatial Transmission _([ff3acd1](https://github.com/SABS-R3-Epidemiology/epiabm/commit/b7ef50eea386337955b6316db051bf4ec6db8026))_
 
-This model contains:
+This model adds:
 * Definition of a cells' location, and methods to set this (on an individual and population-wide basis)
 * A spatial sweep to allow cross-infection between cells, with weighting by distance between the cells
 * An output logger that outputs .csv files, with subsequent example plotting routines
@@ -32,3 +32,26 @@ This model contains:
 If the spatial sweep is not included in the simulation, then this model will behave similarly to the previous one, with additional input/output functionality.
 
 ## cEpiabm
+
+### Initial Model _([[8eb83fd](https://github.com/SABS-R3-Epidemiology/epiabm/commit/8eb83fd2de84104f6f77929e3771095f7b033ddc))_
+
+This model contains:
+* Basic population classes (population/cell/microcell/person/household)
+* Population factory - a class to initialise a population based on user input/parameters
+* Initialisation mechanisms to configure the population at the beginning of the simulation
+* Basic sweep mechanisms for transmission (infection events/within host progression)
+* Update mechanisms to update people and places throughout the simulation
+* Simulator class - to run the various sweeps at each time step and control progression of the simulation
+* Python bindings - to enable cEpiabm to be ran from python scripts
+* Configurable reporters - to enable custom output for desired properties
+
+This does not include separate plotting methods, but has output files compatible to the methods developed for pyEpiabm.
+
+### Threadsafe Model _([[b0eead1](https://github.com/SABS-R3-Epidemiology/epiabm/commit/b0eead16224103151b048f61e5ae0ce98a2646f2))_
+
+This model adds
+* Updated logging methods 
+* Methods to distribute spatial locations in population generation
+* Random Number Generation and seed configuration
+* Multithreaded simulations with threadsafe results.
+* Full documentation of all methods

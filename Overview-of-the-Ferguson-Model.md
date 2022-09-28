@@ -219,4 +219,4 @@ They utilize a function that assigns people ages dependent on the size of their 
 
 - A random number is drawn to decide what situation the household ages should correspond to, e.g if it is a two person household is it the case of two young adults or one adult and a child.
 - The number of children is calculated if necessary.
-- The age of every person is repeatedly calculated until their ages satisfy a certain number of conditions e.g
+- The age of every person is repeatedly calculated until their ages satisfy a certain conditions are satisfied. These conditions usually include a lower and/or upper bound such as minimum adult age for someone assigned to be an adult and a loop exit condition that a random number is compared to in order to favour certain age ranges for a given scenario. A loop exit condition might for example be applied in the case of a parent and child living together in order to skew the age of the parent to be younger, more in line with what is seen in reality.

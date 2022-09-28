@@ -216,3 +216,7 @@ Then, the algorithm is applied and the values of s1 and s2 are updated. The subs
 
 ##  Household Ages Sweep
 They utilize a function that assigns people ages dependent on the size of their household. For example, in a single person household, the function will set the age of that person so they are the age of an adult that is likely to be living alone. Similarly, for households of size bigger than one, children may be present. If children are present then their age will be set accordingly and the remaining adults within the house will be given an age that makes them old enough to be a parent of that child. There are many different scenarios of age distributions depending on the size of the household but the general architecture for assigning ages is as follows:
+
+- A random number is drawn to decide what situation the household ages should correspond to, e.g if it is a two person household is it the case of two young adults or one adult and a child.
+- The number of children is calculated if necessary.
+- The age of every person is repeatedly calculated until their ages satisfy a certain number of conditions e.g

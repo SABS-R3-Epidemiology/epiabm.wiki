@@ -255,6 +255,9 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 - **mean_icu_to_death** = 1
 - **mean_icurecov_to_recov** = 1
 
+We are aware that the values given for mean time in hospitalised and icu state are all 1 day. This appears to be a problem with the values taken from CovidSim. The values we have used are from https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt 
+We recommend that other researchers consider whether this is desired behaviour for their own research.
+
 The distribution of the sampled transition times are illustrated below for each transition.    
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/latent_time.png" width=400>
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/mild_to_recov_time.png" width=400>

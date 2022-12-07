@@ -44,3 +44,13 @@ This page details the location and nature of any changes we have made to the Fer
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/latent_time_noexp.png" width="400">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/transition_times_dist/latent_time_exp.png" width="400">
 
+An error was found in the initial_household_sweep.py file which changed the chance of people being added to households by using incorrect conditional probability. A random number between 0 and 1 was generated and compared against different probabilities. The first comparison was correct (r < a) but when a second case was considered the previous code checked r < b/(1-a). This leads to a too small chance of the second condition being satisfied as we have already checked if r < a so the condition we are checking for is a < r < b/(1-a) rather than a < r < b. To see this clearly let's use some dummy values, a = 0.1 and b = 0.3. Then if r<0.1 this is correct however if r > 0.1 then the CovidSim condition is r < 0.3/(1-0.1) which is r < 1/3. However we know that r > 0.1 so the condition is only satisfied if 0.1 < r < 1/3. This error was carried forward from CovidSim so this is a deviation from CovidSim. We have changed the equations for the if statements to rectify this situation. We have also written histogram plotting code in the age_stratified_example to show the effect.
+
+This population is still not correct but this is due to a combination of parameter values for assigning people to households.
+The greatest error is in 5-15 year olds (there are too many of them) and a few too few 20-30s. This is probably due to the incorrect assumption that for any household of 4 or more there MUST be children. This leads to too many children being added as well as a few too few young adults being added as they cannot be parents of children of this age in our parameter assumptions (19 year age difference needed).
+
+The new histograms we get for the population are below.
+
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/Histograms/Withoutsim.png" width="400">
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/Histograms/Withsim.png" width="400">
+

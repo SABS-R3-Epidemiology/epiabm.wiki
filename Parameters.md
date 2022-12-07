@@ -32,21 +32,40 @@ where most of the zeros are placeholders for unused variables.
 
 ### Age dependancy
 CovidSim allows up to three age groups in each place, and gives the age range, and relative proportions for each place type.
-- **age_group1_min_age** = [5, 11, 18, 16]   
-- **age_group1_max_age** = [11, 16, 65, 18]   
-- **age_group1_prop** = [0.976396125, .98390173, 0, .37097869299999997]   
-- **age_group2_min_age** = [3, 16, 18, 18]   
-- **age_group2_max_age** = [5, 18, 21, 21]   
-- **age_group2_prop** = [1,	0.959727307, .629021307, 040272693000000026]   
-- **age_group3_min_age** = [21, 21, 21, 21]   
-- **age_group3_max_age** = [65, 65, 65, 65]   
-- **age_group3_prop** = [0.005292966, .006331515, .064144615, 0.742058813]
+- **age_group1_min_age** = [5, 11, 18, 16, 25]   
+- **age_group1_max_age** = [11, 16, 65, 18, 64]   
+- **age_group1_prop** = [0.976396125, .98390173, 0, .37097869299999997, 0.0115]   
+- **age_group2_min_age** = [3, 16, 18, 65]   
+- **age_group2_max_age** = [5, 18, 21, 80]   
+- **age_group2_prop** = [1,	0.959727307, .629021307, 040272693000000026, 0.0113]   
+- **age_group3_min_age** = [21, 21, 21, 80]   
+- **age_group3_max_age** = [65, 65, 65, 1000]   
+- **age_group3_prop** = [0.005292966, .006331515, .064144615, 0.742058813, 0.123]
 This data was used to create list of potential attendees for each place, and a corresponding weights list giving the likelihood that each person would be added to a specific place.
+The values relating to care homes are taken from *Report 41 - The 2020 SARS-CoV-2 epidemic in England: key epidemiological drivers and impact of interventions*.
 
 ### Place Group Stratification
 Separate to the different age groups in each place, CovidSim stratifies the population of each place into arbitrary groups, where grouped people interact and may infect each other, but not people in other groups. The data includes parameters for the average size of each group, and the actual number of groups in each place is taken from a Poisson distribution with argument (number of people in place/ average group size). People are then assigned randomly into each group.
 
-- **mean_group_size** = [25, 25, 100, 10]
+- **mean_group_size** = [25, 25, 100, 10, 20]
+
+A care home is constructed of two groups: residents and workers. It is assumed that the number of residents relative to the number of workers is a 1:1 relationship (as per *Report 41*). 
+
+### Care Home Parameters
+Being a resident or a worker in a care home modulates the person's infectiousness and/or susceptibility according to the following scaling factors:
+
+- **carehome_resident_household_scaling** = 1
+- **carehome_resident_place_scaling** = 1
+- **carehome_resident_spatial_scaling** = 1
+- **carehome_worker_group_scaling** = 1
+
+Additional parameters are used to control whether people in care homes are used as initial infections, the minimum age of care home residents, and the probability that a care home resident survives given hospitalisation:
+
+- **carehome_allow_initial_infections** = 0
+- **carehome_minimum_age** = 65
+- **carehome_rel_prob_hosp** = 1
+
+These parameters follow those used in CovidSim.
 
 # Parameters in Host Progression
 

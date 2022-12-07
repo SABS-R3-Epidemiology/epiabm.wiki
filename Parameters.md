@@ -41,6 +41,7 @@ CovidSim allows up to three age groups in each place, and gives the age range, a
 - **age_group3_min_age** = [21, 21, 21, 80]   
 - **age_group3_max_age** = [65, 65, 65, 1000]   
 - **age_group3_prop** = [0.005292966, .006331515, .064144615, 0.742058813, 0.123]
+
 This data was used to create list of potential attendees for each place, and a corresponding weights list giving the likelihood that each person would be added to a specific place.
 The values relating to care homes are taken from *Report 41 - The 2020 SARS-CoV-2 epidemic in England: key epidemiological drivers and impact of interventions*.
 

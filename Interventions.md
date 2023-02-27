@@ -25,19 +25,27 @@ Every intervention should have the following three parameters:
 Python examples are provided for each individual intervention, showing the effect of certain parameters on the progression of the disease.
 
 ## Case Isolation
-If the intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic individuals will isolated with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
+If the case isolation intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic individuals will isolated with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
 
 ### Parameters
 Next to the three general parameters, case isolation has the following parameters:  
 **isolation_delay**: delay of case isolation intervention.  
-**isolation_duration**: duration of which a person should isolate.
-**isolation_probability**: probability with which susceptible individuals isolate.
-**isolation_effectiveness**: scaling place and spatial infectiousness by isolating.
+**isolation_duration**: duration of which a person should isolate.  
+**isolation_probability**: probability with which susceptible individuals isolate.  
+**isolation_effectiveness**: scaling place and spatial infectiousness by isolating.  
 **isolation_house_effectiveness**: scaling household infectiousness by isolating. 
 
 ## Household quarantine
+If the household quarantine intervention is active, at every time point quarantined individuals will stop isolating after their quarantine period and symptomatic individuals, and their household, will quarantine based on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). If a person is in quarantine, household infectiousness is scaled by **quarantine_house_effectiveness**, spatial infectiousness and susceptibility is scaled by **quarantine_spatial_effectiveness**, and place infectiousness and susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type.
 
 ### Parameters
+**quarantine_delay**: delay of household quarantine intervention.  
+**quarantine_duration**: duration of which a person should quarantine.  
+**quarantine_house_compliant**: Compliance of the household.  
+**quarantine_individual_compliant**: Compliance of an individual in a household.  
+**quarantine_house_effectiveness**: scaling household infectiousness when in quarantine.  
+**quarantine_spatial_effectiveness**: scaling spatial infectiousness and susceptibility when in quarantine.  
+**quarantine_place_effectiveness**: scaling place infectiousness and susceptibility when in quarantine.  
 
 ## Place Closure
 

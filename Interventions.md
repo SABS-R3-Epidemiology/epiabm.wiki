@@ -58,7 +58,6 @@ If the social distancing intervention is active, at every time point social dist
 **distancing_delay**: delay of social distancing intervention.  
 **distancing_duration**: duration of which a person should be social distanced.  
 **case_microcell_threshold**: threshold for the number of infectious cases in the microcell to activate the intervention for individuals in this microcell.
-
 **distancing_compliant**: compliance of an individual in the microcell.  
 **distancing_enhanced_prob**: probability of a compliant individual to be enhanced social distanced based on their age group.
 **distancing_house_susc**: scaling household susceptibility when in non-enhanced social distancing.  

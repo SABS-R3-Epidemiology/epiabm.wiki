@@ -52,8 +52,20 @@ If the household quarantine intervention is active, at every time point quaranti
 ### Parameters
 
 ## Social Distancing
+If the social distancing intervention is active, at every time point social distanced individuals will stop distancing after their distancing period. Individuals will be social distanced based on the number of infectious persons inside the microcell and individual compliant. The intensity of social distancing will depend on enhanced probability. First, if the number of infectious persons inside the microcell exceeds **case_microcell_threshold** parameter, all individuals inside this microcell have chance to be social distanced. These individuals are then checked based on the **distancing_compliant** parameter and if the individual is compliant, social distancing will be conducted. There are two types of social distancing, which are non-enhanced and enhanced social distancing. The compliant individual will be allocated to enhanced social distancing based on **distancing_enhanced_prob[k]**, where k is the age group. If a person is in non-enhanced social distancing, household susceptibility is scaled by **distancing_house_susc**, spatial susceptibility is scaled by **distancing_spatial_susc**, and place susceptibility is scaled by **distancing_place_susc**. If a person is in enhanced social distancing, household susceptibility is scaled by **distancing_house_enhanced_susc**, spatial susceptibility is scaled by **distancing_spatial_enhanced_susc**, and place susceptibility is scaled by **distancing_place_enhanced_susc**.
 
 ### Parameters
+**distancing_delay**: delay of social distancing intervention.  
+**distancing_duration**: duration of which a person should be social distanced.  
+**case_microcell_threshold**: threshold for the number of infectious cases in the microcell to activate the intervention for individuals in this microcell.
+**distancing_compliant**: compliance of an individual in the microcell.  
+**distancing_enhanced_prob**: probability of a compliant individual to be enhanced social distanced based on their age group.
+**distancing_house_susc**: scaling household susceptibility when in non-enhanced social distancing.  
+**distancing_spatial_susc**: scaling spatial susceptibility when in non-enhanced social distancing. 
+**distancing_place_susc**: scaling place susceptibility when in non-enhanced social distancing. 
+**distancing_house_enhanced_susc**: scaling household susceptibility when in enhanced social distancing.  
+**distancing_spatial_enhanced_susc**: scaling spatial susceptibility when in enhanced social distancing. 
+**distancing_place_enhanced_susc**: scaling place susceptibility when in enhanced social distancing. 
 
 ## Vaccination
 

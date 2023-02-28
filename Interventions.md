@@ -48,12 +48,13 @@ If the household quarantine intervention is active, at every time point quaranti
 **quarantine_place_effectiveness**: scaling place infectiousness and susceptibility when in quarantine.  
 
 ## Place Closure
-If the place closure intervention is active, at every time point closed places will open again after their closure period. All places in the microcell will be closed if the number of infectious cases in this microcell exceeds the **case_microcell_threshold**. If a place is closed, household infectiousness is scaled by **closure_household_infectiousness**, spatial infectiousness and susceptibility is scaled by **closure_spatial_params**, and place infectiousness is set to 0.  
+If the place closure intervention is active, at every time point closed places will open again after their closure period. All places with the given place type **closure_place_type** will be closed if the number of infectious cases in their microcell exceeds the **case_microcell_threshold**. If a place is closed, household infectiousness is scaled by **closure_household_infectiousness**, spatial infectiousness and susceptibility is scaled by **closure_spatial_params**, and place infectiousness is set to 0.  
 
 ### Parameters
 **closure_delay**: delay of place closure intervention.  
 **closure_duration**: duration of which a place should be closed.  
 **case_microcell_threshold**: threshold for the number of infectious cases in the microcell to activate the intervention for places in this microcell.  
+**closure_place_type**: closure of places with these place types when in place closure.    
 **closure_household_infectiousness**: scaling household infectiousness when in place closure.  
 **closure_spatial_params**: scaling spatial infectiousness and susceptibility when in place closure.   
 

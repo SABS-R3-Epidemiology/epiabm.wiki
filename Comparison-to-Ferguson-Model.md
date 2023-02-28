@@ -73,6 +73,12 @@ This page details the location and nature of any alternative implementations we 
 **Behaviour:** This allows for greater readability and flexibility within the model, while still allowing for direct comparison to the Ferguson model.   
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 
+## Interventions
+
+### Case isolation
+Parents staying home when children are sick is not (yet) implemented.
+
+
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py`
 

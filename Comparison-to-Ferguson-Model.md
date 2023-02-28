@@ -74,6 +74,7 @@ This page details the location and nature of any alternative implementations we 
 **Validation:** This has not been explicitly validated against the Ferguson implementation.
 
 ## Interventions
+Intervention durations and delays can be specified by admin unit in the Ferguson implementation. We have not (yet) implemented that feature in Epiabm.
 
 ### Case isolation
 Parents staying home when children are sick is not (yet) implemented.

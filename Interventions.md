@@ -1,18 +1,18 @@
 # Interventions
 
-This page details the implementation of interventions. Our model include the following interventions: 
+This page details the implementation of interventions. Our model includes the following interventions: 
 - case isolation  
 - household quarantine  
 - place closure  
 - social distancing  
 - vaccination.  
 
-Comparison to the Ferguson Model are documented on the [Comparison to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Comparison-to-Ferguson-Model) page.
+Comparisons to the Ferguson Model are documented on the [Comparison to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Comparison-to-Ferguson-Model) page.
 
 ## General implementation
-Epiabm models interventions by reading in intervention parameters from the parameter file. The `InterventionSweep` will be the first sweep run during the simulation. The sweep will check if interventions are active for each intervention for which parameters are provided in the parameter file. Activation depends on time and a threshold for the number of infectious cases, i.e. when **start_time** is within current simulation time and **policy_duration**, and the number of infectious cases exceed **case_threshold** the intervention is active. If activation of the intervention should only depend on **start_time** and **policy_duration**, **case_threshold** should be set to zero. If activation of the intervention should only depend on **case_threshold**, **start_time** should be set to zero and **policy_duration** should exceed the runtime of simulation. 
+Epiabm models interventions by reading in intervention parameters from the parameter file. The `InterventionSweep` will be the first sweep run during the simulation. The sweep will check if interventions are active for each intervention for which parameters are provided in the parameter file. Activation depends on time and/or a threshold for the number of infectious cases, i.e. when **start_time** is within current simulation time and **policy_duration**, and/or the number of infectious cases exceed **case_threshold** the intervention is active. If activation of the intervention should only depend on **start_time** and **policy_duration**, **case_threshold** should be set to zero. If activation of the intervention should only depend on **case_threshold**, **start_time** should be set to zero and **policy_duration** should exceed the runtime of simulation. 
 
-Similar to Ferguson Model interventions alter either the infectiousness of infected people of the susceptibility of susceptible people (or both). This is implemented on Person level. In Epiabm, every person in the population has an intervention start time (e.g. **isolation_start_time**) which is set to None when intervention is not applied to the person. When the intervention is activated and should be applied to a person (e.g. person is infectious in the case isolation intervention) the intervention start time of that person will be set (with a certain probability) to the time at which the intervention should start applying to this person, that is after the intervention delay time (e.g **isolation_delay**). When the intervention start time has a value assigned the infectiousness and/or susceptibility is scaled in the `property` files. Intervention start time is set back to None after the intervention duration time has passed (e.g. after **isolation_start_time** + **isolation_duration**) or if the policy is inactivated.
+Similar to the Ferguson Model, non-pharmaceutical interventions (NPIs) alter either the infectiousness of infected people, the susceptibility of susceptible people, or both. This is implemented at the Person level. In Epiabm, every person in the population has an intervention start time (e.g. **isolation_start_time**) which is set to None when the NPI is not applied to the person. When the NPI is activated and should be applied to a person (e.g. the person is infectious in the case isolation intervention) the intervention start time of that person will be set (with a certain probability) to the time at which the intervention should start applying to this person. In this case of case isolation, the isolation start time is after an intervention delay time (e.g **isolation_delay**). When the intervention start time has a value assigned the infectiousness and/or susceptibility is scaled in the force of infection functions in the `property` files. Intervention start time is set back to None after the intervention duration time has passed (e.g. after **isolation_start_time** + **isolation_duration**) or if the NPI policy is inactivated.
 
 
 ### Parameters
@@ -70,7 +70,7 @@ If the social distancing intervention is active, at every time point social dist
 
 ### Parameters
 **distancing_delay**: delay of social distancing intervention.  
-**distancing_duration**: duration of which an individual should be social distanced.  
+**distancing_duration**: duration over which an individual should be social distanced.  
 **case_microcell_threshold**: threshold for the number of infectious cases in the microcell to activate the intervention for individuals in this microcell.  
 **distancing_enhanced_prob**: probability of an individual to be enhanced social distanced based on their age group.  
 **distancing_house_susc**: scaling household susceptibility when in non-enhanced social distancing.  
@@ -82,5 +82,12 @@ If the social distancing intervention is active, at every time point social dist
 
 ## Vaccination
 
-### Parameters
+Similar to the NPIs, vaccination is a policy which is active according to the **start_time**, **policy_duration**, and **case_threshold**. If vaccination is to be applied in the simulation, an initial sweep is run at the start of the simulation which screens the entire population and generates a vaccination queue. Individuals are added to the queue based on an age-based probability of accepting the vaccine (**prob_vaccinated**) and the queue is ordered such that the individuals within the first age range (as specified with **min_ages**) have the highest priority for vaccination. Other properties of a person, such as whether they are a care home resident, can also be used to control priority. When the mass vaccination policy is then activated, a given number of individuals (**daily_doses**) are removed from the queue each day in order of priority and 'vaccinated'. After a delay (governed by **time_to_efficacy**), being vaccinated may prevent an individual from ever becoming infected (with probability **vacc_protectiveness**), and means that if they do become infected, they are less infectious (by the percentage **vacc_inf_drop**).
 
+### Parameters
+**vacc_inf_drop**: scaling infectiousness when the infector is vaccinated.
+**vacc_protectiveness**: probability that a vaccinated individual never becomes infected.
+**time_to_efficacy**: mean of the poisson distribution governing at what time after vaccination it starts to protect the individual from infection and reduce their infectiousness if they do become infected.
+**min_ages**: lower age threshold for each group in the priority queue.
+**prob_vaccinated**: the probability that individuals within each age group as defined with **min_ages** receive the vaccine.
+**daily_doses**: number of vaccines which can be administered daily nationwide

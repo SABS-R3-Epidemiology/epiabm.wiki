@@ -90,4 +90,4 @@ Similar to the NPIs, vaccination is a policy which is active according to the **
 **time_to_efficacy**: mean of the poisson distribution governing at what time after vaccination it starts to protect the individual from infection and reduce their infectiousness if they do become infected.
 **min_ages**: lower age threshold for each group in the priority queue.
 **prob_vaccinated**: the probability that individuals within each age group as defined with **min_ages** receive the vaccine.
-**daily_doses**: number of vaccines which can be administered daily nationwide
+**daily_doses**: number of vaccines which can be administered daily nationwide.

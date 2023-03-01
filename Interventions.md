@@ -21,7 +21,7 @@ Every intervention should have the following three parameters:
 **policy_duration**: The duration for which the policy should take place.   
 **case_threshold**: The threshold for the number of infectious cases to activate the intervention.
 
-### python examples
+### Python examples
 Python examples are provided for each individual intervention, showing the effect of certain parameters on the progression of the disease.
 
 ## Case Isolation
@@ -35,7 +35,7 @@ Next to the three general parameters, case isolation has the following parameter
 **isolation_effectiveness**: scaling place and spatial infectiousness by isolating.  
 **isolation_house_effectiveness**: scaling household infectiousness by isolating. 
 
-### python example
+### Python example
 The example shows the progression of the disease when isolation_probability is 0%, 50%, and 100%. Increasing the probability leads to a peak with a lower maximum and shifted to a later time point. This means that if every symptomatic individual isolates less people get infected and the peak of infected people is postponed. The number of infected people is not dramatically decreased as asymptomatic individuals will not isolate and the household, place, and spatial force of infection is scaled, not set to zero.
 
 ## Household quarantine

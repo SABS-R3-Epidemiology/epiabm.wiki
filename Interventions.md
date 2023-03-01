@@ -85,9 +85,9 @@ If the social distancing intervention is active, at every time point social dist
 Similar to the NPIs, vaccination is a policy which is active according to the **start_time**, **policy_duration**, and **case_threshold**. If vaccination is to be applied in the simulation, an initial sweep is run at the start of the simulation which screens the entire population and generates a vaccination queue. Individuals are added to the queue based on an age-based probability of accepting the vaccine (**prob_vaccinated**) and the queue is ordered such that the individuals within the first age range (as specified with **min_ages**) have the highest priority for vaccination. Other properties of a person, such as whether they are a care home resident, can also be used to control priority. When the mass vaccination policy is then activated, a given number of individuals (**daily_doses**) are removed from the queue each day in order of priority and 'vaccinated'. After a delay (governed by **time_to_efficacy**), being vaccinated may prevent an individual from ever becoming infected (with probability **vacc_protectiveness**), and means that if they do become infected, they are less infectious (by the percentage **vacc_inf_drop**).
 
 ### Parameters
-**vacc_inf_drop**: scaling infectiousness when the infector is vaccinated.
-**vacc_protectiveness**: probability that a vaccinated individual never becomes infected.
-**time_to_efficacy**: mean of the poisson distribution governing at what time after vaccination it starts to protect the individual from infection and reduce their infectiousness if they do become infected.
-**min_ages**: lower age threshold for each group in the priority queue.
-**prob_vaccinated**: the probability that individuals within each age group as defined with **min_ages** receive the vaccine.
-**daily_doses**: number of vaccines which can be administered daily nationwide.
+**vacc_inf_drop**: scaling infectiousness when the infector is vaccinated.  
+**vacc_protectiveness**: probability that a vaccinated individual never becomes infected.  
+**time_to_efficacy**: mean of the poisson distribution governing at what time after vaccination it starts to protect the individual from infection and reduce their infectiousness if they do become infected.  
+**min_ages**: lower age threshold for each group in the priority queue.  
+**prob_vaccinated**: the probability that individuals within each age group as defined with **min_ages** receive the vaccine.  
+**daily_doses**: number of vaccines which can be administered daily nationwide.  

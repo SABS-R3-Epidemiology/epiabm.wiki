@@ -50,6 +50,10 @@ If the household quarantine intervention is active, at every time point quaranti
 **quarantine_spatial_effectiveness**: scaling spatial infectiousness and susceptibility when in quarantine.  
 **quarantine_place_effectiveness**: scaling place infectiousness and susceptibility when in quarantine.  
 
+### Python example
+The example shows the progression of the disease when quarantine_house_compliant is 0%, 50%, and 100%. The quarantine_individual_compliant is always set to 100%, meaning that if the household is compliant every individual in the household will quarantine. Increasing the compliance will postponed the peak if infectious people and lowers the maximum of the peak. The number of infected people is not dramatically decreased as the household of asymptomatic individuals will not quarantine and the household infectiousness is increased and place, and spatial force of infection is scaled, not set to zero.
+
+
 ## Place Closure
 If the place closure intervention is active, at every time point closed places will open again after their closure period. All places with the given place type **closure_place_type** will be closed if the number of infectious cases in their microcell exceeds the **case_microcell_threshold**. If a place is closed, household infectiousness is scaled by **closure_household_infectiousness**, spatial infectiousness and susceptibility is scaled by **closure_spatial_params**, and place infectiousness is set to 0.  
 

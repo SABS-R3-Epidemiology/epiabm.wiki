@@ -97,10 +97,10 @@ Similar to the NPIs, vaccination is a policy which is active according to the **
 Symptomatic, asymptomatic, and uninfected individuals can all be added to the testing queue. The proportions of individuals being tested can be varied according to whether they are symptomatic, and whether they are care home residents or key workers. After an individual has been selected as being tested, they are assigned in given proportions to either a PCR or LFT testing queue. At each time step, individuals are added to the queue, and others are removed according to the per cell **testing capacity**. When individuals are removed from the testing queue, they are assigned a **date_positive** time according the defined **false_positive** and **false_negative** rates, which are specified for PCR and LFT tests separately.
 
 ### Parameters
-**testing_capacity**: number of tests which can be carried out each day per cell in the format [PCR capacity, LFT capacity] 
-**false_positive**: rate of false positives in the format [PCR capacity, LFT capacity] 
-**false_negative**: rate of false negatives in the format [PCR capacity, LFT capacity] 
-**testing_asympt_uninf**: proportions of asymptomatic and uninfected individuals who get tested in the format [care home individuals, key workers, general population] 
-**asympt_uninf_pcr**: proportions of asymptomatic and uninfected individuals who get tested who have a PCR test (the rest take LFT) 
-**testing_sympt**: proportion of symptomatic individuals who get tested in the format [care home individuals, key workers, general population]
+**testing_capacity**: number of tests which can be carried out each day per cell in the format [PCR capacity, LFT capacity]  
+**false_positive**: rate of false positives in the format [PCR capacity, LFT capacity]   
+**false_negative**: rate of false negatives in the format [PCR capacity, LFT capacity]   
+**testing_asympt_uninf**: proportions of asymptomatic and uninfected individuals who get tested in the format [care home individuals, key workers, general population]   
+**asympt_uninf_pcr**: proportions of asymptomatic and uninfected individuals who get tested who have a PCR test (the rest take LFT)   
+**testing_sympt**: proportion of symptomatic individuals who get tested in the format [care home individuals, key workers, general population]   
 **sympt_pcr**: proportion of symptomatic individuals who get tested who have a PCR test (the rest take LFT) 

@@ -104,3 +104,5 @@ Symptomatic, asymptomatic, and uninfected individuals can all be added to the te
 **asympt_uninf_pcr**: proportions of asymptomatic and uninfected individuals who get tested who have a PCR test (the rest take LFT)   
 **testing_sympt**: proportion of symptomatic individuals who get tested in the format [care home individuals, key workers, general population]   
 **sympt_pcr**: proportion of symptomatic individuals who get tested who have a PCR test (the rest take LFT) 
+
+False positive and negative parameters for PCR and LFT tests used in the examples have been taken from (https://www.gov.uk/government/publications/gos-impact-of-false-positives-and-negatives-3-june-2020/impact-of-false-positives-and-false-negatives-in-the-uks-covid-19-rt-pcr-testing-programme-3-june-2020) and (https://doi.org/10.1016/j.eclinm.2021.100924), respectively.

@@ -346,3 +346,9 @@ The new histograms we get for the population are below.
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/Histograms/Withoutsim.png" width="400">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/Histograms/Withsim.png" width="400">
+
+# Travel parameters
+- **ratio_introduce_cases**: ratio of the number of infected individuals in the population that will be introduced as travellers every day.
+- **constant_introduce_cases**: list of length 1 or length equal to the number of time-steps in the simulation. At every time step this number of infected individuals will be introduced to the population.
+- **duration_travel_stay**: [2, 14], duration of travellers staying in the population.
+- **prob_existing_household**: 0.8, probability of assigning individuals introduced to an existing household.

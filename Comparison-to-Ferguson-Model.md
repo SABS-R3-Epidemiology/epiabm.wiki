@@ -77,15 +77,7 @@ This page details the location and nature of any alternative implementations we 
 Intervention durations and delays can be specified by admin unit in the Ferguson implementation. We have not (yet) implemented that feature in Epiabm.
 
 ### Case isolation
-Parents staying home when children are sick is not (yet) implemented.
-
-## Travelling
-**Location:** `pyEpiabm/pyEpiabm/travel_sweep.py`, the `sweeper()` function for introducing infected individuals.  
-**Ferguson:** Implement a `TravelDepartSweep` and `TravelReturnSweep` using airport information.  
-**Alternative:** We introduce infected (mild or asymptomatic) individuals at every time step of the simulation based on a ratio of the infected individuals in the population as we assume that if many people are infected in the population the chance that an individual introduced to the population is infected is higher. Besides, constant number of individuals at every times step, or specific for each time step, can be introduced alongside or on its own. These travelling individuals are assigned to microcells with high population density. They are assigned to an existing household or will form their own household within this microcell. Travellers will leave the population after a specified duration of their stay (as long as they are not in isolation/quarantine).  
-**Motivation:** More general implementation of travellers that are infectious.  
-**Behaviour:** This allows for greater readability and flexibility within the model.    
-**Validation:** This has not been explicitly validated against the Ferguson implementation.  
+Parents staying home when children are sick is not (yet) implemented. 
 
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py`

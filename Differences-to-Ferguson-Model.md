@@ -39,6 +39,13 @@ This page details the location and nature of any changes we have made to the Fer
 **Motivation:** A general implementation of disease testing.    
 **Behaviour:** Testing can be connected to case isolation such that positive individuals isolate. In addition this framework allows the effect of false positive and false negatives on infection curves and societal impact to be evaluated.   
 
+## Vaccination
+**Location:** `pyEpiabm/pyEpiabm/intervention/vaccination.py` to carry out vaccinations, and `pyEpiabm/pyEpiabm/sweep/initial_vaccine_sweep.py` to generate the initial vaccination queue.    
+**Ferguson:** Generate an age-based priority queue for vaccination. Vaccination subsequently scales a persons infectiousness and susceptibility.    
+**Alternative:** We follow the Ferguson model in allowing for age-prioritised vaccination, but also prioritise care home residents. We also similarly define a vaccination capacity and vaccinate a number of individuals per day according to that capacity. The infectiousness of a vaccinated individual is reduced. We diverge from the Ferguson model in terms of how vaccination affects susceptibility. A proportion of vaccinated individuals develop complete immunity, while others remain susceptible to infection.    
+**Motivation:** This change better represents the protection offered by vaccination and allows us to use more readily available parameters.
+
+
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py` and `pyEpiabm/pyEpiabm/sweep/host_progression.py`   
 **Change:** We use `random.random()` to generate pseudorandom numbers instead of using the implemented `covid_sim_rand()`, the equivalent of what is used in Ferguson's model.    

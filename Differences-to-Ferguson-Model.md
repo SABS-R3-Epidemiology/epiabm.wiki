@@ -33,10 +33,10 @@ This page details the location and nature of any changes we have made to the Fer
 **Behaviour:** This allows for greater readability and flexibility within the model. 
 
 ## Disease Testing
-**Location:** `pyEpiabm/pyEpiabm/intervention/disease_testing.py` to carry out testing, and `pyEpiabm/pyEpiabm/sweep/host_progression_sweep.py` to generate the testing queue.
-**Ferguson:** Testing is implemented in the context of digital contact tracing, however there is no general implementation of disease testing.
-**Alternative:** We include an explicit disease testing framework that allows both symptomatic and asymptomatic individuals, as well as those who are uninfected, to be tested. The proportion of individuals who go for tests can be controlled according to whether they are symptomatic or not, varied according to whether the person is a care home resident, key worker, or other, and separated into PCR or LFT testing flows in given proportions. On testing, individuals may be a false positive or false negative, with probabilities specified for PCR and LFT testing separately.
-**Motivation:** A general implementation of disease testing.
+**Location:** `pyEpiabm/pyEpiabm/intervention/disease_testing.py` to carry out testing, and `pyEpiabm/pyEpiabm/sweep/host_progression_sweep.py` to generate the testing queue.    
+**Ferguson:** Testing is implemented in the context of digital contact tracing, however there is no general implementation of disease testing.    
+**Alternative:** We include an explicit disease testing framework that allows both symptomatic and asymptomatic individuals, as well as those who are uninfected, to be tested. The proportion of individuals who go for tests can be controlled according to whether they are symptomatic or not, varied according to whether the person is a care home resident, key worker, or other, and separated into PCR or LFT testing flows in given proportions. On testing, individuals may be a false positive or false negative, with probabilities specified for PCR and LFT testing separately.    
+**Motivation:** A general implementation of disease testing.    
 **Behaviour:** Testing can be connected to case isolation such that positive individuals isolate. In addition this framework allows the effect of false positive and false negatives on infection curves and societal impact to be evaluated.   
 
 ## Pseudorandom Number Generator

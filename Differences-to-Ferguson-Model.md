@@ -25,6 +25,13 @@ This page details the location and nature of any changes we have made to the Fer
 **Behaviour:** It has a minimal impact on most of the infectiousness values in the progression, except for the values in the peak of infectiousness where the new method overestimates a bit the infectiousness (a difference of 0.06 on the peak value when the length of the time steps is 1 day, where the CovidSim method estimates the infectiousness at 4.592 whereas our method estimates the infectiousness at 4.655). The absolute difference between infectiousness for a simulation of a time step length of 1 is illustrated below.       
 ![Difference between two scaling methods in infectiousness progression](https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/infectiousness_progression/infectiousness_prog_diff.png)
 
+## Travelling
+**Location:** `pyEpiabm/pyEpiabm/travel_sweep.py`, the `sweeper()` function for introducing infected individuals.  
+**Ferguson:** Implement a `TravelDepartSweep` and `TravelReturnSweep` using airport information.  
+**Alternative:** We introduce infected (mild or asymptomatic) individuals at every time step of the simulation based on a ratio of the infected individuals in the population as we assume that if many people are infected in the population the chance that an individual introduced to the population is infected is higher. Besides, constant number of individuals at every times step, or specific for each time step, can be introduced alongside or on its own. These travelling individuals are assigned to microcells with high population density. They are assigned to an existing household or will form their own household within this microcell. Travellers will leave the population after a specified duration of their stay (as long as they are not in isolation/quarantine).  
+**Motivation:** More general implementation of travellers that are infectious.  
+**Behaviour:** This allows for greater readability and flexibility within the model.    
+
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py` and `pyEpiabm/pyEpiabm/sweep/host_progression.py`   
 **Change:** We use `random.random()` to generate pseudorandom numbers instead of using the implemented `covid_sim_rand()`, the equivalent of what is used in Ferguson's model.    

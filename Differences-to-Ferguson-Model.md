@@ -77,8 +77,12 @@ The new histograms we get for the population are below.
 
 
 ## Spatial Sweep find people to infect 
-**Location:** `pyEpiabm/pyEpiabm/sweeps/spatial_sweep.py   
-**Change:** We weight the choice of people to be selected by the model to infect by the inverse of the distance between 2 cells multiplied the number of people in the given cell. This gives each individual a chance to be infected that is proportionate to the inverse distance between cells (closer individuals more likely to be infected).
+**Location:** `pyEpiabm/pyEpiabm/sweeps/spatial_sweep.py 
+  
+**Change:** We weight the choice of people to be selected by the model to infect by the inverse of the distance between 2 cells multiplied the number of people in the given cell. This means that individuals in less dense cells are not over-represented in the selection of individuals to infect spatially. We also in this way skip over cells with 0 people in them
+
 **Motivation:** It is more accurate.
-**Behaviour:** This should improve the spatial behaviour of the model.    
-**Validation:** Simulations affect closer cells more strongly than cells that are further from the infection point
+
+**Behaviour:** This should improve the spatial behaviour of the model.  
+  
+**Validation:** Simulations affect closer cells more strongly than cells that are further from the infection point. Cells with 0 people no longer break the code

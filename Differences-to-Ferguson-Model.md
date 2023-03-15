@@ -75,3 +75,10 @@ The new histograms we get for the population are below.
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/Histograms/Withoutsim.png" width="400">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/main/images/Histograms/Withsim.png" width="400">
 
+
+## Spatial Sweep find people to infect 
+**Location:** `pyEpiabm/pyEpiabm/sweeps/spatial_sweep.py   
+**Change:** We weight the choice of people to be selected by the model to infect by the inverse of the distance between 2 cells multiplied the number of people in the given cell. This gives each individual a chance to be infected that is proportionate to the inverse distance between cells (closer individuals more likely to be infected).
+**Motivation:** It is more accurate.
+**Behaviour:** This should improve the spatial behaviour of the model.    
+**Validation:** Simulations affect closer cells more strongly than cells that are further from the infection point

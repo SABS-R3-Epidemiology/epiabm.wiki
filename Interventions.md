@@ -5,7 +5,8 @@ This page details the implementation of interventions. Our model includes the fo
 - household quarantine  
 - place closure  
 - social distancing  
-- vaccination.  
+- vaccination
+- testing. 
 
 Comparisons to the Ferguson Model are documented on the [Comparison to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Comparison-to-Ferguson-Model) page.
 

@@ -45,6 +45,18 @@ This page details the location and nature of any changes we have made to the Fer
 **Alternative:** We follow the Ferguson model in allowing for age-prioritised vaccination, but also prioritise care home residents. We also similarly define a vaccination capacity and vaccinate a number of individuals per day according to that capacity. The infectiousness of a vaccinated individual is reduced. We diverge from the Ferguson model in terms of how vaccination affects susceptibility. A proportion of vaccinated individuals develop complete immunity, while others remain susceptible to infection.    
 **Motivation:** This change better represents the protection offered by vaccination and allows us to use more readily available parameters.
 
+## Place Closure
+**Location:** `pyEpiabm/pyEpiabm/intervention/place_closure.py` to carry out place closures, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate place closures.    
+**Ferguson:** Generate an approach to close places based on their place types. Place closure subsequently scales the households' infectiousness, infectors' spatial infectiousness, potential infectees' spatial susceptibility and scales place infectiousness to 0.  
+**Alternative:** We follow the Ferguson model to build place-type dependent closures and scale down the susceptibility and infectiousness when the indicated place types are closed. We diverge from the Ferguson model in terms of ignoring the minimum radius for place closure and the proportion of places remaining open after closure by place type. The primary reason is that actual interventions mostly close all place types simultaneously, for example, closing all schools rather than only part of them. Besides, rather than providing a list to change levels of place closure, we allow closure events with different scaling parameters.  
+**Motivation:** This change better mocks the realistic intervention and simplifies the model by removing unnecessary parameters. The model is more reasonable as it requires a full list of parameters rather than fixing the scaling parameters for different events.
+
+
+## Social Distancing
+**Location:** `pyEpiabm/pyEpiabm/intervention/social_distancing.py` to carry out social distancing, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate social distancing.    
+**Ferguson:** Generate an approach to distance individuals in society. They may perform enhanced social distancing based on their compliance, which is associated with their age groups. Social distancing subsequently scales the susceptibility of individuals, households, and places.  
+**Alternative:** We follow the Ferguson model to build age-dependent social distancing and scale down the susceptibility when this intervention starts. We diverge from the Ferguson model in terms of ignoring the minimum radius for social distancing. We also remove the overall proportion of compliance with enhanced social distancing as the same effects can be reached by specifying it in each age group. Similar to place closure, we allow social distancing with various scaling parameters at different times.  
+**Motivation:** This change better simplifies the model by removing unnecessary parameters and allows more complex situations by providing a complete list of parameters rather than fixing the scaling parameters for different events.
 
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py` and `pyEpiabm/pyEpiabm/sweep/host_progression.py`   

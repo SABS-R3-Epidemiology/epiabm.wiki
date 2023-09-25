@@ -278,7 +278,7 @@ To obtain the transition time between two specific statuses, the ICDF and the me
 We are aware that the values given for mean time in hospitalised and icu state are all 1 day. This appears to be a problem with the values taken from CovidSim. The values we have used are from https://github.com/mrc-ide/covid-sim/blob/master/data/param_files/preUK_R0%3D2.0.txt 
 We recommend that other researchers consider whether this is desired behaviour for their own research.
 
-Updated values for the UK have been found though a search of the literature:
+Updated values for the UK have been found from the multistate method in work done by Vekaria, B. et al. (2021) (https://doi.org/10.1186/s12879-021-06371-6):
 - **mean_hosp_to_recov** = 8.0
 - **mean_hosp_to_icu** = 2.3
 - **mean_hosp_to_death** = 8.0

@@ -23,9 +23,6 @@ Every intervention should have the following three parameters:
 **policy_duration**: The duration for which the policy should take place.   
 **case_threshold**: The threshold for the number of infectious cases to activate the intervention.
 
-### Python examples
-Python examples are provided for each individual intervention, showing the effect of certain parameters on the progression of the disease.
-
 ## Case Isolation
 If the case isolation intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic individuals will isolate with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
 
@@ -36,9 +33,6 @@ Next to the three general parameters, case isolation has the following parameter
 **isolation_probability**: probability with which susceptible individuals isolate.  
 **isolation_effectiveness**: scaling place and spatial infectiousness by isolating.  
 **isolation_house_effectiveness**: scaling household infectiousness by isolating. 
-
-### Python example
-The example shows the progression of the disease when isolation_probability is 0%, 50%, and 100%. Increasing the probability leads to a peak with a lower maximum and shifted to a later time point. This means that if every symptomatic individual isolates less people get infected and the peak of infected people is postponed. The number of infected people is not dramatically decreased as asymptomatic individuals will not isolate and the household, place, and spatial force of infection is scaled, not set to zero.
 
 ## Travel Isolation
 If travellers are entering and leaving the country (see [Differences to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Differences-to-Ferguson-Model) page) the Travel Isolation intervention could be activated. At every time point, travellers will isolate with a given probability (**isolation_probability**) in their assigned household (which can be a single household as set in the travel parameters) or in a single household (decided by **hotel_isolate**). If a traveller is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
@@ -52,11 +46,9 @@ Next to the three general parameters, case isolation has the following parameter
 **isolation_house_effectiveness**: scaling household infectiousness by isolating.  
 **hotel_isolate**: restricting traveller to isolate in a single household.
 
-### Python example
-The example shows the effect of isolating travellers and the effect of isolating them in a hotel or in their assigned household. 
-
 ## Household quarantine
-If the household quarantine intervention is active, at every time point quarantined individuals will stop being in quarantine after their quarantine period and the household of symptomatic individuals will quarantine based on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). The symptomatic individual itself will case isolate. So, in order to implement the household quarantine intervention, the case isolation intervention should be implemented (by providing the parameters in the parameter input file). If a person is in quarantine, household infectiousness is scaled by **quarantine_house_effectiveness**, spatial infectiousness and susceptibility is scaled by **quarantine_spatial_effectiveness**, and place infectiousness and susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type. A persons quarantine period is extended when a member of their household becomes symptomatic during the quarantine period. 
+If the household quarantine intervention is active, the household of a new case isolated individual will go into quarantine and quarantined individuals will go out of quarantine after their quarantine period. For every individual in a household of a new case isolated individual a probability determines if the individual will quarantine depending on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). The household quarantine intervention only applies when the case isolation intervention is active. If a person is in quarantine, household infectiousness is scaled by **quarantine_house_effectiveness**, spatial infectiousness and susceptibility is scaled by **quarantine_spatial_effectiveness**, and place infectiousness and susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type. When a quarantined individual becomes symptomatic or test positive the individual will case isolate and their household, place, and spatial force of infection will scale by the case isolation parameters. A person could reach the end of their case isolation but still stay home because of the household quarantine intervention. A persons quarantine period is extended when another member of their household starts to case isolate.
+
 
 ### Parameters
 **quarantine_delay**: delay of household quarantine intervention.  
@@ -66,9 +58,6 @@ If the household quarantine intervention is active, at every time point quaranti
 **quarantine_house_effectiveness**: scaling household infectiousness when in quarantine.  
 **quarantine_spatial_effectiveness**: scaling spatial infectiousness and susceptibility when in quarantine.  
 **quarantine_place_effectiveness**: scaling place infectiousness and susceptibility when in quarantine.  
-
-### Python example
-The example shows the progression of the disease when quarantine_house_compliant is 0%, 50%, and 100%. The quarantine_individual_compliant is always set to 100%, meaning that if the household is compliant every individual in the household will quarantine. Increasing the compliance will postponed the peak if infectious people and lowers the maximum of the peak. The number of infected people is not dramatically decreased as the household of asymptomatic individuals will not quarantine and the household infectiousness is increased and place, and spatial force of infection is scaled, not set to zero.
 
 
 ## Place Closure

@@ -33,23 +33,23 @@ This page details the location and nature of any changes we have made to the Fer
 **Behaviour:** This allows for greater readability and flexibility within the model. 
 
 ## Interventions
-**Location:** `pyEpiabm/pyEpiabm/intervention/` for the interventions, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to generate the intervention sweep.
-**Ferguson:** Interventions are active based on time and a specific trigger. This trigger is flexible defined and could either be the number of confirmed cases, number of critical cases that require intensive care or the number of deaths. For all interventions the type of trigger should be the same. Triggers can be set by admin unit (regional) or at a country (global) level.
-**Alternative:** The only implemented trigger type here is the number of cases. This trigger can only be set on a global level.
+**Location:** `pyEpiabm/pyEpiabm/intervention/` for the interventions, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to generate the intervention sweep.  
+**Ferguson:** Interventions are active based on time and a specific trigger. This trigger is flexible defined and could either be the number of confirmed cases, number of critical cases that require intensive care or the number of deaths. For all interventions the type of trigger should be the same. Triggers can be set by admin unit (regional) or at a country (global) level.  
+**Alternative:** The only implemented trigger type here is the number of cases. This trigger can only be set on a global level.  
 **Motivation:** This is a basic first implementation of the interventions.
 
 ### Case isolation
-**Location:** `pyEpiabm/pyEpiabm/intervention/case_isolation.py` to carry out case isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention. 
-**Ferguson:** Upon case detection case isolates with a certain probability. If this isolated person is a child that requires supervision an adult will stay home as well.
-**Alternative:** Individuals will isolate with a certain probability when they are symptomatic or when they test positive. Adults staying home to take care of their child is not (yet) implemented.
+**Location:** `pyEpiabm/pyEpiabm/intervention/case_isolation.py` to carry out case isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.  
+**Ferguson:** Upon case detection case isolates with a certain probability. If this isolated person is a child that requires supervision an adult will stay home as well.  
+**Alternative:** Individuals will isolate with a certain probability when they are symptomatic or when they test positive. Adults staying home to take care of their child is not (yet) implemented.  
 **Motivation:** Isolating individuals based on symptoms allows for simulating scenarios in which tests are not available. Adult supervision of children could be a future implementation of the model.
 
 
 ## Travel Isolation
-**Location:** `pyEpiabm/pyEpiabm/intervention/travel_isolation.py` to carry out travel isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.
-**Ferguson:**
-**Alternative:** 
-**Motivation:**
+**Location:** `pyEpiabm/pyEpiabm/intervention/travel_isolation.py` to carry out travel isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.  
+**Ferguson:**  
+**Alternative:**   
+**Motivation:**  
 
 ## Household Quarantine
 **Location:** `pyEpiabm/pyEpiabm/intervention/household_quarantine.py` to carry out household quarantine, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.

@@ -52,10 +52,10 @@ This page details the location and nature of any changes we have made to the Fer
 **Motivation:**  
 
 ## Household Quarantine
-**Location:** `pyEpiabm/pyEpiabm/intervention/household_quarantine.py` to carry out household quarantine, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.
-**Ferguson:** People who share household with a symptomatic case stay home. Infectiousness of the quarantined individual is scaled at household level. Infectiousness and susceptibility of the quarantined individual is scaled at place level and spatial level with their specific parameters. 
-**Alternative:** Household Quarantine is an additional measure on top of Case Isolation. People who share household with a case isolating individual stay home. The susceptibility of these susceptible individuals is scaled at household, place, and spatial levels. 
-**Motivation:** Implementing Household Quarantine on top of Case Isolation allows for specific treatments for the infected and susceptible individual within the household.
+**Location:** `pyEpiabm/pyEpiabm/intervention/household_quarantine.py` to carry out household quarantine, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.  
+**Ferguson:** People who share household with a symptomatic case stay home. Infectiousness of the quarantined individual is scaled at household level. Infectiousness and susceptibility of the quarantined individual is scaled at place level and spatial level with their specific parameters.   
+**Alternative:** Household Quarantine is an additional measure on top of Case Isolation. People who share household with a case isolating individual stay home. The susceptibility of these susceptible individuals is scaled at household, place, and spatial levels.   
+**Motivation:** Implementing Household Quarantine on top of Case Isolation allows for specific treatments for the infected and susceptible individual within the household.  
 
 ## Place Closure
 **Location:** `pyEpiabm/pyEpiabm/intervention/place_closure.py` to carry out place closures, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate place closures.    

@@ -23,8 +23,8 @@ Every intervention should have the following three parameters:
 **policy_duration**: The duration for which the policy should take place.   
 **case_threshold**: The threshold for the number of infectious cases to activate the intervention.
 
-## Case Isolation
-If the case isolation intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic or positively tested (if disease testing active) individuals will isolate with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
+## Case Isolation (CI)
+If the Case Isolation intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic or positively tested (if disease testing active) individuals will isolate with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
 
 ### Parameters
 Next to the three general parameters, case isolation has the following parameters:  
@@ -34,7 +34,7 @@ Next to the three general parameters, case isolation has the following parameter
 **isolation_effectiveness**: scaling place and spatial infectiousness by isolating.  
 **isolation_house_effectiveness**: scaling household infectiousness by isolating. 
 
-## Travel Isolation
+## Travel Isolation (TI)
 If travellers are entering and leaving the country (see [Differences to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Differences-to-Ferguson-Model) page) the Travel Isolation intervention could be activated. At every time point, travellers will isolate with a given probability (**isolation_probability**) in their assigned household (which can be a single household as set in the travel parameters) or in a single household (decided by **hotel_isolate**). If a traveller is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness** If travellers isolate in a hotel (single household) they will be assigned to an previously existing household (or to a new single household again based on the travel parameters).
 
 ### Parameters
@@ -46,8 +46,8 @@ Next to the three general parameters, case isolation has the following parameter
 **isolation_house_effectiveness**: scaling household infectiousness by isolating travellers.  
 **hotel_isolate**: restricting traveller to isolate in a single household.
 
-## Household quarantine
-If the household quarantine intervention is active, the household of a new case isolated individual will go into quarantine and quarantined individuals will go out of quarantine after their quarantine period. For every individual in a household of a new case isolated individual a probability determines if the individual will quarantine depending on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). The household quarantine intervention only applies when the case isolation intervention is active. If a person is in quarantine, household susceptibility is scaled by **quarantine_house_effectiveness**, spatial susceptibility is scaled by **quarantine_spatial_effectiveness**, and place susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type. When a quarantined individual becomes symptomatic or test positive the individual will case isolate and their household, place, and spatial force of infection will scale by the case isolation parameters. A person could reach the end of their case isolation but still stay home because of the household quarantine intervention. A persons quarantine period is extended when another member of their household starts to case isolate.
+## Household Quarantine (HQ)
+If the Household Quarantine intervention is active, the household of a new case isolated individual will go into quarantine and quarantined individuals will go out of quarantine after their quarantine period. For every individual in a household of a new case isolated individual a probability determines if the individual will quarantine depending on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). The household quarantine intervention only applies when the case isolation intervention is active. If a person is in quarantine, household susceptibility is scaled by **quarantine_house_effectiveness**, spatial susceptibility is scaled by **quarantine_spatial_effectiveness**, and place susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type. When a quarantined individual becomes symptomatic or test positive the individual will case isolate and their household, place, and spatial force of infection will scale by the case isolation parameters. A person could reach the end of their case isolation but still stay home because of the household quarantine intervention. A persons quarantine period is extended when another member of their household starts to case isolate.
 
 
 ### Parameters
@@ -60,8 +60,8 @@ If the household quarantine intervention is active, the household of a new case 
 **quarantine_place_effectiveness**: scaling place infectiousness and susceptibility when in quarantine.  
 
 
-## Place Closure
-If the place closure intervention is active, at every time point closed places will open again after their closure period. All places with the given place type **closure_place_type** will be closed if the number of infectious cases in their microcell exceeds the **case_microcell_threshold**. If a place is closed, household infectiousness is scaled by **closure_household_infectiousness**, spatial infectiousness and susceptibility is scaled by **closure_spatial_params**, and place infectiousness is set to 0.  
+## Place Closure (PC)
+If the Place Closure intervention is active, at every time point closed places will open again after their closure period. All places with the given place type **closure_place_type** will be closed if the number of infectious cases in their microcell exceeds the **case_microcell_threshold**. If a place is closed, household infectiousness (of the infector) is scaled by **closure_household_infectiousness**, spatial infectiousness (of the infector) and susceptibility (of the infectee) is scaled by **closure_spatial_params**, and place infectiousness is set to 0.  
 
 ### Parameters
 **closure_delay**: delay of place closure intervention.  
@@ -71,8 +71,8 @@ If the place closure intervention is active, at every time point closed places w
 **closure_household_infectiousness**: scaling household infectiousness when in place closure.  
 **closure_spatial_params**: scaling spatial infectiousness and susceptibility when in place closure.   
 
-## Social Distancing
-If the social distancing intervention is active, at every time point social distanced individuals will stop distancing after their distancing period. Individuals will be social distanced based on the number of infectious cases in the microcell and the intensity of social distancing will depend on enhanced probability. First, if the number of infectious cases in the microcell exceeds **case_microcell_threshold** parameter, all individuals in this microcell will be social distanced. There are two types of social distancing, which are non-enhanced and enhanced. The individuals will be allocated to enhanced social distancing based on **distancing_enhanced_prob[k]**, where k is the age group. If a person is in non-enhanced social distancing, household susceptibility is scaled by **distancing_house_susc**, spatial susceptibility is scaled by **distancing_spatial_susc**, and place susceptibility is scaled by **distancing_place_susc[m]**, where m is the place type. If a person is in enhanced social distancing, household susceptibility is scaled by **distancing_house_enhanced_susc**, spatial susceptibility is scaled by **distancing_spatial_enhanced_susc**, and place susceptibility is scaled by **distancing_place_enhanced_susc[m]**, where m is the place type.
+## Social Distancing (SD)
+If the Social Distancing intervention is active, at every time point social distanced individuals will stop distancing after their distancing period. Individuals will be social distanced based on the number of infectious cases in the microcell and the intensity of social distancing will depend on enhanced probability. First, if the number of infectious cases in the microcell exceeds **case_microcell_threshold** parameter, all individuals in this microcell will be social distanced. There are two types of social distancing, which are non-enhanced and enhanced. The individuals will be allocated to enhanced social distancing based on **distancing_enhanced_prob[k]**, where k is the age group. If a person is in non-enhanced social distancing, household susceptibility is scaled by **distancing_house_susc**, spatial susceptibility is scaled by **distancing_spatial_susc**, and place susceptibility is scaled by **distancing_place_susc[m]**, where m is the place type. If a person is in enhanced social distancing, household susceptibility is scaled by **distancing_house_enhanced_susc**, spatial susceptibility is scaled by **distancing_spatial_enhanced_susc**, and place susceptibility is scaled by **distancing_place_enhanced_susc[m]**, where m is the place type. The Social Distancing intervention is thus applied on only the susceptibility of susceptible people (infectees).
 
 ### Parameters
 **distancing_delay**: delay of social distancing intervention.  
@@ -86,9 +86,9 @@ If the social distancing intervention is active, at every time point social dist
 **distancing_spatial_enhanced_susc**: scaling spatial susceptibility when in enhanced social distancing.  
 **distancing_place_enhanced_susc**: scaling place susceptibility when in enhanced social distancing.  
 
-## Vaccination
+## Vaccination (VC)
 
-Similar to the NPIs, vaccination is a policy which is active according to the **start_time**, **policy_duration**, and **case_threshold**. If vaccination is to be applied in the simulation, an initial sweep is run at the start of the simulation which screens the entire population and generates a vaccination queue. Individuals are added to the queue based on an age-based probability of accepting the vaccine (**prob_vaccinated**) and the queue is ordered such that the individuals within the first age range (as specified with **min_ages**) have the highest priority for vaccination. Other properties of a person, such as whether they are a care home resident, can also be used to control priority. When the mass vaccination policy is then activated, a given number of individuals (**daily_doses**) are removed from the queue each day in order of priority and 'vaccinated'. After a delay (governed by **time_to_efficacy**), being vaccinated may prevent an individual from ever becoming infected (with probability **vacc_protectiveness**), and means that if they do become infected, they are less infectious (by the percentage **vacc_inf_drop**).
+Similar to the NPIs, Vaccination is a policy which is active according to the **start_time**, **policy_duration**, and **case_threshold**. If vaccination is to be applied in the simulation, an initial sweep is run at the start of the simulation which screens the entire population and generates a vaccination queue. Individuals are added to the queue based on an age-based probability of accepting the vaccine (**prob_vaccinated**) and the queue is ordered such that the individuals within the first age range (as specified with **min_ages**) have the highest priority for vaccination. Other properties of a person, such as whether they are a care home resident, can also be used to control priority. When the mass vaccination policy is then activated, a given number of individuals (**daily_doses**) are removed from the queue each day in order of priority and 'vaccinated'. After a delay (governed by **time_to_efficacy**), being vaccinated may prevent an individual from ever becoming infected (with probability **vacc_protectiveness**), and means that if they do become infected, they are less infectious (by the percentage **vacc_inf_drop**).
 
 ### Parameters
 **vacc_inf_drop**: scaling infectiousness when the infector is vaccinated.  

@@ -32,18 +32,31 @@ This page details the location and nature of any changes we have made to the Fer
 **Motivation:** More general implementation of travellers that are infectious.  
 **Behaviour:** This allows for greater readability and flexibility within the model. 
 
-## Disease Testing
-**Location:** `pyEpiabm/pyEpiabm/intervention/disease_testing.py` to carry out testing, and `pyEpiabm/pyEpiabm/sweep/host_progression_sweep.py` to generate the testing queue.    
-**Ferguson:** Testing is implemented in the context of digital contact tracing, however there is no general implementation of disease testing.    
-**Alternative:** We include an explicit disease testing framework that allows both symptomatic and asymptomatic individuals, as well as those who are uninfected, to be tested. The proportion of individuals who go for tests can be controlled according to whether they are symptomatic or not, varied according to whether the person is a care home resident, key worker, or other, and separated into PCR or LFT testing flows in given proportions. On testing, individuals may be a false positive or false negative, with probabilities specified for PCR and LFT testing separately.    
-**Motivation:** A general implementation of disease testing.    
-**Behaviour:** Testing can be connected to case isolation such that positive individuals isolate. In addition this framework allows the effect of false positive and false negatives on infection curves and societal impact to be evaluated.   
+## Interventions
+**Location:** `pyEpiabm/pyEpiabm/intervention/` for the interventions, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to generate the intervention sweep.
+**Ferguson:** Interventions are active based on time and a specific trigger. This trigger is flexible defined and could either be the number of confirmed cases, number of critical cases that require intensive care or the number of deaths. For all interventions the type of trigger should be the same. Triggers can be set by admin unit (regional) or at a country (global) level.
+**Alternative:** The only implemented trigger type here is the number of cases. This trigger can only be set on a global level.
+**Motivation:** This is a basic first implementation of the interventions.
 
-## Vaccination
-**Location:** `pyEpiabm/pyEpiabm/intervention/vaccination.py` to carry out vaccinations, and `pyEpiabm/pyEpiabm/sweep/initial_vaccine_sweep.py` to generate the initial vaccination queue.    
-**Ferguson:** Generate an age-based priority queue for vaccination. Vaccination subsequently scales a persons infectiousness and susceptibility.    
-**Alternative:** We follow the Ferguson model in allowing for age-prioritised vaccination, but also prioritise care home residents. We also similarly define a vaccination capacity and vaccinate a number of individuals per day according to that capacity. The infectiousness of a vaccinated individual is reduced. We diverge from the Ferguson model in terms of how vaccination affects susceptibility. A proportion of vaccinated individuals develop complete immunity, while others remain susceptible to infection.    
-**Motivation:** This change better represents the protection offered by vaccination and allows us to use more readily available parameters.
+### Case isolation
+**Location:** `pyEpiabm/pyEpiabm/intervention/case_isolation.py` to carry out case isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention. 
+**Ferguson:** Upon case detection case isolates with a certain probability. If this isolated person is a child that requires supervision an adult will stay home as well.
+**Alternative:** Individuals will isolate with a certain probability when they are symptomatic or when they test positive. Adults staying home to take care of their child is not (yet) implemented.
+**Motivation:** Isolating individuals based on symptoms allows for simulating scenarios in which tests are not available. Adult supervision of children could be a future implementation of the model.
+
+
+## Travel Isolation
+**Location:** `pyEpiabm/pyEpiabm/intervention/travel_isolation.py` to carry out travel isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.
+**Ferguson:**
+**Alternative:** 
+**Motivation:**
+
+## Household Quarantine
+**Location:** `pyEpiabm/pyEpiabm/intervention/household_quarantine.py` to carry out household quarantine, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.
+**Ferguson:**
+**Alternative:** 
+**Motivation:**
+
 
 ## Place Closure
 **Location:** `pyEpiabm/pyEpiabm/intervention/place_closure.py` to carry out place closures, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate place closures.    
@@ -57,6 +70,19 @@ This page details the location and nature of any changes we have made to the Fer
 **Ferguson:** Generate an approach to distance individuals in society. They may perform enhanced social distancing based on their compliance, which is associated with their age groups. Social distancing subsequently scales the susceptibility of individuals, households, and places.  
 **Alternative:** We follow the Ferguson model to build age-dependent social distancing and scale down the susceptibility when this intervention starts. We diverge from the Ferguson model in terms of ignoring the minimum radius for social distancing. We also remove the overall proportion of compliance with enhanced social distancing as the same effects can be reached by specifying it in each age group. Similar to place closure, we allow social distancing with various scaling parameters at different times.  
 **Motivation:** This change better simplifies the model by removing unnecessary parameters and allows more complex situations by providing a complete list of parameters rather than fixing the scaling parameters for different events.
+
+## Disease Testing
+**Location:** `pyEpiabm/pyEpiabm/intervention/disease_testing.py` to carry out testing, and `pyEpiabm/pyEpiabm/sweep/host_progression_sweep.py` to generate the testing queue.    
+**Ferguson:** Testing is implemented in the context of digital contact tracing, however there is no general implementation of disease testing.    
+**Alternative:** We include an explicit disease testing framework that allows both symptomatic and asymptomatic individuals, as well as those who are uninfected, to be tested. The proportion of individuals who go for tests can be controlled according to whether they are symptomatic or not, varied according to whether the person is a care home resident, key worker, or other, and separated into PCR or LFT testing flows in given proportions. On testing, individuals may be a false positive or false negative, with probabilities specified for PCR and LFT testing separately.    
+**Motivation:** A general implementation of disease testing.    
+**Behaviour:** Testing can be connected to case isolation such that positive individuals isolate. In addition this framework allows the effect of false positive and false negatives on infection curves and societal impact to be evaluated.   
+
+## Vaccination
+**Location:** `pyEpiabm/pyEpiabm/intervention/vaccination.py` to carry out vaccinations, and `pyEpiabm/pyEpiabm/sweep/initial_vaccine_sweep.py` to generate the initial vaccination queue.    
+**Ferguson:** Generate an age-based priority queue for vaccination. Vaccination subsequently scales a persons infectiousness and susceptibility.    
+**Alternative:** We follow the Ferguson model in allowing for age-prioritised vaccination, but also prioritise care home residents. We also similarly define a vaccination capacity and vaccinate a number of individuals per day according to that capacity. The infectiousness of a vaccinated individual is reduced. We diverge from the Ferguson model in terms of how vaccination affects susceptibility. A proportion of vaccinated individuals develop complete immunity, while others remain susceptible to infection.    
+**Motivation:** This change better represents the protection offered by vaccination and allows us to use more readily available parameters.
 
 ## Pseudorandom Number Generator
 **Location:** `pyEpiabm/pyEpiabm/utility/random_methods.py` and `pyEpiabm/pyEpiabm/sweep/host_progression.py`   

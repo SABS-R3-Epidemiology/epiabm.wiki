@@ -24,30 +24,30 @@ Every intervention should have the following three parameters:
 **case_threshold**: The threshold for the number of infectious cases to activate the intervention.
 
 ## Case Isolation
-If the case isolation intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic individuals will isolate with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
+If the case isolation intervention is active, at every time point isolated individuals will stop isolating after their isolation period and symptomatic or positively tested (if disease testing active) individuals will isolate with a given probability (**isolation_probability**). If an individual is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
 
 ### Parameters
 Next to the three general parameters, case isolation has the following parameters:  
 **isolation_delay**: delay of case isolation intervention.  
 **isolation_duration**: duration of which a person should isolate.  
-**isolation_probability**: probability with which susceptible individuals isolate.  
+**isolation_probability**: probability with which susceptible or positively tested individuals isolate.  
 **isolation_effectiveness**: scaling place and spatial infectiousness by isolating.  
 **isolation_house_effectiveness**: scaling household infectiousness by isolating. 
 
 ## Travel Isolation
-If travellers are entering and leaving the country (see [Differences to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Differences-to-Ferguson-Model) page) the Travel Isolation intervention could be activated. At every time point, travellers will isolate with a given probability (**isolation_probability**) in their assigned household (which can be a single household as set in the travel parameters) or in a single household (decided by **hotel_isolate**). If a traveller is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness**.
+If travellers are entering and leaving the country (see [Differences to Ferguson Model](https://github.com/SABS-R3-Epidemiology/epiabm/wiki/Differences-to-Ferguson-Model) page) the Travel Isolation intervention could be activated. At every time point, travellers will isolate with a given probability (**isolation_probability**) in their assigned household (which can be a single household as set in the travel parameters) or in a single household (decided by **hotel_isolate**). If a traveller is isolated, place and spatial infectiousness is scaled by **isolation_effectiveness** and household infectiousness is scaled by **isolation_house_effectiveness** If travellers isolate in a hotel (single household) they will be assigned to an previously existing household (or to a new single household again based on the travel parameters).
 
 ### Parameters
 Next to the three general parameters, case isolation has the following parameters:  
 **isolation_delay**: delay of travel isolation intervention.  
 **isolation_duration**: duration of which a traveller should isolate.  
 **isolation_probability**: probability with which traveller isolates.  
-**isolation_effectiveness**: scaling place and spatial infectiousness by isolating.  
-**isolation_house_effectiveness**: scaling household infectiousness by isolating.  
+**isolation_effectiveness**: scaling place and spatial infectiousness by isolating travellers.  
+**isolation_house_effectiveness**: scaling household infectiousness by isolating travellers.  
 **hotel_isolate**: restricting traveller to isolate in a single household.
 
 ## Household quarantine
-If the household quarantine intervention is active, the household of a new case isolated individual will go into quarantine and quarantined individuals will go out of quarantine after their quarantine period. For every individual in a household of a new case isolated individual a probability determines if the individual will quarantine depending on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). The household quarantine intervention only applies when the case isolation intervention is active. If a person is in quarantine, household infectiousness is scaled by **quarantine_house_effectiveness**, spatial infectiousness and susceptibility is scaled by **quarantine_spatial_effectiveness**, and place infectiousness and susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type. When a quarantined individual becomes symptomatic or test positive the individual will case isolate and their household, place, and spatial force of infection will scale by the case isolation parameters. A person could reach the end of their case isolation but still stay home because of the household quarantine intervention. A persons quarantine period is extended when another member of their household starts to case isolate.
+If the household quarantine intervention is active, the household of a new case isolated individual will go into quarantine and quarantined individuals will go out of quarantine after their quarantine period. For every individual in a household of a new case isolated individual a probability determines if the individual will quarantine depending on two compliance parameters. First household compliance is checked based on the **quarantine_house_compliant** parameter, and if the household is compliant, compliance will be checked on individual level for each person in the household (**quarantine_individual compliant**). The household quarantine intervention only applies when the case isolation intervention is active. If a person is in quarantine, household susceptibility is scaled by **quarantine_house_effectiveness**, spatial susceptibility is scaled by **quarantine_spatial_effectiveness**, and place susceptibility is scaled by **quarantine_place_effectiveness[k]**, where k is the place type. When a quarantined individual becomes symptomatic or test positive the individual will case isolate and their household, place, and spatial force of infection will scale by the case isolation parameters. A person could reach the end of their case isolation but still stay home because of the household quarantine intervention. A persons quarantine period is extended when another member of their household starts to case isolate.
 
 
 ### Parameters

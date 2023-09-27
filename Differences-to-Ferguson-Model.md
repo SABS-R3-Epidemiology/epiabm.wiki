@@ -46,9 +46,9 @@ This page details the location and nature of any changes we have made to the Fer
 
 
 ## Travel Isolation
-**Location:** `pyEpiabm/pyEpiabm/intervention/travel_isolation.py` to carry out travel isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.  
-**Ferguson:** Travelling is captured in the TravelDepartSweep and TravelReturnSweep which take air travel and hotels into account.
-**Alternative:** Infected individuals introduced to the population will isolate in an existing household or in a hotel when Travel Isolation is active. Isolating travellers can only leave the population after their isolation duration has passed.   
+**Location:** `pyEpiabm/pyEpiabm/intervention/travel_isolation.py` to carry out travel isolation, and `pyEpiabm/pyEpiabm/sweep/intervention_sweep.py` to activate and deactivate the intervention.   
+**Ferguson:** Travelling is captured in the TravelDepartSweep and TravelReturnSweep which take air travel and hotels into account.  
+**Alternative:** Infected individuals introduced to the population will isolate in an existing household or in a hotel when Travel Isolation is active. Isolating travellers can only leave the population after their isolation duration has passed.     
 **Motivation:**  The specific Travel Isolation intervention allows for direct isolating infected travellers in a simplistic way.
 
 ## Household Quarantine

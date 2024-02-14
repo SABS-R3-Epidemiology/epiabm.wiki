@@ -124,6 +124,8 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 
 The completed state transition matrix is then used to stochastically change the infection state of a single person vector. This is done by treating the state transition matrix as a stochastic matrix for a Markov process. The calculation is completed by multiplying the single person vector by the state transition matrix from the left.
 
+## Waning Infection Matrix
+
 ## Age-dependence
 All of these parameters above have an associated list of age-dependent values, calculated in the same way as the weighted means above (and from the same sources). They are listed below:
 

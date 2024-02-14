@@ -390,10 +390,7 @@ We found that we needed to use the parameters from the 'Baseline model' and the 
 
 The script for these graphs, along with the image outputs, are located in `epiabm\epiabm\python_examples\antibody_igG_test`
 
-
-
-
-
+We have implemented their parameter values in the parameters file, as below:
 
 ## Antibody Level Parameters
 - **igg_peak_at_age_41**: 4.26, the maximum amount of antibodies a person aged 41 can possibly have. (arbitrary units)

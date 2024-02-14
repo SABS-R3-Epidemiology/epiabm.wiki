@@ -363,7 +363,10 @@ The new histograms we get for the population are below.
 
 # Antibody Level Parameters
 
-Lumley, S.F. et al. (2021) (https://doi.org/10.1093/cid/ciab004)
+For waning immunity, we must consider 
+
+
+[Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004)
 
 - **igg_peak_at_age_41**: 4.26, the maximum amount of antibodies a person aged 41 can possibly have (arbitrary units)
 - **igg_half_life_at_age_41**: 85.38, the time taken for the amount of antibodies a person aged 41 has to half, where the time is measured from the point at which the person has the maximum number of antibodies (days)

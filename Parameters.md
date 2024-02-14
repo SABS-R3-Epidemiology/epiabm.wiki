@@ -367,6 +367,8 @@ The new histograms we get for the population are below.
 
 For waning immunity, we must consider the number of antibodies in people after infection. 
 
+To do this, we need to modify the force of infection when a person goes from Suceptible to Exposed.
+
 [Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004) provides some numerical values for a model of the number of antibodies in people of different ages after a PCR test.
 
 This model is assumed to take the form: 
@@ -387,6 +389,8 @@ We considered the parameter values in the paper and tried to recreate some of th
 We found that we needed to use the parameters from the 'Baseline model' and the change-parameters from the 'Age Model'. Doing so, we reproduced the graphs ourselves, see below:
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">
+
+Note that the graph is not normalised, in order to be compared with the paper's results. However, in epiabm, the graph is normalised, such that the highest antibody level of age group 16 is set to 1. Therefore, the antibody levels lie between 0 and 1, and so can be used as a multiplier for the force of infection.
 
 The script for these graphs, along with the image outputs, are located in `epiabm\epiabm\python_examples\antibody_igG_test`
 

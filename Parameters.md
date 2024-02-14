@@ -388,6 +388,8 @@ We found that we needed to use the parameters from the 'Baseline model' and the 
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">
 
+The script for these graphs, along with the image outputs, are located in `epiabm\epiabm\python_examples\antibody_igG_test`
+
 
 
 

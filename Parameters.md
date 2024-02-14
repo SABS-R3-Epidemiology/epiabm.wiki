@@ -361,22 +361,34 @@ The new histograms we get for the population are below.
 - **duration_travel_stay**: [2, 14], duration of travellers staying in the population.
 - **prob_existing_household**: 0.8, probability of assigning individuals introduced to an existing household.
 
-# Antibody Level Parameters
+# Antibody Levels
 
-For waning immunity, we must consider 
+For waning immunity, we must consider the number of antibodies in people after infection. 
 
+[Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004) provides some numerical values for a model of the number of antibodies in people of different ages after a PCR test.
 
-[Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004)
-
-- **igg_peak_at_age_41**: 4.26, the maximum amount of antibodies a person aged 41 can possibly have (arbitrary units)
-- **igg_half_life_at_age_41**: 85.38, the time taken for the amount of antibodies a person aged 41 has to half, where the time is measured from the point at which the person has the maximum number of antibodies (days)
-- **peak_change_per_10_yrs_age**: 0.21, the change in the maximum amount of antibodies a person has for every 10 years older they are than 41. This number is subtracted for every 10 years they are younger than 41. (arbitrary units)
-- **half_life_change_per_10_yrs_age**: 4.07, the change in the half-life of the antibodies a person has for every 10 years older they are than 41. This number is subtracted for every 10 years they are younger than 41. (arbitrary units)
-- **days_positive_pcr_to_max_igg**: 24, the number of days following a positive PCR until the person has the maximum possible number of antibodies (days)
+This model is assumed to take the form: 
 
 n = A * 2^(-b * t)
 
+where,
 
+n is the number of antibodies in a person (arbitrary units) \
+A is the maximum number of antibodies a person can have (arbitrary units) \
+b is the reciprocal of the half-life of the antibodies (arbitrary units) \
+t is the time (days)
+
+We considered the parameter values in the paper and tried to recreate some of the graphs they produced in the Supplement material.
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/Lumley_paper_igG_levels_graph.png" width="1000">
+
+
+## Antibody Level Parameters
+- **igg_peak_at_age_41**: 4.26, the maximum amount of antibodies a person aged 41 can possibly have. (arbitrary units)
+- **igg_half_life_at_age_41**: 85.38, the time taken for the amount of antibodies a person aged 41 has to half, where the time is measured from the point at which the person has the maximum number of antibodies. (days)
+- **peak_change_per_10_yrs_age**: 0.21, the change in the maximum amount of antibodies a person has for every 10 years older they are than 41. This number is subtracted for every 10 years they are younger than 41. (arbitrary units)
+- **half_life_change_per_10_yrs_age**: 4.07, the change in the half-life of the antibodies a person has for every 10 years older they are than 41. This number is subtracted for every 10 years they are younger than 41. (arbitrary units)
+- **days_positive_pcr_to_max_igg**: 24, the number of days following a positive PCR until the person has the maximum possible number of antibodies. (days)
+
+

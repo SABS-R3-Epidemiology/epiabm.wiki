@@ -361,9 +361,17 @@ The new histograms we get for the population are below.
 - **duration_travel_stay**: [2, 14], duration of travellers staying in the population.
 - **prob_existing_household**: 0.8, probability of assigning individuals introduced to an existing household.
 
-# IgG
+# Antibody Level Parameters
 
 Lumley, S.F. et al. (2021) (https://doi.org/10.1093/cid/ciab004)
+
+- **igg_peak_at_age_41**: 4.26, 
+- **igg_half_life_at_age_41**: 85.38, 
+- **peak_change_per_10_yrs_age**: 0.21, 
+- **half_life_change_per_10_yrs_age**: 4.07, 
+- **days_positive_pcr_to_max_igg**: 24, the number of days following a positive pcr until the person has the maximum possible number of antibodies
+
+
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/Lumley_paper_igG_levels_graph.png" width="1000">

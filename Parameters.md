@@ -363,5 +363,7 @@ The new histograms we get for the population are below.
 
 # IgG
 
+Lumley, S.F. et al. (2021) (https://doi.org/10.1093/cid/ciab004)
+
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/Lumley_paper_igG_levels_graph.png" width="1000">

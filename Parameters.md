@@ -380,10 +380,17 @@ A is the maximum number of antibodies a person can have (arbitrary units) \
 b is the reciprocal of the half-life of the antibodies (arbitrary units) \
 t is the time (days)
 
-We considered the parameter values in the paper and tried to recreate some of the graphs they produced in the Supplement material.
+We considered the parameter values in the paper and tried to recreate some of the graphs they produced in the Supplement material. The graphs in question are shown below:
+
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/Lumley_paper_igG_levels_graph.png" width="1000">
+
+We found that we needed to use the parameters from the 'Baseline model' and the change-parameters from the 'Age Model'. Doing so, we reproduced the graphs ourselves, see below:
 
 <img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">
-<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/Lumley_paper_igG_levels_graph.png" width="1000">
+
+
+
+
 
 
 ## Antibody Level Parameters

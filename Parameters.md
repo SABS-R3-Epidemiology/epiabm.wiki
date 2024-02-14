@@ -365,11 +365,13 @@ The new histograms we get for the population are below.
 
 Lumley, S.F. et al. (2021) (https://doi.org/10.1093/cid/ciab004)
 
-- **igg_peak_at_age_41**: 4.26, 
-- **igg_half_life_at_age_41**: 85.38, 
-- **peak_change_per_10_yrs_age**: 0.21, 
-- **half_life_change_per_10_yrs_age**: 4.07, 
-- **days_positive_pcr_to_max_igg**: 24, the number of days following a positive pcr until the person has the maximum possible number of antibodies
+- **igg_peak_at_age_41**: 4.26, the maximum amount of antibodies a person aged 41 can possibly have (arbitrary units)
+- **igg_half_life_at_age_41**: 85.38, the time taken for the amount of antibodies a person aged 41 has to half, where the time is measured from the point at which the person has the maximum number of antibodies (days)
+- **peak_change_per_10_yrs_age**: 0.21, the change in the maximum amount of antibodies a person has for every 10 years older they are than 41. This number is subtracted for every 10 years they are younger than 41. (arbitrary units)
+- **half_life_change_per_10_yrs_age**: 4.07, the change in the half-life of the antibodies a person has for every 10 years older they are than 41. This number is subtracted for every 10 years they are younger than 41. (arbitrary units)
+- **days_positive_pcr_to_max_igg**: 24, the number of days following a positive PCR until the person has the maximum possible number of antibodies (days)
+
+n = A * 2^(-b * t)
 
 
 

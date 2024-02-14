@@ -379,7 +379,7 @@ where,
 
 n is the number of antibodies in a person (arbitrary units) \
 A is the maximum number of antibodies a person can have (arbitrary units) \
-b is the reciprocal of the half-life of the antibodies (arbitrary units) \
+b is the reciprocal of the half-life of the antibodies (days^-1) \
 t is the time (days)
 
 We considered the parameter values in the paper and tried to recreate some of the graphs they produced in the Supplement material. The graphs in question are shown below:

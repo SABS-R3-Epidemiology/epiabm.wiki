@@ -360,3 +360,7 @@ The new histograms we get for the population are below.
 - **constant_introduce_cases**: list of length 1 or length equal to the number of time-steps in the simulation. At every time step this number of infected individuals will be introduced to the population.
 - **duration_travel_stay**: [2, 14], duration of travellers staying in the population.
 - **prob_existing_household**: 0.8, probability of assigning individuals introduced to an existing household.
+
+# IgG
+
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/python_examples/antibody_igG_test/IgG_validation_graphs.png" width="1000">

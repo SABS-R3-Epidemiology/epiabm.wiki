@@ -29,6 +29,7 @@ where,
 * b is the reciprocal of the half-life of the antibodies (days^-1)
 * t is the time after the maximum number of antibodies (days)
 
+...
 
 * exposed_to_mild = [0.75 0.842105263]
 * exposed_to_gp = [0.75 0.842105263]

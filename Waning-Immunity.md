@@ -6,6 +6,14 @@ This page provides an overview on how the Waning Immunity works.
 
 Natural Waning Immunity [1] describes how the process of a person's immune protection decreases over time. After an infection, the body produces antibodies to combat the infection. The amount of antibodies will remain high whilst the infection is dealt with and will then begin to drop off in time.
 
+This is achieved by allowing Removed people to return to the Susceptible compartment.
+
+Furthermore, the probabilities of moving between compartments and the force of infection are modified depending on the person's modelled antibody levels.
+
+<img src="https://raw.githubusercontent.com/SABS-R3-Epidemiology/epiabm/waning-immunity/images/epiabm_waning_immunity_diagram.png" width="800">
+
+
+
 > [!NOTE] 
 > The waning immunity implemented here is not applied to vaccination and the immunity provided by vaccinations. It is simply a representation of the rise/decline of a person's antibody count after infection.
 

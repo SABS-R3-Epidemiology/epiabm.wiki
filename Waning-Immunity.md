@@ -4,7 +4,8 @@ This page provides an overview on how the Waning Immunity works.
 
 ## General Information
 
-[!NOTE] The waning immunity implemented here is not 
+> [!NOTE] 
+> The waning immunity implemented here is not 
 
 
 

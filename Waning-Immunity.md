@@ -5,7 +5,7 @@ This page provides an overview on how the Waning Immunity works.
 ## General Information
 
 > [!NOTE] 
-> The waning immunity implemented here is not 
+> The waning immunity implemented here is not applied to vaccination and the immunity provided by vaccinations. It is simply a representation of the rise/decline of a person's antibody count after infection.
 
 
 

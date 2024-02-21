@@ -9,6 +9,9 @@ here[^1]
 > [!NOTE] 
 > The waning immunity implemented here is not applied to vaccination and the immunity provided by vaccinations. It is simply a representation of the rise/decline of a person's antibody count after infection.
 
+## Fitting Exponential Model
+
+
 * exposed_to_mild = [0.75 0.842105263]
     • exposed_to_gp = [0.75 0.842105263]
     • gp_to_hosp = [0.25 0.421052632]
@@ -18,6 +21,8 @@ here[^1]
     • icu_to_death = []
 
 These probabilities are then used to fit exponential functions w.r.t time.
+
+## Waning Transition Matrix
 
 List of probabilities for waning transition matrix (lambda expressions)
 

@@ -11,6 +11,7 @@ Natural Waning Immunity [1] describes how the process of a person's immune prote
 
 ## Fitting Exponential Model
 
+
 For waning immunity, we must consider the number of antibodies in people after infection.
 
 To do this, we need to modify the force of infection when a person goes from Suceptible to Exposed.

@@ -18,6 +18,6 @@ here[^1]
 
 here[^2] provides some numerical values for a model of the number of antibodies in people of different ages after a PCR test.
 
-[^1]: [Goldberg et al.](https://www.nejm.org/doi/full/10.1056/NEJMoa2118946) (2022).
-[^2]: [Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004).
+[1]: [Goldberg et al.](https://www.nejm.org/doi/full/10.1056/NEJMoa2118946) (2022).
+[2]: [Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004).
 

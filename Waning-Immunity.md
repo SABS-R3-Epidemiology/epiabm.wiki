@@ -12,22 +12,25 @@ Natural Waning Immunity [1] describes how the process of a person's immune prote
 ## Fitting Exponential Model
 
 
-For waning immunity, we must consider the number of antibodies in people after infection.
+For waning immunity, we must consider the number of antibodies in people after infection; we do this with an exponential model
 
-To do this, we need to modify the force of infection when a person goes from Suceptible to Exposed.
+To do this, we need to modify the force of infection when a person goes from Susceptible to Exposed.
 
 [2] provides some numerical values for a model of the number of antibodies in people of different ages after a PCR test.
 
 This model is assumed to take the form:
 
-n = A * 2^(-b * t)
+`n = A * 2^(-b * t)`
 
 where,
 
 n is the number of antibodies in a person (arbitrary units)
+
 A is the maximum number of antibodies a person can have (arbitrary units)
+
 b is the reciprocal of the half-life of the antibodies (days^-1)
-t is the time (days)
+
+t is the time after the maximum number of antibodies (days)
 
 * exposed_to_mild = [0.75 0.842105263]
 * exposed_to_gp = [0.75 0.842105263]

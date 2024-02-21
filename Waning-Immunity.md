@@ -28,19 +28,19 @@ List of probabilities for waning transition matrix (lambda expressions)
 
 * exposed_to_asympt = prob_exposed_to_asympt + p(t) * prob_exposed_to_mild + p(t) * prob_exposed_to_gp
 * exposed_to_mild = p(t) * prob_exposed_to_mild
-    • exposed_to_gp = p(t) * prob_exposed_to_gp
-    • asympt_to_recov = 1 
-    • mild_to_recov = 1 
-    • gp_to_recov = prob_gp_to_recov + (1 - q(t)) * prob_gp_to_hosp + (1 - r(t)) * prob_gp_to_death
-    • gp_to_hosp = q(t) * prob_gp_to_hosp
-    • gp_to_death = 0 
-    • hosp_to_recov = prob_hosp_to_recov + (1 – s(t)) * prob_hosp_to_icu + (1 – v(t)) * prob_hosp_to_death
-    • hosp_to_icu = s(t) * prob_hosp_to_icu
-    • hosp_to_death = v(t) * prob_hosp_to_death
-    • icu_to_icurecov = prob_icu_to_icurecov + (1 – u(t)) * prob_icu_to_death
-    • icu_to_death = u(t) * prob_icu_to_death
-    • icurecov_to_recov = 1
-    • recov_to_susc = 1
+* exposed_to_gp = p(t) * prob_exposed_to_gp
+* asympt_to_recov = 1 
+* mild_to_recov = 1 
+* gp_to_recov = prob_gp_to_recov + (1 - q(t)) * prob_gp_to_hosp + (1 - r(t)) * prob_gp_to_death
+* gp_to_hosp = q(t) * prob_gp_to_hosp
+* gp_to_death = 0 
+* hosp_to_recov = prob_hosp_to_recov + (1 – s(t)) * prob_hosp_to_icu + (1 – v(t)) * prob_hosp_to_death
+* hosp_to_icu = s(t) * prob_hosp_to_icu
+* hosp_to_death = v(t) * prob_hosp_to_death
+* icu_to_icurecov = prob_icu_to_icurecov + (1 – u(t)) * prob_icu_to_death
+* icu_to_death = u(t) * prob_icu_to_death
+* icurecov_to_recov = 1
+* recov_to_susc = 1
 
 ### Citations
 

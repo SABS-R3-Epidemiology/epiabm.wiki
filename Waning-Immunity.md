@@ -13,12 +13,12 @@ here[^1]
 
 
 * exposed_to_mild = [0.75 0.842105263]
-    • exposed_to_gp = [0.75 0.842105263]
-    • gp_to_hosp = [0.25 0.421052632]
-    • gp_to_death = 0 
-    • hosp_to_icu = []
-    • hosp_to_death = []
-    • icu_to_death = []
+* exposed_to_gp = [0.75 0.842105263]
+* gp_to_hosp = [0.25 0.421052632]
+* gp_to_death = 0 
+* hosp_to_icu = []
+* hosp_to_death = []
+* icu_to_death = []
 
 These probabilities are then used to fit exponential functions w.r.t time.
 

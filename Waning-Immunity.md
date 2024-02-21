@@ -44,7 +44,7 @@ These probabilities are given below and are used to fit the exponential model:
 
 ## Waning Transition Matrix
 
-List of probabilities for waning transition matrix (lambda expressions)
+The probabilities for the waning transition matrix are calculated using the formulas (lambda expressions) below:
 
 * exposed_to_asympt = prob_exposed_to_asympt + p(t) * prob_exposed_to_mild + p(t) * prob_exposed_to_gp
 * exposed_to_mild = p(t) * prob_exposed_to_mild

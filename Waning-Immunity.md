@@ -4,7 +4,7 @@ This page provides an overview on how the Waning Immunity works.
 
 ## General Information
 
-Natural Waning Immunity [1] describes how the process of a person's immune protection decreases over time. After an infection, the body produces antibodies to combat the infection. The amount of antibodies will remain high whilst the infection is dealt with and will then begin to drop off in time.
+Natural Waning Immunity ([Goldberg et al.](https://www.nejm.org/doi/full/10.1056/NEJMoa2118946) (2022)) describes how the process of a person's immune protection decreases over time. After an infection, the body produces antibodies to combat the infection. The amount of antibodies will remain high whilst the infection is dealt with and will then begin to drop off in time.
 
 This is achieved by allowing Removed people to return to the Susceptible compartment.
 
@@ -24,7 +24,7 @@ For waning immunity, we must consider the number of antibodies in people after i
 
 To do this, we need to modify the force of infection when a person goes from Susceptible to Exposed.
 
-[2] provides some numerical values for a model of the number of antibodies in people of different ages after a PCR test.
+[Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) provides some numerical values for a model of the number of antibodies in people of different ages after a PCR test.
 
 This model is assumed to take the form:
 
@@ -70,8 +70,4 @@ The probabilities for the waning transition matrix are calculated using the form
 * icurecov_to_recov = 1
 * recov_to_susc = 1
 
-***
-
-* [1]: [Goldberg et al.](https://www.nejm.org/doi/full/10.1056/NEJMoa2118946) (2022).
-* [2]: [Lumley, S.F. et al.](https://academic.oup.com/cid/article/73/3/e699/6064824?login=true) (2021) (https://doi.org/10.1093/cid/ciab004).
 

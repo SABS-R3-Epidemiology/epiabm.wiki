@@ -125,6 +125,45 @@ Finally, we calculated the remaining direct probabilities to move to each next i
 The completed state transition matrix is then used to stochastically change the infection state of a single person vector. This is done by treating the state transition matrix as a stochastic matrix for a Markov process. The calculation is completed by multiplying the single person vector by the state transition matrix from the left.
 
 ## Waning Infection Matrix
+First, we retrieved the parameters from [COVID-19 vaccine quarterly surveillance reports](https://www.gov.uk/government/publications/covid-19-vaccine-weekly-surveillance-reports), the probability of not entering the next infection status given a level of waning. i.e. the level of protection an individual currently has:
+- protect_partially_waned_sympt = 0.4
+- protect_fully_waned_sympt = 0.2
+- protect_partially_waned_hosp = 0.85
+- protect_fully_waned_hosp = 0.6
+- protect_partially_waned_death = 0.85
+- protect_fully_waned_death = 0.6
+
+We can simply use these values to obtain the probability of entering the next infection status, given a level of waning immunity. We then used the Bayesian theorem to obtain the probability of a person to go to the next infection status knowing their current infection status, and whether they were partially or fully waned. For example, people with final severity infection status of Hosp or ICU all go through the GP status, and thus the probability of someone going to the GP infection status will need to be taken into account when calculating these other probabilities. These probabilities are
+- **exposed_to_mild** = [0.75 0.842105263]: p(t)
+- **exposed_to_gp** = [0.75 0.842105263]: p(t)
+- **gp_to_hosp** = [0.25 0.421052632]: q(t)
+- **gp_to_death** = 0: r(t)
+- **hosp_to_icu** = []: s(t)
+- **hosp_to_death** = []: v(t)
+- **icu_to_death** = []: u(t)
+
+We then used these parameters to fit functions of the form n = A * 2^(-b * t) to represent the decreasing protection waning immunity provides over time. There are five functions which represent the effect that immunity has on transitioning to a given infection status, with a maximum value of 1 being no effect, and a minimum of 0 being maximal effect. These functions when evaluated at the number of days since an individual has recovered act as multipliers to the original state transition matrix.
+
+Given that we wish for the sum across all change of status probabilities given the current status to be equal to 1, we construct expressions for the probability of transitions for which we do not have the exact function.
+
+The complete list of probabilities are below, which will be stocked in a matrix as lambda functions.
+- **exposed_to_asympt** = prob_exposed_to_asympt + (1-p(t)) * prob_exposed_to_mild + (1-p(t)) * prob_exposed_to_gp
+- **exposed_to_mild** = p(t) * prob_exposed_to_mild
+- **exposed_to_gp** = p(t) * prob_exposed_to_gp
+- **asympt_to_recov** = 1 
+- **mild_to_recov** = 1 
+- **gp_to_recov** = prob_gp_to_recov + (1 - q(t)) * prob_gp_to_hosp + (1 - r(t)) * prob_gp_to_death
+- **gp_to_hosp** = q(t) * prob_gp_to_hosp
+- **gp_to_death** = 0 
+- **hosp_to_recov** = prob_hosp_to_recov + (1 – s(t)) * prob_hosp_to_icu + (1 – v(t)) * prob_hosp_to_death
+- **hosp_to_icu** = s(t) * prob_hosp_to_icu
+- **hosp_to_death** = v(t) * prob_hosp_to_death
+- **icu_to_icurecov** = prob_icu_to_icurecov + (1 – u(t)) * prob_icu_to_death
+- **icu_to_death** = u(t) * prob_icu_to_death
+- **icurecov_to_recov** = 1
+- **recov_to_susc** = 1
+
+The completed waning transition matrix is then used to stochastically change the infection state of a single person vector. This is done by treating the waning transition matrix as a stochastic matrix for a Markov process. The calculation is completed by multiplying the single person vector by the waning transition matrix from the left.
 
 ## Age-dependence
 All of these parameters above have an associated list of age-dependent values, calculated in the same way as the weighted means above (and from the same sources). They are listed below:

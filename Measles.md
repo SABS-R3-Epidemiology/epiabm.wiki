@@ -42,7 +42,7 @@ days after the onset of rash [^2] [^5]
 
 **Infectiousness profile**
 * No clear indications of viral load
-* Peak around the rash phenotype time about 14 days according to https://wwwnc.cdc.gov/travel/yellowbook/2024/infections-diseases/rubeola-measles (same as covid model)
+* Peak around the rash phenotype time about 14 days according to [^14] (same as covid model)
 
 **Household transmission**
 
@@ -79,6 +79,8 @@ days after the onset of rash [^2] [^5]
 
 [13] - European Centre for Disease Prevention and Control Factsheet
 
+[14] - Rubella, Measles
+
 
 [^1]: https://www.gov.uk/government/publications/measles-epidemiology-2023/confirmed-cases-of-measles-in-england-by-month-age-and-region-2023
 
@@ -105,3 +107,5 @@ days after the onset of rash [^2] [^5]
 [^12]: https://academic.oup.com/jid/article/220/11/1771/5421809
 
 [^13]: https://www.ecdc.europa.eu/en/measles/facts
+
+[^14]: https://wwwnc.cdc.gov/travel/yellowbook/2024/infections-diseases/rubeola-measles

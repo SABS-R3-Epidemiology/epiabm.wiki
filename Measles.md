@@ -78,6 +78,18 @@ Time between primary case symptomatic and infection of a secondary case by a pri
 - Serial interval
 Time between primary case symptomatic and secondary case symptomatic
 
+## Complications by age
+
+Below is a table adapted from Table 2 of [^19] summarising any complication, hospitalisation and death by age group for reported measles cases in the United States, 1987-2000. We will take any complication to mean InfectGP, hospitalisation to mean InfectHosp and death to mean Death.
+||<5 years|5-9 years|10-19 years|20-29 years|>30 years|
+|------|----|----|----|----|----|
+|Sample Size|28730|6492|18580|9161|4069|
+|Any Complication|11883|1173|2369|2656|1399|
+|Hospitalisation|7470|612|1612|2075|1107|
+|Death|97|9|18|26|27|
+
+
+
 
 
 # Sources
@@ -118,7 +130,7 @@ Time between primary case symptomatic and secondary case symptomatic
 
 [18] - [1931 Dataset](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2313398/)
 
-
+[19]: [Perry and Halsey (2004) - The Clinical Significance of Measles: A Review](https://doi.org/10.1086/377712)
 
 
 
@@ -157,4 +169,6 @@ Time between primary case symptomatic and secondary case symptomatic
 [^17]: https://www.jstor.org/stable/984949
 
 [^18]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2313398/
+
+[^19]: https://doi.org/10.1086/377712
 

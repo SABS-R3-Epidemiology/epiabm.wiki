@@ -15,16 +15,16 @@ days after the onset of rash [2] [5]
 
 ## Modification to Covid Parameters
 
-**1 Basic reproduction number**
+**Basic reproduction number**
 * We will experiment with numbers between 15-20 [^7]
 
-**2 Latent period**
+**Latent period**
 * We will use 11 days (midpoint of 10 and 12) [^8]
 
-**3 Asympt infect period (= infectiousness period)**
+**Asympt infect period (= infectiousness period)**
 * We will use (4 before rash onset + 4 after rash onset) = 8 days [^8]
 
-**4 Means - Matthew**
+**Means**
 * days from early symptoms to rash = 2-4 days [^9] (in InfectGP people therefore spend 2-4 days before developing a rash) - Maybe choose 4 days to match with the fact that people are infectious 4 days before a rash [^8]
 * mean_mild_to_recov = 4-7 days [^8]
 * mean_gp_to_recov = 7-10 days [^9]
@@ -32,21 +32,21 @@ days after the onset of rash [2] [5]
 * mean_gp_to_hosp = 4 days [^3] + 1-2 days [^11] [^12] 
 * The above is maybe enough and we keep the other parameters involving ICU and death
 
-**5 Latent to sympt delay - Matthew**
+**Latent to sympt delay**
 * In epiabm currently, this value corresponds to a delay from InfectMild or InfectGP to other statuses, but ends up having no effect, as the delay ends up being np.floor(0.5)
 * For this reason, I do not see any reason to update this further
 
-**6 Prob symptomatic, sympt infectiousness, asympt infectiousness - Tom**
+**Prob symptomatic, sympt infectiousness, asympt infectiousness**
 * Prob_symptomatic roughly equal 0.7 according to chatgpt (no source) simiilar to 0.66 already there
 * No info or confirmation on asymptomatics existing, perhaps set sympt and asympt to 1
 
-**7 Infectiousness profile - Tom**
+**Infectiousness profile**
 * No clear indications of viral load
 * Peak around the rash phenotype time about 14 days according to https://wwwnc.cdc.gov/travel/yellowbook/2024/infections-diseases/rubeola-measles (same as covid model)
 
-**8 Household transmission - Matthew**
+**Household transmission**
 
-**9 Host progression lists - Matthew+Tom**
+**Host progression lists**
 * Could be of the form [a, b, c, 0, 0, ...] as only probabilities for younger age-groups are significant
 * 90% of non-immune people exposed to an infective person contract the disease [^13]
 

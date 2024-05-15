@@ -82,33 +82,33 @@ Time between primary case symptomatic and secondary case symptomatic
 
 ## Sources
 
-[1] - UK government stats 2023
+[1] - [UK government stats 2023](https://www.gov.uk/government/publications/measles-epidemiology-2023/confirmed-cases-of-measles-in-england-by-month-age-and-region-2023)
 
-[2] - 2024 National Measles Guidelines
+[2] - [2024 National Measles Guidelines](https://assets.publishing.service.gov.uk/media/65ddd0e9f1cab3001afc4774/national-measles-guidelines-Feb-2024.pdf)
 
-[3] - Case Study: Measles transmission on Marshall Islands
+[3] - [Case Study: Measles transmission on Marshall Islands](https://academic.oup.com/cid/article/42/3/315/377130)
 
-[4] - Example Measles model
+[4] - [Example Measles model](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8117973/)
 
-[5] - Measles Information
+[5] - [Measles Information](https://assets.publishing.service.gov.uk/media/5e021b9140f0b6665e80187b/Greenbook_chapter_21_Measles_December_2019.pdf)
 
-[6] - R0 of measles
+[6] - [R0 of measles](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(17)30307-9/abstract)
 
-[7] - 2024 National Measles Guidance (2024)
+[7] - [2024 National Measles Guidance (2024)](https://assets.publishing.service.gov.uk/media/65ddd0e9f1cab3001afc4774/national-measles-guidelines-Feb-2024.pdf)
 
-[8] - Hester et al. (2019) Measles Hospitalizations at a United States Children’s Hospital 2011–2017 Table 1
+[8] - [Hester et al. (2019) Measles Hospitalizations at a United States Children’s Hospital 2011–2017 Table 1](https://www.who.int/news-room/fact-sheets/detail/measles)
 
-[9] - WHO Measles outbreak guide (2022) pg 3
+[9] - [WHO Measles outbreak guide (2022) pg 3](https://www.who.int/publications/i/item/9789240052079)
 
-[10] - Measles Hospitalizations in US
+[10] - [Measles Hospitalizations in US](https://journals.lww.com/pidj/fulltext/2019/06000/measles_hospitalizations_at_a_united_states.1.aspx)
 
-[11] - Donadel et al. (2021) Risk factors for measles deaths among children during a Nationwide measles outbreak – Romania, 2016–2018 (duration between measles rash onset and hospitalization = 2 days)
+[11] - [Donadel et al. (2021) Risk factors for measles deaths among children during a Nationwide measles outbreak – Romania, 2016–2018 (duration between measles rash onset and hospitalization = 2 days)](https://bmcinfectdis.biomedcentral.com/articles/10.1186/s12879-021-05966-3)
 
-[12] - Lee et al. (2019) Increase in Infant Measles Deaths During a Nationwide Measles Outbreak—Mongolia, 2015–2016 (days between rash onset and hospitalization < 2 days)
+[12] - [Lee et al. (2019) Increase in Infant Measles Deaths During a Nationwide Measles Outbreak—Mongolia, 2015–2016 (days between rash onset and hospitalization < 2 days)](https://academic.oup.com/jid/article/220/11/1771/5421809)
 
-[13] - European Centre for Disease Prevention and Control Factsheet
+[13] - [European Centre for Disease Prevention and Control Factsheet](https://www.ecdc.europa.eu/en/measles/facts)
 
-[14] - Rubella, Measles
+[14] - [Rubella, Measles](https://wwwnc.cdc.gov/travel/yellowbook/2024/infections-diseases/rubeola-measles)
 
 [^15] - [Analysis table](https://www.sciencedirect.com/science/article/pii/S0022519311003146)
 

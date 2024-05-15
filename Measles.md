@@ -94,7 +94,7 @@ days after the onset of rash [2] [5]
 
 [^7]: https://assets.publishing.service.gov.uk/media/65ddd0e9f1cab3001afc4774/national-measles-guidelines-Feb-2024.pdf
 
-[^8]: WHO Signs and symptoms section (2023, date accessed: 04/03/24) - https://www.who.int/news-room/fact-sheets/detail/measles
+[^8]: https://www.who.int/news-room/fact-sheets/detail/measles
 
 [^9]: https://www.who.int/publications/i/item/9789240052079
 

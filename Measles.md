@@ -110,13 +110,13 @@ Time between primary case symptomatic and secondary case symptomatic
 
 [14] - [Rubella, Measles](https://wwwnc.cdc.gov/travel/yellowbook/2024/infections-diseases/rubeola-measles)
 
-[^15] - [Analysis table](https://www.sciencedirect.com/science/article/pii/S0022519311003146)
+[15] - [Analysis table](https://www.sciencedirect.com/science/article/pii/S0022519311003146)
 
-[^16] - [1917-1923 Dataset](https://academic.oup.com/aje/article/5/5/635/103736)
+[16] - [1917-1923 Dataset](https://academic.oup.com/aje/article/5/5/635/103736)
 
-[^17] - [1929-1934 Dataset](https://www.jstor.org/stable/984949)
+[17] - [1929-1934 Dataset](https://www.jstor.org/stable/984949)
 
-[^18] - [1931 Dataset](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2313398/)
+[18] - [1931 Dataset](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2313398/)
 
 
 

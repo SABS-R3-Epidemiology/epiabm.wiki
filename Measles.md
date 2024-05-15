@@ -52,14 +52,14 @@ days after the onset of rash [^2] [^5]
 * Could be of the form [a, b, c, 0, 0, ...] as only probabilities for younger age-groups are significant
 * 90% of non-immune people exposed to an infective person contract the disease [^13]
 
-### Household parameters [^1]
+### Household parameters [^15]
 
 A table of parameter estimate using two separate datasets on Rhode Island measles cases. These datasets contain observations of symptom onset intervals between two infected individuals in one household.
-- 1917-1923 (N = 5762) [^2]
-- 1929-1934 (N = 4516) [^3]
+- 1917-1923 (N = 5762) [^16]
+- 1929-1934 (N = 4516) [^17]
 
 Furthermore, another dataset containing incubation period for one individual was extracted.
-- 1931 (N = 116) [^4]
+- 1931 (N = 116) [^18]
 
 |Parameter|1917-1923|1929-1934|
 |--------|-----|-----|

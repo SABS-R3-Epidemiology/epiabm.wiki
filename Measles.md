@@ -7,23 +7,23 @@ Measles is a very age-dependent disease with it being much more apparent in youn
 - No waning immunity
 - Young children and infants are most effected - older ages are negligible
 - incubation period is typically around 10 to 12 days from exposure to onset of symptoms but
-can vary from 7 to 21 days [^2] [^5]
+can vary from 7 to 21 days [2] [5]
 - The period of infectiousness generally starts from 4 days before the rash and lasts up to 4 full
-days after the onset of rash [^2] [^5]
-- Vaccine is >90% effective [^2]. Are we considering a country without lots/any vaccination widespread ...?
+days after the onset of rash [2] [5]
+- Vaccine is >90% effective [2]. Are we considering a country without lots/any vaccination widespread ...?
 
 ## Epidemiological Parameters
 
-- 15 < R0 < 20 [^2] [^3]
+- 15 < R0 < 20 [2] [3]
 
 ## Sources
 
-[^1] - UK government stats 2023
-[^2] - 2024 National Measles Guidelines
-[^3] - Case Study: Measles transmission on Marshall Islands
-[^4] - Example Measles model
-[^5] - Measles Information
-[^6] - R0 of measles
+[1] - UK government stats 2023
+[2] - 2024 National Measles Guidelines
+[3] - Case Study: Measles transmission on Marshall Islands
+[4] - Example Measles model
+[5] - Measles Information
+[6] - R0 of measles
 
 
 [^1]: https://www.gov.uk/government/publications/measles-epidemiology-2023/confirmed-cases-of-measles-in-england-by-month-age-and-region-2023

@@ -46,7 +46,7 @@ days after the onset of rash [2] [5]
 
 **8 Household transmission - Matthew**
 
-- [x] **9 Host progression lists - Matthew+Tom**
+**9 Host progression lists - Matthew+Tom**
 * Could be of the form [a, b, c, 0, 0, ...] as only probabilities for younger age-groups are significant
 * 90% of non-immune people exposed to an infective person contract the disease [^13]
 

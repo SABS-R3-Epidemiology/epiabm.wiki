@@ -7,11 +7,11 @@ Measles is a very age-dependent disease with it being much more apparent in youn
 - No waning immunity
 - Young children and infants are most effected - older ages are negligible
 - incubation period is typically around 10 to 12 days from exposure to onset of symptoms but
-can vary from 7 to 21 days [2] [5]
+can vary from 7 to 21 days [^2] [^5]
 - The period of infectiousness generally starts from 4 days before the rash and lasts up to 4 full
-days after the onset of rash [2] [5]
-- Vaccine is >90% effective [2]. Are we considering a country without lots/any vaccination widespread ...?
-- 15 < R0 < 20 [2] [3]
+days after the onset of rash [^2] [^5]
+- Vaccine is >90% effective [^2]. Are we considering a country without lots/any vaccination widespread ...?
+- 15 < R0 < 20 [^2] [^3]
 
 ## Modification to Covid Parameters
 
@@ -29,7 +29,7 @@ days after the onset of rash [2] [5]
 * mean_mild_to_recov = 4-7 days [^8]
 * mean_gp_to_recov = 7-10 days [^9]
 * mean_hosp_to_recov = 3.7 days [^10]
-* mean_gp_to_hosp = 4 days [^3] + 1-2 days [^11] [^12] 
+* mean_gp_to_hosp = 4 days [^9] + 1-2 days [^11] [^12] 
 * The above is maybe enough and we keep the other parameters involving ICU and death
 
 **Latent to sympt delay**

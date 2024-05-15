@@ -1,8 +1,8 @@
-## Motivation
+# Motivation
 
 Measles is a very age-dependent disease with it being much more apparent in younger people. We have seen that sometimes random-based sampling produces a result that is just as good as age-stratified sampling in EpiOS. We wish to see whether age stratification is needed for such an age-dependent disease or if random sampling produces a good enough method.
 
-## Description of Measles
+# Description of Measles
 
 - No waning immunity
 - Young children and infants are most effected - older ages are negligible
@@ -13,9 +13,9 @@ days after the onset of rash [^2] [^5]
 - Vaccine is >90% effective [^2]. Are we considering a country without lots/any vaccination widespread ...?
 - 15 < R0 < 20 [^2] [^3]
 
-## Modification to Covid Parameters
+# Modification to Covid Parameters
 
-### Disease Parameters
+## Disease Parameters
 
 **Basic reproduction number**
 * We will experiment with numbers between 15-20 [^7]
@@ -52,7 +52,7 @@ days after the onset of rash [^2] [^5]
 * Could be of the form [a, b, c, 0, 0, ...] as only probabilities for younger age-groups are significant
 * 90% of non-immune people exposed to an infective person contract the disease [^13]
 
-### Household parameters [^15]
+## Household parameters [^15]
 
 A table of parameter estimate using two separate datasets on Rhode Island measles cases. These datasets contain observations of symptom onset intervals between two infected individuals in one household.
 - 1917-1923 (N = 5762) [^16]
@@ -80,7 +80,7 @@ Time between primary case symptomatic and secondary case symptomatic
 
 
 
-## Sources
+# Sources
 
 [1] - [UK government stats 2023](https://www.gov.uk/government/publications/measles-epidemiology-2023/confirmed-cases-of-measles-in-england-by-month-age-and-region-2023)
 

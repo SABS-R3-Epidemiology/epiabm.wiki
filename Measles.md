@@ -15,6 +15,8 @@ days after the onset of rash [^2] [^5]
 
 ## Modification to Covid Parameters
 
+### Disease Parameters
+
 **Basic reproduction number**
 * We will experiment with numbers between 15-20 [^7]
 
@@ -50,6 +52,33 @@ days after the onset of rash [^2] [^5]
 * Could be of the form [a, b, c, 0, 0, ...] as only probabilities for younger age-groups are significant
 * 90% of non-immune people exposed to an infective person contract the disease [^13]
 
+### Household parameters [^1]
+
+A table of parameter estimate using two separate datasets on Rhode Island measles cases. These datasets contain observations of symptom onset intervals between two infected individuals in one household.
+- 1917-1923 (N = 5762) [^2]
+- 1929-1934 (N = 4516) [^3]
+
+Furthermore, another dataset containing incubation period for one individual was extracted.
+- 1931 (N = 116) [^4]
+
+|Parameter|1917-1923|1929-1934|
+|--------|-----|-----|
+|Incubation period|11.6|11.3|
+|Generation time|12.2|11.2|
+|Time onset-secondary transmission|0.6|0.0|
+|Serial interval|12.2|11.2|
+
+where
+- Incubation period
+Time between contact and infection
+- Generation time
+Time between infection of a primary case and infection of a secondary case by a primary case
+- Time onset-secondary transmission
+Time between primary case symptomatic and infection of a secondary case by a primary case
+- Serial interval
+Time between primary case symptomatic and secondary case symptomatic
+
+
 
 ## Sources
 
@@ -81,6 +110,17 @@ days after the onset of rash [^2] [^5]
 
 [14] - Rubella, Measles
 
+[^15] - [Analysis table](https://www.sciencedirect.com/science/article/pii/S0022519311003146)
+
+[^16] - [1917-1923 Dataset](https://academic.oup.com/aje/article/5/5/635/103736)
+
+[^17] - [1929-1934 Dataset](https://www.jstor.org/stable/984949)
+
+[^18] - [1931 Dataset](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2313398/)
+
+
+
+
 
 [^1]: https://www.gov.uk/government/publications/measles-epidemiology-2023/confirmed-cases-of-measles-in-england-by-month-age-and-region-2023
 
@@ -109,3 +149,12 @@ days after the onset of rash [^2] [^5]
 [^13]: https://www.ecdc.europa.eu/en/measles/facts
 
 [^14]: https://wwwnc.cdc.gov/travel/yellowbook/2024/infections-diseases/rubeola-measles
+
+[^15]: https://www.sciencedirect.com/science/article/pii/S0022519311003146 
+
+[^16]: https://academic.oup.com/aje/article/5/5/635/103736
+
+[^17]: https://www.jstor.org/stable/984949
+
+[^18]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2313398/
+
